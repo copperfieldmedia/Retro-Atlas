@@ -1,0 +1,704 @@
+{
+  "id": "pitfall-the-mayan-adventure",
+  "filename": "Pitfall_The_Mayan_Adventure_SNES_Expedition_Journal_v1_0.html",
+  "sourceSha256": "e7548255953482a9c3335852f6956d7d047332b1f0444531faf224dca545089a",
+  "assets": {
+    "pitfall-embedded-0000": {
+      "path": "assets/art/art-box-front-snescentral.jpg",
+      "mime": "image/jpeg",
+      "size": 190815,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0000.deflate",
+      "encodedSize": 189745,
+      "encodedSha256": "96102442291e5af5cecef58b16c65052d05fcf1adbf43fe49b9e704ed75bde4e"
+    },
+    "pitfall-embedded-0001": {
+      "path": "assets/art/logo.png",
+      "mime": "image/png",
+      "size": 66897,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0001.deflate",
+      "encodedSize": 65413,
+      "encodedSha256": "17fe1849a1497ca1ffff615f8c9053323d80683ed6fb6efaf68ad66e9611d397"
+    },
+    "pitfall-embedded-0002": {
+      "path": "assets/art/manual-artifacts-sheet.jpeg",
+      "mime": "image/jpeg",
+      "size": 92261,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0002.deflate",
+      "encodedSize": 91544,
+      "encodedSha256": "d2056a051bca019893cfc6e576c3c71d5f2c046df79e25e4ca23d00f1cae6d4f"
+    },
+    "pitfall-embedded-0003": {
+      "path": "assets/art/manual-harry-sheet.jpeg",
+      "mime": "image/jpeg",
+      "size": 83585,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0003.deflate",
+      "encodedSize": 82356,
+      "encodedSha256": "fa43efbf40c6c421d4360643626884601d3a059f0621318bda429431f0df076d"
+    },
+    "pitfall-embedded-0004": {
+      "path": "assets/art/manual-weapons-sheet.jpeg",
+      "mime": "image/jpeg",
+      "size": 95665,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0004.deflate",
+      "encodedSize": 94610,
+      "encodedSha256": "18553387bd0a0c2ef7b42c041c8699045792216d494ec27519c5a81f704cf714"
+    },
+    "pitfall-embedded-0005": {
+      "path": "assets/art/scene-ending-08.png",
+      "mime": "image/png",
+      "size": 12300,
+      "compressed": false
+    },
+    "pitfall-embedded-0006": {
+      "path": "assets/art/scene-father-reveal.png",
+      "mime": "image/png",
+      "size": 21820,
+      "compressed": false
+    },
+    "pitfall-embedded-0007": {
+      "path": "assets/art/scene-letters-complete.png",
+      "mime": "image/png",
+      "size": 14499,
+      "compressed": false
+    },
+    "pitfall-embedded-0008": {
+      "path": "assets/audio/fx-complete.mp3",
+      "mime": "audio/mpeg",
+      "size": 131178,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0008.deflate",
+      "encodedSize": 124430,
+      "encodedSha256": "509ad509c796e87ff5cf4a9b36f1424e2c639648f4ba2eb20a05cc7ba252918e"
+    },
+    "pitfall-embedded-0009": {
+      "path": "assets/audio/fx-complete.ogg",
+      "mime": "audio/ogg",
+      "size": 57239,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0009.deflate",
+      "encodedSize": 54375,
+      "encodedSha256": "dff85547259f7bf359fb081199f1f511c94318296abf92351d70315e4f95ce2e"
+    },
+    "pitfall-embedded-0010": {
+      "path": "assets/audio/fx-item.mp3",
+      "mime": "audio/mpeg",
+      "size": 17807,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0010.deflate",
+      "encodedSize": 15892,
+      "encodedSha256": "4421a56b399ced898a96c0775123be5ef814a36563be5aad0c931bba3c2ed819"
+    },
+    "pitfall-embedded-0011": {
+      "path": "assets/audio/fx-item.ogg",
+      "mime": "audio/ogg",
+      "size": 12519,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0011.deflate",
+      "encodedSize": 10510,
+      "encodedSha256": "2d39cc655e7d0f0157f6017d38a5d9e8bba3cc04f114f3387b40156c3d6ac1f7"
+    },
+    "pitfall-embedded-0012": {
+      "path": "assets/audio/fx-jump.mp3",
+      "mime": "audio/mpeg",
+      "size": 8403,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0012.deflate",
+      "encodedSize": 6558,
+      "encodedSha256": "5607934404a65092bca240b197f1505fe8ebc27cd03a434c1f947baa93fa3dec"
+    },
+    "pitfall-embedded-0013": {
+      "path": "assets/audio/fx-jump.ogg",
+      "mime": "audio/ogg",
+      "size": 7693,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0013.deflate",
+      "encodedSize": 5852,
+      "encodedSha256": "bb3bc3f0a4edcd684ee1141a1b95d11323008e58c41c88f7a79efd75c334ecb1"
+    },
+    "pitfall-embedded-0014": {
+      "path": "assets/audio/fx-menu.mp3",
+      "mime": "audio/mpeg",
+      "size": 26166,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0014.deflate",
+      "encodedSize": 23285,
+      "encodedSha256": "49a46bae68e699773f056357f0c8b8dab466651b8c7ba1bca7f15bd2da13199b"
+    },
+    "pitfall-embedded-0015": {
+      "path": "assets/audio/fx-menu.ogg",
+      "mime": "audio/ogg",
+      "size": 14888,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0015.deflate",
+      "encodedSize": 13111,
+      "encodedSha256": "0787b67b75bbed5917e926e4d5477f545ae3e0091cad27e70e1bf6962b416256"
+    },
+    "pitfall-embedded-0016": {
+      "path": "assets/audio/fx-torch.mp3",
+      "mime": "audio/mpeg",
+      "size": 47064,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0016.deflate",
+      "encodedSize": 43400,
+      "encodedSha256": "71f54d685c5ed4cbea7e3b14eb1ba68151b152d5a6006fdf228fcc835086de54"
+    },
+    "pitfall-embedded-0017": {
+      "path": "assets/audio/fx-torch.ogg",
+      "mime": "audio/ogg",
+      "size": 24216,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0017.deflate",
+      "encodedSize": 22273,
+      "encodedSha256": "ab634db896575eb661f8b528afdac5677607226a60f8d3479bb53d7efde7db26"
+    },
+    "pitfall-embedded-0018": {
+      "path": "assets/audio/fx-vault-a.mp3",
+      "mime": "audio/mpeg",
+      "size": 32435,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0018.deflate",
+      "encodedSize": 30031,
+      "encodedSha256": "4804e4624256d3d2c8c403588290ee52f059dd29b2fb21c000a6f713b9efaa2f"
+    },
+    "pitfall-embedded-0019": {
+      "path": "assets/audio/fx-vault-a.ogg",
+      "mime": "audio/ogg",
+      "size": 18754,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0019.deflate",
+      "encodedSize": 16341,
+      "encodedSha256": "cc5927ad217f8f02fefcca86ce30768e0e1c3810acdabf0f52e8d2b68cbeb426"
+    },
+    "pitfall-embedded-0020": {
+      "path": "assets/audio/fx-vault-x.mp3",
+      "mime": "audio/mpeg",
+      "size": 32435,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0020.deflate",
+      "encodedSize": 30101,
+      "encodedSha256": "5fe92fc08c3367b58e0813325310e0a2c206d8d18bf8ee9bf238cf747d3fc599"
+    },
+    "pitfall-embedded-0021": {
+      "path": "assets/audio/fx-vault-x.ogg",
+      "mime": "audio/ogg",
+      "size": 18360,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0021.deflate",
+      "encodedSize": 15914,
+      "encodedSha256": "91f94005c6d03bec45225ca88031da3cbdc747498d7a03039a1a6961b436b7a8"
+    },
+    "pitfall-embedded-0022": {
+      "path": "assets/audio/fx-vault-y.mp3",
+      "mime": "audio/mpeg",
+      "size": 32435,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0022.deflate",
+      "encodedSize": 30022,
+      "encodedSha256": "2392e1a4aa012a601d941221cb3e28570b8a236ca6001c49d369bd52aef3b959"
+    },
+    "pitfall-embedded-0023": {
+      "path": "assets/audio/fx-vault-y.ogg",
+      "mime": "audio/ogg",
+      "size": 17822,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0023.deflate",
+      "encodedSize": 15370,
+      "encodedSha256": "49082fdd17a346adb80f7edebc0ec40e4297e7a204d435becab836b95bb8d602"
+    },
+    "pitfall-embedded-0024": {
+      "path": "assets/audio/fx-vine.mp3",
+      "mime": "audio/mpeg",
+      "size": 43407,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0024.deflate",
+      "encodedSize": 40986,
+      "encodedSha256": "122a531e1fb5de7c0cd2e290f7ee44a04c1f9544c6ba72e6af74d5304880ac59"
+    },
+    "pitfall-embedded-0025": {
+      "path": "assets/audio/fx-vine.ogg",
+      "mime": "audio/ogg",
+      "size": 25377,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0025.deflate",
+      "encodedSize": 22877,
+      "encodedSha256": "4407218c01ab6c53c4cf17724988d4310d07b4180b6f7865c179165286e9cdec"
+    },
+    "pitfall-embedded-0026": {
+      "path": "assets/audio/music-ceiba-jungle.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0026.deflate",
+      "encodedSize": 620392,
+      "encodedSha256": "7d370b4a3f58df31f449d8bb3422034737ef82c602524757ad35bd4249aa352b"
+    },
+    "pitfall-embedded-0027": {
+      "path": "assets/audio/music-ceiba-jungle.ogg",
+      "mime": "audio/ogg",
+      "size": 267892,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0027.deflate",
+      "encodedSize": 259495,
+      "encodedSha256": "05dd36ac705aa307fbad82949a4c2a4ff38ce072495b9891bb4dad79f5e35024"
+    },
+    "pitfall-embedded-0028": {
+      "path": "assets/audio/music-copan-temple.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0028.deflate",
+      "encodedSize": 637844,
+      "encodedSha256": "af80fe51b3b97885d26c29ad8494367e375fb826de301e0ffeed8c7d51c92418"
+    },
+    "pitfall-embedded-0029": {
+      "path": "assets/audio/music-copan-temple.ogg",
+      "mime": "audio/ogg",
+      "size": 309492,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0029.deflate",
+      "encodedSize": 301446,
+      "encodedSha256": "aa681f0b78374912d795408e28268d2548aa90b5cc6a148dae7f607c8a70c90d"
+    },
+    "pitfall-embedded-0030": {
+      "path": "assets/audio/music-expedition-map.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0030.deflate",
+      "encodedSize": 581026,
+      "encodedSha256": "f0ab21c5f1671676f39c59f5abf4057185ce045acfae281b1149dd53438e3eb7"
+    },
+    "pitfall-embedded-0031": {
+      "path": "assets/audio/music-expedition-map.ogg",
+      "mime": "audio/ogg",
+      "size": 301613,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0031.deflate",
+      "encodedSize": 294701,
+      "encodedSha256": "88c66286d0bf9fe074f29dac53ffce865d6211878464d8d467e8a696a5e480e5"
+    },
+    "pitfall-embedded-0032": {
+      "path": "assets/audio/music-lakamul-rain-forest.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0032.deflate",
+      "encodedSize": 630209,
+      "encodedSha256": "910b6bea836f54476c3e6c6bf522eac9703837bb20d40ffb0a187f767953cbaa"
+    },
+    "pitfall-embedded-0033": {
+      "path": "assets/audio/music-lakamul-rain-forest.ogg",
+      "mime": "audio/ogg",
+      "size": 310398,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0033.deflate",
+      "encodedSize": 303299,
+      "encodedSha256": "c4d571e0f3fd1efdc962d9603f523391a9ff4e79991902a0b3cecb775c1d8b48"
+    },
+    "pitfall-embedded-0034": {
+      "path": "assets/audio/music-lost-city-of-copan.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0034.deflate",
+      "encodedSize": 637045,
+      "encodedSha256": "0670c28f511e434a4287914f2b318abeae6c1dd10a4bcc7d61afb73d49a8f266"
+    },
+    "pitfall-embedded-0035": {
+      "path": "assets/audio/music-lost-city-of-copan.ogg",
+      "mime": "audio/ogg",
+      "size": 295524,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0035.deflate",
+      "encodedSize": 287913,
+      "encodedSha256": "47dbf6fa4914d2f47f005ec1b17a536b3303843b7f0d4184d78271903a6b6a73"
+    },
+    "pitfall-embedded-0036": {
+      "path": "assets/audio/music-main-title.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0036.deflate",
+      "encodedSize": 608431,
+      "encodedSha256": "4875ad7d53e1b5d3aa56d3076d1b5275bdc34776ffbb7208c53815e2502eaa63"
+    },
+    "pitfall-embedded-0037": {
+      "path": "assets/audio/music-main-title.ogg",
+      "mime": "audio/ogg",
+      "size": 274863,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0037.deflate",
+      "encodedSize": 267892,
+      "encodedSha256": "654c57bf16a71f8bce75bc54737c12bff12bd1860760a06acf2b3087af75c4d1"
+    },
+    "pitfall-embedded-0038": {
+      "path": "assets/audio/music-panther-dance.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0038.deflate",
+      "encodedSize": 602565,
+      "encodedSha256": "89400bba725fda2a5ed5d6a05307cfaaf8babe84b0c72c9b9bf97f8774ee8674"
+    },
+    "pitfall-embedded-0039": {
+      "path": "assets/audio/music-panther-dance.ogg",
+      "mime": "audio/ogg",
+      "size": 263032,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0039.deflate",
+      "encodedSize": 256154,
+      "encodedSha256": "65cfdc7f73faa8896e50ac8979af70680d78e8d0b545105f349997954f6ef6bf"
+    },
+    "pitfall-embedded-0040": {
+      "path": "assets/audio/music-runaway-mine-car.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0040.deflate",
+      "encodedSize": 637333,
+      "encodedSha256": "c98c15e67667a22f8697d8596476d04ed4494fa84f8cf2ed9b2c39ff594ca9e7"
+    },
+    "pitfall-embedded-0041": {
+      "path": "assets/audio/music-runaway-mine-car.ogg",
+      "mime": "audio/ogg",
+      "size": 388987,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0041.deflate",
+      "encodedSize": 383694,
+      "encodedSha256": "bb0def503023ede3ec6afe38766bba605a6796f5690d674a2fdda71343450766"
+    },
+    "pitfall-embedded-0042": {
+      "path": "assets/audio/music-tazamul-mines.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0042.deflate",
+      "encodedSize": 637028,
+      "encodedSha256": "2ee7f5d62274c61988b37bdafd4db511ac53073ebf5dbf8938a1c4f73c12b4f0"
+    },
+    "pitfall-embedded-0043": {
+      "path": "assets/audio/music-tazamul-mines.ogg",
+      "mime": "audio/ogg",
+      "size": 370586,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0043.deflate",
+      "encodedSize": 365560,
+      "encodedSha256": "e3417c92203973c9935b179ff35e06716b273411287bab55d0cfc4b32a17b162"
+    },
+    "pitfall-embedded-0044": {
+      "path": "assets/audio/music-temple-of-tikal.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0044.deflate",
+      "encodedSize": 637457,
+      "encodedSha256": "73c2d860d900678b41404ffa6633ee09276d5a2cae4947c281caa4a080d70211"
+    },
+    "pitfall-embedded-0045": {
+      "path": "assets/audio/music-temple-of-tikal.ogg",
+      "mime": "audio/ogg",
+      "size": 315487,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0045.deflate",
+      "encodedSize": 306835,
+      "encodedSha256": "ff0b4b403669155b8701153ac74e16fd5fc032e73e90a9180726e545cd33717a"
+    },
+    "pitfall-embedded-0046": {
+      "path": "assets/audio/music-tikal-ruins.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0046.deflate",
+      "encodedSize": 608076,
+      "encodedSha256": "3ad6a66d02cb86e53c1be74262b1b5ebc18147b41dc910e213003d56036413a0"
+    },
+    "pitfall-embedded-0047": {
+      "path": "assets/audio/music-tikal-ruins.ogg",
+      "mime": "audio/ogg",
+      "size": 285903,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0047.deflate",
+      "encodedSize": 278386,
+      "encodedSha256": "0cf90277790e20a2a1ee3f3b665eca99704e245eb939ff5e70a84ca8171f9b91"
+    },
+    "pitfall-embedded-0048": {
+      "path": "assets/audio/music-twin-wildcats.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0048.deflate",
+      "encodedSize": 598604,
+      "encodedSha256": "9f72495ccba70538f1b2a5c8ab54a4cd5ee09fe87552589e0496671343dd364b"
+    },
+    "pitfall-embedded-0049": {
+      "path": "assets/audio/music-twin-wildcats.ogg",
+      "mime": "audio/ogg",
+      "size": 264956,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0049.deflate",
+      "encodedSize": 254653,
+      "encodedSha256": "951fa2232e5177fb230335e1f8381e8f147d23bd75b648cc3601718fec2b89e9"
+    },
+    "pitfall-embedded-0050": {
+      "path": "assets/audio/music-warrior-spirit.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0050.deflate",
+      "encodedSize": 609626,
+      "encodedSha256": "c0d5a06947c9627b642b2fc0f252f9eaebe23725a958d0c2e88ece8d1d86bc2c"
+    },
+    "pitfall-embedded-0051": {
+      "path": "assets/audio/music-warrior-spirit.ogg",
+      "mime": "audio/ogg",
+      "size": 257540,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0051.deflate",
+      "encodedSize": 250145,
+      "encodedSha256": "8cea0e4435b5b224e2f38b2ce22797a4c1283c4db27ef5b3fb2a1bba652fc95c"
+    },
+    "pitfall-embedded-0052": {
+      "path": "assets/audio/music-xibalba-falls.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0052.deflate",
+      "encodedSize": 489597,
+      "encodedSha256": "3e6d2bbfa75cefd870bf5da4deb0857d692669585342f8f52ab340467be79e44"
+    },
+    "pitfall-embedded-0053": {
+      "path": "assets/audio/music-xibalba-falls.ogg",
+      "mime": "audio/ogg",
+      "size": 247949,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0053.deflate",
+      "encodedSize": 240869,
+      "encodedSha256": "add79f3423449046e3d54cc2695bb9e30ed2954926fc3e88f30cef35191330b7"
+    },
+    "pitfall-embedded-0054": {
+      "path": "assets/audio/music-yaxchilan-lagoon.mp3",
+      "mime": "audio/mpeg",
+      "size": 641088,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0054.deflate",
+      "encodedSize": 612363,
+      "encodedSha256": "b83c92b64bf9ad1ff71a7e674c605d1e73faac8a922fb698182ec148e1e95b5f"
+    },
+    "pitfall-embedded-0055": {
+      "path": "assets/audio/music-yaxchilan-lagoon.ogg",
+      "mime": "audio/ogg",
+      "size": 314323,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0055.deflate",
+      "encodedSize": 307782,
+      "encodedSha256": "9b73288e85268ea4ad4388017d6dca9b5341d8cca77a187492d6ef5143515389"
+    },
+    "pitfall-embedded-0056": {
+      "path": "assets/fonts/atkinsonhyperlegiblenext-OFL.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 4431,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0056.deflate",
+      "encodedSize": 1991,
+      "encodedSha256": "526507247e377c10b7fe34180c58638b53dfbd95c945d973040c9498a3f0f16c"
+    },
+    "pitfall-embedded-0057": {
+      "path": "assets/fonts/AtkinsonHyperlegibleNext-Variable.ttf",
+      "mime": "font/ttf",
+      "size": 114552,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0057.deflate",
+      "encodedSize": 59174,
+      "encodedSha256": "2dd45d75bab04366d11ac06c7803c1819d9dc74f25df0b7caea7442e78ff7a81"
+    },
+    "pitfall-embedded-0058": {
+      "path": "assets/fonts/cinzel-OFL.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 4383,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0058.deflate",
+      "encodedSize": 1970,
+      "encodedSha256": "8113bfc940510631170e46677949cfd499deafadcb0a25f03c64da7589fdb09b"
+    },
+    "pitfall-embedded-0059": {
+      "path": "assets/fonts/Cinzel-Variable.ttf",
+      "mime": "font/ttf",
+      "size": 125468,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0059.deflate",
+      "encodedSize": 60758,
+      "encodedSha256": "3eabaadc7af83b3bd7f856a0b5ba6c03d053ce6f015e9896921ef35efda924a4"
+    },
+    "pitfall-embedded-0060": {
+      "path": "assets/maps/ceiba-jungle.png",
+      "mime": "image/png",
+      "size": 428090,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0060.deflate",
+      "encodedSize": 423990,
+      "encodedSha256": "b4cd231053ebc53776fd6c150c8a1bc0062689b9d5e0a65635c104c5f2175bd4"
+    },
+    "pitfall-embedded-0061": {
+      "path": "assets/maps/copan-temple.png",
+      "mime": "image/png",
+      "size": 653204,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0061.deflate",
+      "encodedSize": 640975,
+      "encodedSha256": "ff4a9e4769ecd1f57bcb7983ced9189dff28ab528c33f4f81c417a1855c767ce"
+    },
+    "pitfall-embedded-0062": {
+      "path": "assets/maps/lakamul-rain-forest.png",
+      "mime": "image/png",
+      "size": 313726,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0062.deflate",
+      "encodedSize": 310695,
+      "encodedSha256": "16483ac484811006781087d5ba310e8e6c11aa4337ebdf7179a5da0009988d3c"
+    },
+    "pitfall-embedded-0063": {
+      "path": "assets/maps/lost-city-of-copan.png",
+      "mime": "image/png",
+      "size": 564689,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0063.deflate",
+      "encodedSize": 560323,
+      "encodedSha256": "edbc06f8f4a1850ba1fe840e52e17cabf6d70841679bd7b9a3faf4b016cd24e6"
+    },
+    "pitfall-embedded-0064": {
+      "path": "assets/maps/miscellaneous.png",
+      "mime": "image/png",
+      "size": 136807,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0064.deflate",
+      "encodedSize": 133803,
+      "encodedSha256": "f1643477cba01d929675beee820ee67b457096ab4eb0c65f439246cc35b8b254"
+    },
+    "pitfall-embedded-0065": {
+      "path": "assets/maps/runaway-mine-car.svg",
+      "mime": "image/svg+xml",
+      "size": 5620,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0065.deflate",
+      "encodedSize": 1591,
+      "encodedSha256": "2b8faaa9418c2fbd319b2de5db07e3b36ed3d73e877b6da8550ace061a3cffb2"
+    },
+    "pitfall-embedded-0066": {
+      "path": "assets/maps/tazamul-mines.png",
+      "mime": "image/png",
+      "size": 517639,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0066.deflate",
+      "encodedSize": 511233,
+      "encodedSha256": "66e7d82d85b2a17da09f2156d3ed6866805e94318a4e6568c6bb1e8c36a1e0a6"
+    },
+    "pitfall-embedded-0067": {
+      "path": "assets/maps/temple-of-tikal.png",
+      "mime": "image/png",
+      "size": 353233,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0067.deflate",
+      "encodedSize": 344787,
+      "encodedSha256": "61d3ad01ebbc858cc2fdc632f0fc5f975ed248969d7431f4f24b358636db5781"
+    },
+    "pitfall-embedded-0068": {
+      "path": "assets/maps/tikal-ruins.png",
+      "mime": "image/png",
+      "size": 354388,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0068.deflate",
+      "encodedSize": 348441,
+      "encodedSha256": "701500d8ab43eeede490b48c9388f7affc55d748c3da7bc268f5556c2913bc8f"
+    },
+    "pitfall-embedded-0069": {
+      "path": "assets/maps/xibalba-falls.png",
+      "mime": "image/png",
+      "size": 2093358,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0069.deflate",
+      "encodedSize": 2093264,
+      "encodedSha256": "bc6e77c4a903b3040591595c0e7f0c0cf7276709e3a9bdcf9e0aaf7be863ef7c"
+    },
+    "pitfall-embedded-0070": {
+      "path": "assets/maps/yaxchilan-lagoon.png",
+      "mime": "image/png",
+      "size": 846483,
+      "compressed": true,
+      "encodedPath": "assets/offline/pitfall-embedded-0070.deflate",
+      "encodedSize": 843991,
+      "encodedSha256": "cfab77f209641dd0d4aa0e735a8472a374e4bbd3a380a18c45965ddd518bbab6"
+    },
+    "pitfall-embedded-0071": {
+      "path": "assets/scenes/ceiba-jungle.png",
+      "mime": "image/png",
+      "size": 77634,
+      "compressed": false
+    },
+    "pitfall-embedded-0072": {
+      "path": "assets/scenes/copan-temple.png",
+      "mime": "image/png",
+      "size": 60271,
+      "compressed": false
+    },
+    "pitfall-embedded-0073": {
+      "path": "assets/scenes/lakamul-rain-forest.png",
+      "mime": "image/png",
+      "size": 49939,
+      "compressed": false
+    },
+    "pitfall-embedded-0074": {
+      "path": "assets/scenes/lost-city-of-copan.png",
+      "mime": "image/png",
+      "size": 93821,
+      "compressed": false
+    },
+    "pitfall-embedded-0075": {
+      "path": "assets/scenes/runaway-mine-car.png",
+      "mime": "image/png",
+      "size": 49513,
+      "compressed": false
+    },
+    "pitfall-embedded-0076": {
+      "path": "assets/scenes/tazamul-mines.png",
+      "mime": "image/png",
+      "size": 49544,
+      "compressed": false
+    },
+    "pitfall-embedded-0077": {
+      "path": "assets/scenes/temple-of-tikal.png",
+      "mime": "image/png",
+      "size": 58847,
+      "compressed": false
+    },
+    "pitfall-embedded-0078": {
+      "path": "assets/scenes/tikal-ruins.png",
+      "mime": "image/png",
+      "size": 73770,
+      "compressed": false
+    },
+    "pitfall-embedded-0079": {
+      "path": "assets/scenes/warrior-spirit.png",
+      "mime": "image/png",
+      "size": 73896,
+      "compressed": false
+    },
+    "pitfall-embedded-0080": {
+      "path": "assets/scenes/xibalba-falls.png",
+      "mime": "image/png",
+      "size": 162232,
+      "compressed": false
+    },
+    "pitfall-embedded-0081": {
+      "path": "assets/scenes/yaxchilan-lagoon.png",
+      "mime": "image/png",
+      "size": 104030,
+      "compressed": false
+    }
+  },
+  "preserveSourceBytes": true
+}

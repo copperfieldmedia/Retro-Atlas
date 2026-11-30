@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack the six original companions without duplicate media in Git.
+"""Pack the owner-created companions without duplicate media in Git.
 
 Run only when changing an original companion. Community submissions remain
 ordinary reviewed files in site/guides/community/.
@@ -11,8 +11,11 @@ import json
 import tarfile
 from pathlib import Path
 
-ORIGINALS = ('ocarina-of-time','majoras-mask','super-mario-world',
-             'pugsleys-scavenger-hunt','comix-zone','earthworm-jim')
+# Keep the initial collection stable so adding a new guide can retain its
+# existing offline Release instead of duplicating all six archives.
+INITIAL_COLLECTION = ('ocarina-of-time','majoras-mask','super-mario-world',
+                      'pugsleys-scavenger-hunt','comix-zone','earthworm-jim')
+ORIGINALS = INITIAL_COLLECTION + ('pitfall-the-mayan-adventure',)
 
 def prepare(site: Path, destination: Path, chunk_size=4 * 1024 * 1024):
     destination.mkdir(parents=True, exist_ok=True)

@@ -138,6 +138,29 @@
       "sizeBytes": 25083679,
       "community": false,
       "added": "2026-11-30"
+    },
+    {
+      "id": "pitfall-the-mayan-adventure",
+      "title": "Pitfall: The Mayan Adventure",
+      "subtitle": "The Expedition Journal",
+      "platform": "SNES",
+      "year": 1994,
+      "genre": "Platformer",
+      "description": "Explore all 11 SNES stages with native terrain maps, secret routes, a next-move guide and an expedition journal, with music that follows the adventure.",
+      "features": [
+        "Native terrain maps",
+        "Secrets & lore",
+        "Saved journal",
+        "Music & sound"
+      ],
+      "edition": "Expedition Journal · Music Edition v1.0",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/pitfall-the-mayan-adventure.jpg",
+      "entry": "guides/pitfall-the-mayan-adventure/guide.txt",
+      "download": "downloads/pitfall-the-mayan-adventure.zip",
+      "sizeBytes": 22354244,
+      "community": false,
+      "added": "2026-11-30"
     }
   ]
 }

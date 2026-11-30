@@ -28,12 +28,25 @@ def pack_guide(site, templates, out, slug):
                 raw=(site/'guides'/slug/asset['path']).read_bytes()
                 if len(raw)!=asset['size']:
                     raise ValueError(f"Asset size changed: {slug}/{asset['path']}")
-                if asset['compressed']:
+                if 'encodedPath' in asset:
+                    # Preserve supplied deflate bytes when another compressor
+                    # produced them, while proving they represent this asset.
+                    encoded=(site/'guides'/slug/asset['encodedPath']).read_bytes()
+                    if (len(encoded)!=asset['encodedSize'] or
+                            hashlib.sha256(encoded).hexdigest()!=asset['encodedSha256']):
+                        raise ValueError(f"Preserved asset checksum changed: {slug}/{asset['path']}")
+                    decoded=zlib.decompress(encoded,-15) if asset['compressed'] else encoded
+                    if decoded!=raw:
+                        raise ValueError(f"Preserved asset content changed: {slug}/{asset['path']}")
+                    raw=encoded
+                elif asset['compressed']:
                     compressor=zlib.compressobj(9,zlib.DEFLATED,-15)
                     raw=compressor.compress(raw)+compressor.flush()
                 write_part(stream,base64.b64encode(raw))
                 pos=match.end()
             write_part(stream,template[pos:].encode())
+        if meta.get('preserveSourceBytes') and html_hash.hexdigest()!=meta['sourceSha256']:
+            raise ValueError(f"The reconstructed offline HTML differs from the supplied source: {slug}")
         readme=(f"{meta['filename']}\n\nExtract this ZIP, then open the HTML file in your browser. "
                 "All guide artwork, maps, fonts and audio are included in that one file. "
                 "Use the guide's visible Start/Resume control to enable audio. "

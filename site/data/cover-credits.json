@@ -34,5 +34,11 @@
     "cover": "assets/covers/earthworm-jim.webp",
     "sourceAsset": "guides/earthworm-jim/assets/art/jim-cutout.png",
     "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  },
+  {
+    "guide": "pitfall-the-mayan-adventure",
+    "cover": "assets/covers/pitfall-the-mayan-adventure.jpg",
+    "sourceAsset": "https://snescentral.com/0/5/5/0550/SNS-APAE-USA-box-front.jpg",
+    "note": "Original Activision packaging; scan preserved by SNES Central. Cover extracted unchanged from the supplied Expedition Journal. Provenance and credits remain inside the guide."
   }
 ]

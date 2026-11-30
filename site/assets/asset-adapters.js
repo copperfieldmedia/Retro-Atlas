@@ -16,6 +16,7 @@ function installGuideAssetAdapters() {
   const nativeImageDecode = HTMLImageElement.prototype.decode;
   const NativeAudio = window.Audio;
   const states = new WeakMap();
+  const backgroundStates = new WeakMap();
   const cache = new Map();
   const queued = [];
   const memoryLimit = 48 * 1024 * 1024;
@@ -233,7 +234,62 @@ function installGuideAssetAdapters() {
   Object.setPrototypeOf(AudioWithBroker,NativeAudio);
   window.Audio=AudioWithBroker;
 
+  function forgetBackground(element, restore) {
+    const state=backgroundStates.get(element);
+    if (!state) return;
+    backgroundStates.delete(element);
+    for (const handle of state.handles) handle.release();
+    // A detached page can be inserted again later. Restore its original URL
+    // before the unpinned Blob is eligible for eviction from the shared cache.
+    if (restore && state.applied && element.style.getPropertyValue('background-image') === state.applied) {
+      element.style.setProperty('background-image',state.requested,state.priority);
+    }
+  }
+  function adaptInlineBackground(element) {
+    if (!element.style || !element.isConnected) return;
+    const value=element.style.getPropertyValue('background-image');
+    const previous=backgroundStates.get(element);
+    if (previous && (value === previous.requested || value === previous.applied)) return;
+    forgetBackground(element,false);
+    if (!value || !/url\(/i.test(value)) return;
+    // CSSOM supplies the browser-parsed inline value. Replace only its image
+    // URLs, preserving gradients, crop coordinates and every other property.
+    const matches=[];
+    const pattern=/url\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)]*))\s*\)/gi;
+    let match;
+    while ((match=pattern.exec(value))) {
+      const raw=(match[1] ?? match[2] ?? match[3]).trim();
+      // Escaped CSS identifiers need a full CSS decoder; leave those untouched
+      // rather than reinterpret them as a different URL.
+      if (raw.includes('\\')) continue;
+      let source;
+      try { source=resolveSource(raw); } catch { source=null; }
+      if (source) matches.push({start:match.index,end:pattern.lastIndex,source});
+    }
+    if (!matches.length) return;
+    const state={requested:value,applied:null,priority:element.style.getPropertyPriority('background-image'),
+      handles:matches.map(match => acquire(match.source,false))};
+    backgroundStates.set(element,state);
+    Promise.all(state.handles.map(handle => handle.promise)).then(urls => {
+      if (backgroundStates.get(element) !== state || !element.isConnected) return;
+      let rewritten='',position=0;
+      matches.forEach((match,index) => {
+        rewritten+=value.slice(position,match.start)+'url('+JSON.stringify(urls[index])+')';
+        position=match.end;
+      });
+      rewritten+=value.slice(position);
+      element.style.setProperty('background-image',rewritten,state.priority);
+      state.applied=element.style.getPropertyValue('background-image');
+      // Backgrounds have no load event, so keep the Blob pinned while the
+      // element uses it. Style replacement/removal releases the same handle.
+    }).catch(() => {
+      if (backgroundStates.get(element) === state) {
+        for (const handle of state.handles) handle.release();
+      }
+    });
+  }
   function adaptMarkupElement(element) {
+    adaptInlineBackground(element);
     const isImage=element instanceof HTMLImageElement, isMedia=element instanceof HTMLMediaElement;
     if (!isImage && !isMedia) return;
     const state=states.get(element);
@@ -252,17 +308,21 @@ function installGuideAssetAdapters() {
       if (record.type === 'attributes') { adaptMarkupElement(record.target); continue; }
       for (const node of record.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) {
         adaptMarkupElement(node);
-        node.querySelectorAll('img,audio[src],video[src]').forEach(adaptMarkupElement);
+        node.querySelectorAll('img,audio[src],video[src],[style]').forEach(adaptMarkupElement);
       }
-      // Avoid retaining offscreen, discarded book pages in IntersectionObserver.
-      if (lazyImages) for (const node of record.removedNodes) if (node.nodeType === Node.ELEMENT_NODE && !node.isConnected) {
-        if (node instanceof HTMLImageElement) lazyImages.unobserve(node);
-        node.querySelectorAll('img').forEach(image => lazyImages.unobserve(image));
+      for (const node of record.removedNodes) if (node.nodeType === Node.ELEMENT_NODE && !node.isConnected) {
+        forgetBackground(node,true);
+        node.querySelectorAll('[style]').forEach(element => forgetBackground(element,true));
+        // Avoid retaining discarded book pages in IntersectionObserver.
+        if (lazyImages) {
+          if (node instanceof HTMLImageElement) lazyImages.unobserve(node);
+          node.querySelectorAll('img').forEach(image => lazyImages.unobserve(image));
+        }
       }
     }
   });
-  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
-  document.querySelectorAll('img[src],audio[src],video[src]').forEach(adaptMarkupElement);
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']});
+  document.querySelectorAll('img[src],audio[src],video[src],[style]').forEach(adaptMarkupElement);
   // Debug counters only; this object exposes no parent state or credentials.
   Object.defineProperty(window,'__retroAssetAdapterInfo', {value:Object.freeze({
     get cachedBytes(){return cachedBytes;},get cachedAssets(){return cache.size;},

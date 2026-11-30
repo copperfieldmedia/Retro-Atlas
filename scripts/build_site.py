@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 from pack_offline import pack_all
-from prepare_content import ORIGINALS
+from prepare_content import INITIAL_COLLECTION, ORIGINALS
 from release_assets import ReleaseAPI, archive_details, archive_url, owned_archive_url, stage_archive, publish_release
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -52,6 +52,15 @@ def materialise_community(destination, catalogue):
         if package.cover:
             (destination/cover_path).write_bytes(package.cover)
 
+def original_release_tags(records):
+    """Retain the initial six-guide Release; version later guides independently."""
+    initial_records={slug:records[slug] for slug in INITIAL_COLLECTION}
+    collection_hash=hashlib.sha256(json.dumps(initial_records,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    initial_tag='original-companions-'+collection_hash[:24]
+    return {slug:(initial_tag if slug in INITIAL_COLLECTION else
+                  'original-'+slug+'-'+record['sha256'][:24])
+            for slug,record in records.items()}
+
 def prepare_original_downloads(destination, catalogue, output, publish=False, local=False, cache=None):
     if cache:
         output.mkdir(parents=True,exist_ok=True)
@@ -65,8 +74,7 @@ def prepare_original_downloads(destination, catalogue, output, publish=False, lo
         slug=report['id']
         size,digest=archive_details(output/(slug+'.zip'))
         records[slug]={'sizeBytes':size,'sha256':digest}
-    collection_hash=hashlib.sha256(json.dumps(records,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    tag='original-companions-'+collection_hash[:24]
+    tags=original_release_tags(records)
     api=None
     staged=[]
     if publish:
@@ -79,16 +87,20 @@ def prepare_original_downloads(destination, catalogue, output, publish=False, lo
             continue
         name=slug+'.zip'
         record=records[slug]
+        tag=tags[slug]
         guide['sizeBytes']=record['sizeBytes']
         guide['downloadSha256']=record['sha256']
         guide['download']='downloads/'+name if local else archive_url(tag,name)
         if local:
             shutil.copy2(output/name,destination/'downloads'/name)
         if api:
+            initial=slug in INITIAL_COLLECTION
             staged.append(stage_archive(api,tag=tag,name=name,data=output/name,
-                title='Original interactive companions · offline collection',
-                body='Complete self-contained offline editions for the six original Retro Atlas companions. '
-                     'Extract a ZIP and open its HTML file. Artwork, maps, fonts and music are included. '
+                title=('Original interactive companions · offline collection' if initial else
+                       guide['title']+' · offline companion'),
+                body=('Complete self-contained offline editions for the six original Retro Atlas companions. ' if initial else
+                      'Complete self-contained offline edition of this Retro Atlas companion. ')+
+                     'Extract a ZIP and open its HTML file. Artwork, maps, fonts and music are included. '+
                      'The website checks archive SHA-256 digests before linking these downloads.'))
             print(f'Offline archive verified: {slug} ({record["sizeBytes"]:,} bytes)',flush=True)
     if api:
@@ -101,6 +113,21 @@ def safe_path(value):
     if not value or '\\' in value or path.is_absolute() or '..' in path.parts or any(part.startswith('.') for part in path.parts):
         raise ValueError(f'Invalid content path: {value}')
     return path
+
+def remove_reconstruction_assets(destination):
+    """Keep exact offline source streams out of the public browser assets."""
+    for slug in ORIGINALS:
+        metadata=json.loads((ROOT/'offline-templates'/(slug+'.json')).read_text())
+        assets=metadata['assets'].values()
+        runtime_paths={asset['path'] for asset in assets}
+        for asset in assets:
+            encoded=asset.get('encodedPath')
+            if encoded is None:
+                continue
+            path=safe_path(encoded)
+            if path.parts[:2]!=('assets','offline') or encoded in runtime_paths:
+                raise ValueError('Invalid reconstruction-only asset path')
+            (destination/'guides'/slug/path).unlink()
 
 def unpack_content(destination):
     content=ROOT/'content'
@@ -194,6 +221,7 @@ def main():
         prepare_original_downloads(destination,catalogue,Path(temporary),
             publish=args.publish_downloads,local=args.local_downloads,
             cache=args.offline_cache if args.preview else None)
+    remove_reconstruction_assets(destination)
     path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
     (destination/'.nojekyll').touch()
     print(json.dumps(validate_site(destination)))

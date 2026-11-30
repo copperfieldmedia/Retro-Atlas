@@ -385,12 +385,62 @@
     {
       "path": "companions.part-076",
       "size": 4194304,
-      "sha256": "937e571af93e3f2497a40c4abed1d861f4caa39f5522cf6ff92d4d6343db0429"
+      "sha256": "3d46d5f2c57fe1ff0e0dd938b4d3e8ed188f2890038060ef7f9876ce187a3e82"
     },
     {
       "path": "companions.part-077",
-      "size": 19721,
-      "sha256": "0c50c3c460a249cb8eab86697594c417825ddfed64fb2fabffc5cf5f0cc4ac85"
+      "size": 4194304,
+      "sha256": "fcb5c4c65a9f60779a1690a3e8f7bcfcb23c2907cd3dea89b3b30384b7006392"
+    },
+    {
+      "path": "companions.part-078",
+      "size": 4194304,
+      "sha256": "79a43e57803afad39e693daa3297279cebb60731018d9a229a38975499e28f7c"
+    },
+    {
+      "path": "companions.part-079",
+      "size": 4194304,
+      "sha256": "8d145bd201161d47aa7db5d910f0dd1e318a324ca277388f5911a788a1bf2815"
+    },
+    {
+      "path": "companions.part-080",
+      "size": 4194304,
+      "sha256": "d3a5999894b5f90c4c6b355c9227a467389de748702eefa2abac5daa6aa8f354"
+    },
+    {
+      "path": "companions.part-081",
+      "size": 4194304,
+      "sha256": "2e089fd1ed422a5cede9d5eb7e74f889588a3908e5bd3c8f5ded4834099ea672"
+    },
+    {
+      "path": "companions.part-082",
+      "size": 4194304,
+      "sha256": "72a788227b83d786219bc73a11093967cafa8bcfb57c8b24fae763971c3f29ce"
+    },
+    {
+      "path": "companions.part-083",
+      "size": 4194304,
+      "sha256": "891627009364e7e575dcf37d5956c2408e66d5642769cf1feb8fb7f0aa3a00bd"
+    },
+    {
+      "path": "companions.part-084",
+      "size": 4194304,
+      "sha256": "2c952aa8e3c0eb2611d39d654fad1f610adc500715869c4550f26e308d0b1189"
+    },
+    {
+      "path": "companions.part-085",
+      "size": 4194304,
+      "sha256": "ad6b1d9c00c0a5de54a5a4340801019d587f75ec8549bb01193e7af1676bb420"
+    },
+    {
+      "path": "companions.part-086",
+      "size": 4194304,
+      "sha256": "dacb4743e686cdf90d6cd54dc13092a20367cce9decf2422d7ae63754fccabc4"
+    },
+    {
+      "path": "companions.part-087",
+      "size": 1121201,
+      "sha256": "e872185fb7fe54b472fbcc44c12301480de12209dc6ae195eb5c203704fd0b1e"
     }
   ],
   "files": [
@@ -5568,7 +5618,762 @@
       "path": "guides/earthworm-jim/guide.txt",
       "size": 831258,
       "sha256": "d4275917581b499c938f476bb69ab1619f3b819a619f8b13f18e7d47ba18c12b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/art-box-front-snescentral.jpg",
+      "size": 190815,
+      "sha256": "5e6052f455135608b6e5716c8bdbf4c91a19acfa781e01d734415bb3a56b8426"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/logo.png",
+      "size": 66897,
+      "sha256": "d133d7f2e1e87cbf20f397c49a02c635523e2966b00bd9435acbf5bb395dd385"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/manual-artifacts-sheet.jpeg",
+      "size": 92261,
+      "sha256": "108f78e0d363c6621ccda6ede9f4db5949bf513df99f86562273797644c494fa"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/manual-harry-sheet.jpeg",
+      "size": 83585,
+      "sha256": "e63a4f09c2c61065a62cfe85e12f7d635f7c1b4a28034b25e13e4287f648ca4d"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/manual-weapons-sheet.jpeg",
+      "size": 95665,
+      "sha256": "dd01f6241872b50f86d1bce9042475ab250aa2801e0301a4a9bc7c98cb2d7105"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/scene-ending-08.png",
+      "size": 12300,
+      "sha256": "12929049f5f6ac7d6bca3c5229319240909a710fe20f72ea4c5a7b287bfb3147"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/scene-father-reveal.png",
+      "size": 21820,
+      "sha256": "0b01f670c4db58349bd05fe717d84bb5beb841eb2265294420af86f9ea76f5cb"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/art/scene-letters-complete.png",
+      "size": 14499,
+      "sha256": "bc9266a44fb95c82b8e578bd5f53415e74f7c8aae12c02fe58dd0fe4bde24ab3"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-complete.mp3",
+      "size": 131178,
+      "sha256": "95699c1ad4d414cbb1e4d92205be127b49e6070599b9b4dcc3392d0c01010a9f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-complete.ogg",
+      "size": 57239,
+      "sha256": "5319511caa68514883e511c2297f5e23f896b6aedb7bc0829c3829cb67d4cb39"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-item.mp3",
+      "size": 17807,
+      "sha256": "9b8636d33705bdb3e027c020f86515380a403746288038eec24c0a17de8b1087"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-item.ogg",
+      "size": 12519,
+      "sha256": "366edcab2dc0c0fc72f428c3bfc96d0a4e28b9e37584e86deeac433c0c28fc94"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-jump.mp3",
+      "size": 8403,
+      "sha256": "f2b7b17e286a30b33d39ee642c78c01c4ef9cc11b4f13fe474ae5cc5ebcd8fee"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-jump.ogg",
+      "size": 7693,
+      "sha256": "6562704e3ff906b654ab6faf43040517c000509d44a597502f31242b31140ae2"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-menu.mp3",
+      "size": 26166,
+      "sha256": "ab53cb30939ea06a15b9782754d9bc6f3fc4553a407c38a90026269f2e0dd1ee"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-menu.ogg",
+      "size": 14888,
+      "sha256": "1ebcfc9169ed8e310396c4dccfaaf8751d0fe2a77117cf958203316e8b0976fe"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-torch.mp3",
+      "size": 47064,
+      "sha256": "57ca9c7659e1366335f8876a458476ee0f3030bd75de411c80630771314bd809"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-torch.ogg",
+      "size": 24216,
+      "sha256": "a7d235626af756da61adb2d2135f1c5c047b781646f2cad106e6e6957edfdb59"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vault-a.mp3",
+      "size": 32435,
+      "sha256": "0db6055fadacbf6b49902d395451938f327b71ee8a7710c02c5f0702ee9ed323"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vault-a.ogg",
+      "size": 18754,
+      "sha256": "bb2a49ea145b94a1b7c8efbde08859261051ad700cc3c99bfcfdf35703d10436"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vault-x.mp3",
+      "size": 32435,
+      "sha256": "0936297df6b0afa78ffa6fdeb24a3c35c96ca1da1b0c2d9d2c2305b3d05c5a09"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vault-x.ogg",
+      "size": 18360,
+      "sha256": "8c4b87d281985acfdac867e46a028554054942255e383ade6d4f3caf9ff3bc24"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vault-y.mp3",
+      "size": 32435,
+      "sha256": "c51d4273aeb4698e33297bd90c8f46539608ffdd63acc540d36cf18691f0a68f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vault-y.ogg",
+      "size": 17822,
+      "sha256": "888e857a631496966ededb7de6004f345604a62e2dae1577b77c04fc62ef19cb"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vine.mp3",
+      "size": 43407,
+      "sha256": "a5a2a9d2aae049f197900c60aa74367ecc495b9d4014816aeba2322305d53975"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/fx-vine.ogg",
+      "size": 25377,
+      "sha256": "06c0dbf9c646074c166bc2b762d2f3a3d2d683a9123e452048a4863a77d7aab3"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-ceiba-jungle.mp3",
+      "size": 641088,
+      "sha256": "dddfc7ad29247c90e64971567556ea437b91fb4e13e5338cd6a9d4b6532e65df"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-ceiba-jungle.ogg",
+      "size": 267892,
+      "sha256": "293e6fada7d3260a9b245fef2cc5435b4c91869018b441225c5246864c5bbc47"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-copan-temple.mp3",
+      "size": 641088,
+      "sha256": "bf555dd52104b4f16f59d546850becb590cc0c6ea518e6b86cf34659950381bf"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-copan-temple.ogg",
+      "size": 309492,
+      "sha256": "83724095ff8df3d6f4df725c9ea344df9a08fe7308a5d1b941298823fdf3d6f1"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-expedition-map.mp3",
+      "size": 641088,
+      "sha256": "41a38062740e16ec94a3b166f5e26a1f7611678ef816e01cd44232b3a323c1f5"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-expedition-map.ogg",
+      "size": 301613,
+      "sha256": "ed247bb79481b3585dca82ba3e56eec81a12c6a3a84ff84ebdf588e096dd96d2"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-lakamul-rain-forest.mp3",
+      "size": 641088,
+      "sha256": "e22d6511c8e8a446ad243c9e6075c304f8c704ef4bf9b6436bb5d2b1c5999fa3"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-lakamul-rain-forest.ogg",
+      "size": 310398,
+      "sha256": "60e55f39f5dacf7e73c89c044231c91fc55a140473acbb48210524a0dc6f4653"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-lost-city-of-copan.mp3",
+      "size": 641088,
+      "sha256": "6570c8efad27ac9437e34e2acfdfa827bdff9a49760cb469c0b262f86b13318a"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-lost-city-of-copan.ogg",
+      "size": 295524,
+      "sha256": "e24ec865a648c1f008a761b1f44d744827ddcabf779087bebcfdf2f184461e03"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-main-title.mp3",
+      "size": 641088,
+      "sha256": "e0ea9851293124cecf6f634c4dab34b18ac040dee6d851712f7896b16849f284"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-main-title.ogg",
+      "size": 274863,
+      "sha256": "572a34a6125b5e8e295a47a10fdab378d4cb3f186a8019a30f793bb9f0df8d21"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-panther-dance.mp3",
+      "size": 641088,
+      "sha256": "20ce8e072ba19dac25cd3bf8d261e2e72f252eac834079a90dc6af2d7f7fb95a"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-panther-dance.ogg",
+      "size": 263032,
+      "sha256": "098e176e45a21d2818fb774de1aabfa6d4a3e6ee1d7f7abd92c7bdd479456bce"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-runaway-mine-car.mp3",
+      "size": 641088,
+      "sha256": "64f67654b672d7aeac98c269a222828de8a45067374b73663f3049eb53a1a2e7"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-runaway-mine-car.ogg",
+      "size": 388987,
+      "sha256": "1217c5349f704071d4a295a8eb2627b75fcc8c52aed2227792849e8629fc51e8"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-tazamul-mines.mp3",
+      "size": 641088,
+      "sha256": "dfaf2f487c80b2815d2f01dc70a171164252a63112e0a38f4fb1a2eb892fb76c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-tazamul-mines.ogg",
+      "size": 370586,
+      "sha256": "ecf181224bc53526eb82640540a0c43a8184487705fd94d8c0363afbcfcb12cf"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-temple-of-tikal.mp3",
+      "size": 641088,
+      "sha256": "699b625dc45bcab3ff52b3389f43d2990bfdd82121b632bed16491304fb601ce"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-temple-of-tikal.ogg",
+      "size": 315487,
+      "sha256": "1256a76be64485bbee7f059d44222912862c1920ba101b78e73ddd95d2c2c286"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-tikal-ruins.mp3",
+      "size": 641088,
+      "sha256": "0ab807ae18f21a2a2e2c996ede39cbbbb4d2b67026e7fff61d8e4a9c69317a80"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-tikal-ruins.ogg",
+      "size": 285903,
+      "sha256": "7f6fd62cdc751b51bb9e475bd484d7af7a2086b43ae04c8ef4cb6a21b74a0dc6"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-twin-wildcats.mp3",
+      "size": 641088,
+      "sha256": "3f6d194909db2fc4da7f237267124d3c6b2808b26b0d5a4acb39e821ac391cba"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-twin-wildcats.ogg",
+      "size": 264956,
+      "sha256": "36f36771ae45b87b18f8c44b5b386a00de290ab38d9edbcdb4f6c90a3a1c3c3e"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-warrior-spirit.mp3",
+      "size": 641088,
+      "sha256": "de3553ef0fa47c79cf4c5e214b3d735f6fb7a5c282f6122aae4f3a0b2a8069cb"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-warrior-spirit.ogg",
+      "size": 257540,
+      "sha256": "4fca3df8d0f13f874dcdbc392fdf6ea4e04d6e4ba519d80b4341d65cc126364c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-xibalba-falls.mp3",
+      "size": 641088,
+      "sha256": "3ea1dd0b7ccf534a589796d9c56f5bc393caaf60ca402996ce6cbd29144054b7"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-xibalba-falls.ogg",
+      "size": 247949,
+      "sha256": "635d9ae4915ca565e9ade5e5d70b3fc5fd0c8ce1c9f717af84ced1400eef7e55"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-yaxchilan-lagoon.mp3",
+      "size": 641088,
+      "sha256": "1dbded3534a524c7b59aec0ddef4e98ff227125b831e08e4624c3e36fb660271"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/audio/music-yaxchilan-lagoon.ogg",
+      "size": 314323,
+      "sha256": "bfae7045b18eabac2f3dd739c8f5b02d1475351f8400298fc20185057d00196e"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/fonts/AtkinsonHyperlegibleNext-Variable.ttf",
+      "size": 114552,
+      "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/fonts/Cinzel-Variable.ttf",
+      "size": 125468,
+      "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/fonts/atkinsonhyperlegiblenext-OFL.txt",
+      "size": 4431,
+      "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/fonts/cinzel-OFL.txt",
+      "size": 4383,
+      "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/ceiba-jungle.png",
+      "size": 428090,
+      "sha256": "544b811f7c24f60bd229b3e927493ee80a2924b3cc5f87aefbf4d27f17db808b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/copan-temple.png",
+      "size": 653204,
+      "sha256": "dd81abc4859d8c6f04a9d1909270fc3d61f46d6f907a55d525ffc00d208c3580"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/lakamul-rain-forest.png",
+      "size": 313726,
+      "sha256": "747e4d15068a2e04f53e3b28d9ba5eb627d51ef623c9d9239ff6690524642cf0"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/lost-city-of-copan.png",
+      "size": 564689,
+      "sha256": "a6d034f4e7ce00af38c4be75d8e55c764be7640c63330f236adca91a6fe2163f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/miscellaneous.png",
+      "size": 136807,
+      "sha256": "73d32676f6c90cd71646c029526e0535320d0f6ce5bd730bc9c73c1608a8d0ca"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/runaway-mine-car.svg",
+      "size": 5620,
+      "sha256": "0d0af85b2fe24a587dd9363a4c19b82e548ff1b3e7797cfd5141f94067a9d8bc"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/tazamul-mines.png",
+      "size": 517639,
+      "sha256": "95524c7f0108edc83bc50546f78fbb0a1cbce08faf3250d889e7433fda381d6b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/temple-of-tikal.png",
+      "size": 353233,
+      "sha256": "12dd0973e04ee9171152c1fbd722d84111617e75c43c9b6023283b20ac222cbc"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/tikal-ruins.png",
+      "size": 354388,
+      "sha256": "1681a5b340eed4bcec64be4433e33564b478d03360ffb7246664c5759b17bc15"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/xibalba-falls.png",
+      "size": 2093358,
+      "sha256": "cbd780cc5089e236c9cbbece0f9eb58b9412c1d1de2d1c1d302f8252f62bcb70"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/maps/yaxchilan-lagoon.png",
+      "size": 846483,
+      "sha256": "01aec2780a18c5c6f0214469553b404fb92dd3f95dfe4e0de99249c2ec056b55"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0000.deflate",
+      "size": 189745,
+      "sha256": "96102442291e5af5cecef58b16c65052d05fcf1adbf43fe49b9e704ed75bde4e"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0001.deflate",
+      "size": 65413,
+      "sha256": "17fe1849a1497ca1ffff615f8c9053323d80683ed6fb6efaf68ad66e9611d397"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0002.deflate",
+      "size": 91544,
+      "sha256": "d2056a051bca019893cfc6e576c3c71d5f2c046df79e25e4ca23d00f1cae6d4f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0003.deflate",
+      "size": 82356,
+      "sha256": "fa43efbf40c6c421d4360643626884601d3a059f0621318bda429431f0df076d"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0004.deflate",
+      "size": 94610,
+      "sha256": "18553387bd0a0c2ef7b42c041c8699045792216d494ec27519c5a81f704cf714"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0008.deflate",
+      "size": 124430,
+      "sha256": "509ad509c796e87ff5cf4a9b36f1424e2c639648f4ba2eb20a05cc7ba252918e"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0009.deflate",
+      "size": 54375,
+      "sha256": "dff85547259f7bf359fb081199f1f511c94318296abf92351d70315e4f95ce2e"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0010.deflate",
+      "size": 15892,
+      "sha256": "4421a56b399ced898a96c0775123be5ef814a36563be5aad0c931bba3c2ed819"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0011.deflate",
+      "size": 10510,
+      "sha256": "2d39cc655e7d0f0157f6017d38a5d9e8bba3cc04f114f3387b40156c3d6ac1f7"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0012.deflate",
+      "size": 6558,
+      "sha256": "5607934404a65092bca240b197f1505fe8ebc27cd03a434c1f947baa93fa3dec"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0013.deflate",
+      "size": 5852,
+      "sha256": "bb3bc3f0a4edcd684ee1141a1b95d11323008e58c41c88f7a79efd75c334ecb1"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0014.deflate",
+      "size": 23285,
+      "sha256": "49a46bae68e699773f056357f0c8b8dab466651b8c7ba1bca7f15bd2da13199b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0015.deflate",
+      "size": 13111,
+      "sha256": "0787b67b75bbed5917e926e4d5477f545ae3e0091cad27e70e1bf6962b416256"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0016.deflate",
+      "size": 43400,
+      "sha256": "71f54d685c5ed4cbea7e3b14eb1ba68151b152d5a6006fdf228fcc835086de54"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0017.deflate",
+      "size": 22273,
+      "sha256": "ab634db896575eb661f8b528afdac5677607226a60f8d3479bb53d7efde7db26"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0018.deflate",
+      "size": 30031,
+      "sha256": "4804e4624256d3d2c8c403588290ee52f059dd29b2fb21c000a6f713b9efaa2f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0019.deflate",
+      "size": 16341,
+      "sha256": "cc5927ad217f8f02fefcca86ce30768e0e1c3810acdabf0f52e8d2b68cbeb426"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0020.deflate",
+      "size": 30101,
+      "sha256": "5fe92fc08c3367b58e0813325310e0a2c206d8d18bf8ee9bf238cf747d3fc599"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0021.deflate",
+      "size": 15914,
+      "sha256": "91f94005c6d03bec45225ca88031da3cbdc747498d7a03039a1a6961b436b7a8"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0022.deflate",
+      "size": 30022,
+      "sha256": "2392e1a4aa012a601d941221cb3e28570b8a236ca6001c49d369bd52aef3b959"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0023.deflate",
+      "size": 15370,
+      "sha256": "49082fdd17a346adb80f7edebc0ec40e4297e7a204d435becab836b95bb8d602"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0024.deflate",
+      "size": 40986,
+      "sha256": "122a531e1fb5de7c0cd2e290f7ee44a04c1f9544c6ba72e6af74d5304880ac59"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0025.deflate",
+      "size": 22877,
+      "sha256": "4407218c01ab6c53c4cf17724988d4310d07b4180b6f7865c179165286e9cdec"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0026.deflate",
+      "size": 620392,
+      "sha256": "7d370b4a3f58df31f449d8bb3422034737ef82c602524757ad35bd4249aa352b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0027.deflate",
+      "size": 259495,
+      "sha256": "05dd36ac705aa307fbad82949a4c2a4ff38ce072495b9891bb4dad79f5e35024"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0028.deflate",
+      "size": 637844,
+      "sha256": "af80fe51b3b97885d26c29ad8494367e375fb826de301e0ffeed8c7d51c92418"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0029.deflate",
+      "size": 301446,
+      "sha256": "aa681f0b78374912d795408e28268d2548aa90b5cc6a148dae7f607c8a70c90d"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0030.deflate",
+      "size": 581026,
+      "sha256": "f0ab21c5f1671676f39c59f5abf4057185ce045acfae281b1149dd53438e3eb7"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0031.deflate",
+      "size": 294701,
+      "sha256": "88c66286d0bf9fe074f29dac53ffce865d6211878464d8d467e8a696a5e480e5"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0032.deflate",
+      "size": 630209,
+      "sha256": "910b6bea836f54476c3e6c6bf522eac9703837bb20d40ffb0a187f767953cbaa"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0033.deflate",
+      "size": 303299,
+      "sha256": "c4d571e0f3fd1efdc962d9603f523391a9ff4e79991902a0b3cecb775c1d8b48"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0034.deflate",
+      "size": 637045,
+      "sha256": "0670c28f511e434a4287914f2b318abeae6c1dd10a4bcc7d61afb73d49a8f266"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0035.deflate",
+      "size": 287913,
+      "sha256": "47dbf6fa4914d2f47f005ec1b17a536b3303843b7f0d4184d78271903a6b6a73"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0036.deflate",
+      "size": 608431,
+      "sha256": "4875ad7d53e1b5d3aa56d3076d1b5275bdc34776ffbb7208c53815e2502eaa63"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0037.deflate",
+      "size": 267892,
+      "sha256": "654c57bf16a71f8bce75bc54737c12bff12bd1860760a06acf2b3087af75c4d1"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0038.deflate",
+      "size": 602565,
+      "sha256": "89400bba725fda2a5ed5d6a05307cfaaf8babe84b0c72c9b9bf97f8774ee8674"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0039.deflate",
+      "size": 256154,
+      "sha256": "65cfdc7f73faa8896e50ac8979af70680d78e8d0b545105f349997954f6ef6bf"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0040.deflate",
+      "size": 637333,
+      "sha256": "c98c15e67667a22f8697d8596476d04ed4494fa84f8cf2ed9b2c39ff594ca9e7"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0041.deflate",
+      "size": 383694,
+      "sha256": "bb0def503023ede3ec6afe38766bba605a6796f5690d674a2fdda71343450766"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0042.deflate",
+      "size": 637028,
+      "sha256": "2ee7f5d62274c61988b37bdafd4db511ac53073ebf5dbf8938a1c4f73c12b4f0"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0043.deflate",
+      "size": 365560,
+      "sha256": "e3417c92203973c9935b179ff35e06716b273411287bab55d0cfc4b32a17b162"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0044.deflate",
+      "size": 637457,
+      "sha256": "73c2d860d900678b41404ffa6633ee09276d5a2cae4947c281caa4a080d70211"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0045.deflate",
+      "size": 306835,
+      "sha256": "ff0b4b403669155b8701153ac74e16fd5fc032e73e90a9180726e545cd33717a"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0046.deflate",
+      "size": 608076,
+      "sha256": "3ad6a66d02cb86e53c1be74262b1b5ebc18147b41dc910e213003d56036413a0"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0047.deflate",
+      "size": 278386,
+      "sha256": "0cf90277790e20a2a1ee3f3b665eca99704e245eb939ff5e70a84ca8171f9b91"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0048.deflate",
+      "size": 598604,
+      "sha256": "9f72495ccba70538f1b2a5c8ab54a4cd5ee09fe87552589e0496671343dd364b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0049.deflate",
+      "size": 254653,
+      "sha256": "951fa2232e5177fb230335e1f8381e8f147d23bd75b648cc3601718fec2b89e9"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0050.deflate",
+      "size": 609626,
+      "sha256": "c0d5a06947c9627b642b2fc0f252f9eaebe23725a958d0c2e88ece8d1d86bc2c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0051.deflate",
+      "size": 250145,
+      "sha256": "8cea0e4435b5b224e2f38b2ce22797a4c1283c4db27ef5b3fb2a1bba652fc95c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0052.deflate",
+      "size": 489597,
+      "sha256": "3e6d2bbfa75cefd870bf5da4deb0857d692669585342f8f52ab340467be79e44"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0053.deflate",
+      "size": 240869,
+      "sha256": "add79f3423449046e3d54cc2695bb9e30ed2954926fc3e88f30cef35191330b7"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0054.deflate",
+      "size": 612363,
+      "sha256": "b83c92b64bf9ad1ff71a7e674c605d1e73faac8a922fb698182ec148e1e95b5f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0055.deflate",
+      "size": 307782,
+      "sha256": "9b73288e85268ea4ad4388017d6dca9b5341d8cca77a187492d6ef5143515389"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0056.deflate",
+      "size": 1991,
+      "sha256": "526507247e377c10b7fe34180c58638b53dfbd95c945d973040c9498a3f0f16c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0057.deflate",
+      "size": 59174,
+      "sha256": "2dd45d75bab04366d11ac06c7803c1819d9dc74f25df0b7caea7442e78ff7a81"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0058.deflate",
+      "size": 1970,
+      "sha256": "8113bfc940510631170e46677949cfd499deafadcb0a25f03c64da7589fdb09b"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0059.deflate",
+      "size": 60758,
+      "sha256": "3eabaadc7af83b3bd7f856a0b5ba6c03d053ce6f015e9896921ef35efda924a4"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0060.deflate",
+      "size": 423990,
+      "sha256": "b4cd231053ebc53776fd6c150c8a1bc0062689b9d5e0a65635c104c5f2175bd4"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0061.deflate",
+      "size": 640975,
+      "sha256": "ff4a9e4769ecd1f57bcb7983ced9189dff28ab528c33f4f81c417a1855c767ce"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0062.deflate",
+      "size": 310695,
+      "sha256": "16483ac484811006781087d5ba310e8e6c11aa4337ebdf7179a5da0009988d3c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0063.deflate",
+      "size": 560323,
+      "sha256": "edbc06f8f4a1850ba1fe840e52e17cabf6d70841679bd7b9a3faf4b016cd24e6"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0064.deflate",
+      "size": 133803,
+      "sha256": "f1643477cba01d929675beee820ee67b457096ab4eb0c65f439246cc35b8b254"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0065.deflate",
+      "size": 1591,
+      "sha256": "2b8faaa9418c2fbd319b2de5db07e3b36ed3d73e877b6da8550ace061a3cffb2"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0066.deflate",
+      "size": 511233,
+      "sha256": "66e7d82d85b2a17da09f2156d3ed6866805e94318a4e6568c6bb1e8c36a1e0a6"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0067.deflate",
+      "size": 344787,
+      "sha256": "61d3ad01ebbc858cc2fdc632f0fc5f975ed248969d7431f4f24b358636db5781"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0068.deflate",
+      "size": 348441,
+      "sha256": "701500d8ab43eeede490b48c9388f7affc55d748c3da7bc268f5556c2913bc8f"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0069.deflate",
+      "size": 2093264,
+      "sha256": "bc6e77c4a903b3040591595c0e7f0c0cf7276709e3a9bdcf9e0aaf7be863ef7c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/offline/pitfall-embedded-0070.deflate",
+      "size": 843991,
+      "sha256": "cfab77f209641dd0d4aa0e735a8472a374e4bbd3a380a18c45965ddd518bbab6"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/ceiba-jungle.png",
+      "size": 77634,
+      "sha256": "07f7ba7a649ec8e8d3e1209d2e001aa1b87e071de4c4c0904112624c6e2ec028"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/copan-temple.png",
+      "size": 60271,
+      "sha256": "d948ce76a546669ea70736514e39c504f72aafc12ac69d9b2baa565755f94424"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/lakamul-rain-forest.png",
+      "size": 49939,
+      "sha256": "4b0a26d62f8d5045cb68704dc7f42f01de40bdd45b772d1568a143ca0cf2d224"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/lost-city-of-copan.png",
+      "size": 93821,
+      "sha256": "d297b0332db0d1d7d6829d9531e6cf400915bf5ae90fc1e36ab930e668ee56e9"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/runaway-mine-car.png",
+      "size": 49513,
+      "sha256": "b848593fe55db96b56876d15507e0c9842e6bee76eb1b85c3d89e9404b5bdc0c"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/tazamul-mines.png",
+      "size": 49544,
+      "sha256": "da6d9c439a2ab95a28526b40978fb0627b439d4c129a96b0065cc279ca5a9bb4"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/temple-of-tikal.png",
+      "size": 58847,
+      "sha256": "c7e8126b476226265e5805ec40c40dd112b4e4bbb19bee6dfe524ac53f072768"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/tikal-ruins.png",
+      "size": 73770,
+      "sha256": "3ce6ef6ef28b91c9303a456393393169489d723aa3ef4501d40fe62c8ef2d760"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/warrior-spirit.png",
+      "size": 73896,
+      "sha256": "afd78117e77176e5814f12d559a5c3a2b135c59a58a3e770057705907fa4b039"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/xibalba-falls.png",
+      "size": 162232,
+      "sha256": "733f49c10e06b2dab10e93b9bbab56ef46a0367e9f9f2f679e2be59d03200a8d"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/assets/scenes/yaxchilan-lagoon.png",
+      "size": 104030,
+      "sha256": "cfb6d7293e93cb705a89307081e8406818bddbe051d408b43a275fe2f09534c2"
+    },
+    {
+      "path": "guides/pitfall-the-mayan-adventure/guide.txt",
+      "size": 1214450,
+      "sha256": "12a82a62deb98c72afde360d2db33ff9bb543b7bb700ee9f607016695fea1a9a"
     }
   ],
-  "sha256": "ec483b0527dab2c0bf2c629b6bd8a444c352eb13c8ab41131f32dfb77153921d"
+  "sha256": "ae3124096c504763de71e4dc226276d351ecb4b97c70ebbd96202697a4cf2194"
 }

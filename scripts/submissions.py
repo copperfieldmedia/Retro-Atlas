@@ -39,11 +39,11 @@ MAX_RATIO = 250
 # Entries without archive metadata predate release-backed community downloads.
 LEGACY_MAX_HTML = 96 * 1024 * 1024
 LEGACY_MAX_ZIP = 25_000_000
-# Conservative allowance for the six original browser companions and library
+# Conservative allowance for the seven owner-created browser companions and library
 # UI. Offline ZIPs are served from owned Releases, outside the Pages build.
 # Reassess this when replacing/adding original content.
 # Keep 5 MB below build_site.py's 950 MB guard for catalogue/metadata growth.
-BASE_COLLECTION_BYTES = 350_000_000
+BASE_COLLECTION_BYTES = 390_000_000
 MAX_APPROVAL_SITE_BYTES = 945_000_000
 RELEASE_PATH = re.compile(
     r"/[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9][A-Za-z0-9._-]{0,99}"
