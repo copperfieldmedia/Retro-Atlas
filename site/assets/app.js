@@ -323,7 +323,7 @@
     const fileInput = $('#guide-file');
     const fileStatus = $('#file-status');
     let fileValid = true;
-    const maxFileSize = 25 * 1024 * 1024;
+    const maxFileSize = 25_000_000;
 
     fileInput.addEventListener('change', async () => {
       fileValid = true;
