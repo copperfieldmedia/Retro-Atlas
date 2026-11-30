@@ -5,6 +5,8 @@
   const REPO_URL = `https://github.com/${REPOSITORY}`;
   const STORAGE_KEY = 'retro-atlas:shelf:v1';
   const LAST_GUIDE_KEY = 'retro-atlas:last-guide';
+  const DOWNLOAD_CACHE_KEY = 'retro-atlas:downloads:v1';
+  const DOWNLOAD_CACHE_AGE = 15 * 60 * 1000;
   const page = document.body.dataset.page;
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
@@ -104,8 +106,94 @@
     let platform = 'all';
     let savedOnly = false;
     let loading = false;
+    const downloadCounts = new Map();
+    let downloadsLoading = true;
     const stored = readStorage(STORAGE_KEY, []);
     let saved = new Set(Array.isArray(stored) ? stored.filter(value => typeof value === 'string') : []);
+
+    function validDownloadCount(record) {
+      return record && Number.isSafeInteger(record.count) && record.count >= 0
+        && Number.isSafeInteger(record.updatedAt) && record.updatedAt > 0
+        && record.updatedAt <= Date.now() + 60_000;
+    }
+
+    function paintDownloadCount(node) {
+      const record = downloadCounts.get(node.dataset.downloadCount);
+      if (validDownloadCount(record)) {
+        node.textContent = `${record.count.toLocaleString('en-GB')} ${record.count === 1 ? 'download' : 'downloads'}`;
+        const updated = new Date(record.updatedAt).toLocaleString('en-GB');
+        node.title = `GitHub-reported downloads of this offline edition. Last checked ${updated}.`;
+      } else {
+        node.textContent = downloadsLoading ? 'Checking downloads…' : 'Downloads unavailable';
+        node.title = 'Download counts are temporarily unavailable. You can still open and download this guide.';
+      }
+    }
+
+    function paintDownloadCounts() {
+      $$('[data-download-count]', $('#guide-grid')).forEach(paintDownloadCount);
+    }
+
+    async function loadDownloadCounts() {
+      const urls = new Set(guides.map(guide => releaseZIPURL(guide.download, true)).filter(Boolean));
+      const cached = readStorage(DOWNLOAD_CACHE_KEY, null);
+      for (const url of urls) {
+        const record = cached?.counts?.[url];
+        if (validDownloadCount(record)) downloadCounts.set(url, record);
+      }
+      paintDownloadCounts();
+      const now = Date.now();
+      const fresh = [...urls].every(url => {
+        const record = downloadCounts.get(url);
+        return validDownloadCount(record) && now - record.updatedAt < DOWNLOAD_CACHE_AGE;
+      });
+      const coolingDown = Number.isSafeInteger(cached?.retryAfter)
+        && cached.retryAfter > now && cached.retryAfter <= now + 2 * 60 * 1000;
+      if (!urls.size || fresh || coolingDown) {
+        downloadsLoading = false;
+        paintDownloadCounts();
+        return;
+      }
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12_000);
+      const found = new Set();
+      let failed = false;
+      try {
+        // One metadata request normally covers every card. Older releases are
+        // paginated only when a current guide's exact ZIP has not been found.
+        for (let pageNumber = 1; pageNumber <= 10; pageNumber += 1) {
+          const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/releases?per_page=100&page=${pageNumber}`, {
+            credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+            cache: 'no-cache', signal: controller.signal,
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!response.ok) throw new Error('Download counts unavailable');
+          const releases = await response.json();
+          if (!Array.isArray(releases)) throw new Error('Invalid release metadata');
+          for (const release of releases) {
+            if (!release || release.draft || !Array.isArray(release.assets)) continue;
+            for (const asset of release.assets) {
+              if (!asset || asset.state !== 'uploaded' || !urls.has(asset.browser_download_url)
+                || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) continue;
+              downloadCounts.set(asset.browser_download_url, { count: asset.download_count, updatedAt: Date.now() });
+              found.add(asset.browser_download_url);
+            }
+          }
+          if (found.size === urls.size || releases.length < 100) break;
+        }
+        failed = found.size < urls.size;
+      } catch (_) {
+        failed = true; // Retain any verified cached or partially refreshed counts.
+      } finally {
+        clearTimeout(timeout);
+        downloadsLoading = false;
+        writeStorage(DOWNLOAD_CACHE_KEY, {
+          counts: Object.fromEntries([...downloadCounts].filter(([url]) => urls.has(url))),
+          retryAfter: failed ? Date.now() + 2 * 60 * 1000 : 0
+        });
+        paintDownloadCounts();
+      }
+    }
 
     function updateSavedCount() { $('#saved-count').textContent = String(saved.size); }
 
@@ -172,6 +260,12 @@
       const author = element('p', 'card-author', `By ${guide.author || 'Retro Atlas'}`);
       if (guide.community) author.append(element('span', 'community-mark', 'Community'));
       body.append(author);
+      const countRow = element('p', 'card-download-count');
+      const count = element('span');
+      count.dataset.downloadCount = guide.download || '';
+      paintDownloadCount(count);
+      countRow.append(icon('download'), count);
+      body.append(countRow);
       article.append(body);
       const footer = element('div', 'card-footer');
       const open = element('a', 'open-guide', 'Open companion');
@@ -284,6 +378,7 @@
         $('#surprise-me').disabled = guides.length === 0;
         loading = false;
         render();
+        void loadDownloadCounts();
       } catch (_) {
         loading = false;
         $('#catalogue-error').hidden = false;
