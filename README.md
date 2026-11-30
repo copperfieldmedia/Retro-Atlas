@@ -1,2 +1,2 @@
 # Retro-Atlas
-A collection of interactive companions for classic video games.
+A collection of interactive guide companions for classic video games.
