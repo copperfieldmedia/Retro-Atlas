@@ -1,0 +1,13 @@
+.openai/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+/site/guides/ocarina-of-time/
+/site/guides/majoras-mask/
+/site/guides/super-mario-world/
+/site/guides/pugsleys-scavenger-hunt/
+/site/guides/comix-zone/
+/site/guides/earthworm-jim/
+/content/.companions.tar.gz

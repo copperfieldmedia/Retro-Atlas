@@ -1,0 +1,76 @@
+name: Community guide review
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+# Serialize each issue's edits/decisions. Across issues, the publication script's
+# non-force Git update rejects concurrent catalogue changes without losing work.
+# Comment bodies are never interpolated into shell commands.
+concurrency:
+  group: retro-atlas-submission-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  check-submission:
+    if: github.event_name == 'issues' && github.repository == 'copperfieldmedia/Retro-Atlas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Read trusted default-branch scripts
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Inspect the submitted package without executing it
+        run: python3 scripts/submissions.py intake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  owner-decision:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      github.repository == 'copperfieldmedia/Retro-Atlas' &&
+      github.event.comment.user.login == 'copperfieldmedia' &&
+      github.event.sender.login == 'copperfieldmedia' &&
+      !github.event.issue.pull_request &&
+      (startsWith(github.event.comment.body, '/approve ') ||
+       github.event.comment.body == '/decline' ||
+       github.event.comment.body == '/changes-requested')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      published: ${{ steps.moderate.outputs.published }}
+      commit: ${{ steps.moderate.outputs.commit }}
+    steps:
+      - name: Read trusted default-branch scripts
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Apply the owner's decision to the exact reviewed package
+        id: moderate
+        run: python3 scripts/submissions.py moderate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-approved-guide:
+    needs: owner-decision
+    if: needs.owner-decision.outputs.published == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main

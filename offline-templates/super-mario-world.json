@@ -1,0 +1,1207 @@
+{
+  "id": "super-mario-world",
+  "filename": "Super_Mario_World_Interactive_Companion.html",
+  "sourceSha256": "dd7bbd749d527beb162a84dbfadaac9e7ff102f1a5092cbdc4abb947d2ce56ca",
+  "assets": {
+    "smw-embedded-0000": {
+      "path": "assets/art/baby_blue.png",
+      "mime": "image/png",
+      "size": 192,
+      "compressed": false
+    },
+    "smw-embedded-0001": {
+      "path": "assets/art/baby_green.png",
+      "mime": "image/png",
+      "size": 184,
+      "compressed": false
+    },
+    "smw-embedded-0002": {
+      "path": "assets/art/baby_red.png",
+      "mime": "image/png",
+      "size": 180,
+      "compressed": false
+    },
+    "smw-embedded-0003": {
+      "path": "assets/art/baby_yellow.png",
+      "mime": "image/png",
+      "size": 178,
+      "compressed": false
+    },
+    "smw-embedded-0004": {
+      "path": "assets/art/baby_yoshi.png",
+      "mime": "image/png",
+      "size": 54305,
+      "compressed": false
+    },
+    "smw-embedded-0005": {
+      "path": "assets/art/big_boo.png",
+      "mime": "image/png",
+      "size": 38718,
+      "compressed": false
+    },
+    "smw-embedded-0006": {
+      "path": "assets/art/bowser.png",
+      "mime": "image/png",
+      "size": 4431130,
+      "compressed": true
+    },
+    "smw-embedded-0007": {
+      "path": "assets/art/cape_alt.png",
+      "mime": "image/png",
+      "size": 3044668,
+      "compressed": true
+    },
+    "smw-embedded-0008": {
+      "path": "assets/art/cape_mario.png",
+      "mime": "image/png",
+      "size": 296629,
+      "compressed": true
+    },
+    "smw-embedded-0009": {
+      "path": "assets/art/cape_portal.png",
+      "mime": "image/png",
+      "size": 50160,
+      "compressed": true
+    },
+    "smw-embedded-0010": {
+      "path": "assets/art/chocolate_scene.png",
+      "mime": "image/png",
+      "size": 5369218,
+      "compressed": false
+    },
+    "smw-embedded-0011": {
+      "path": "assets/art/dino_rhino.png",
+      "mime": "image/png",
+      "size": 456129,
+      "compressed": false
+    },
+    "smw-embedded-0012": {
+      "path": "assets/art/dino_torch.png",
+      "mime": "image/png",
+      "size": 528984,
+      "compressed": true
+    },
+    "smw-embedded-0013": {
+      "path": "assets/art/dinosaur_land.png",
+      "mime": "image/png",
+      "size": 4995418,
+      "compressed": false
+    },
+    "smw-embedded-0014": {
+      "path": "assets/art/donut_scene.png",
+      "mime": "image/png",
+      "size": 4386568,
+      "compressed": false
+    },
+    "smw-embedded-0015": {
+      "path": "assets/art/fall_mask.png",
+      "mime": "image/png",
+      "size": 213,
+      "compressed": false
+    },
+    "smw-embedded-0016": {
+      "path": "assets/art/fall_pidgit.png",
+      "mime": "image/png",
+      "size": 157,
+      "compressed": false
+    },
+    "smw-embedded-0017": {
+      "path": "assets/art/fall_pumpkin.png",
+      "mime": "image/png",
+      "size": 209,
+      "compressed": false
+    },
+    "smw-embedded-0018": {
+      "path": "assets/art/forest_scene.png",
+      "mime": "image/png",
+      "size": 5809671,
+      "compressed": true
+    },
+    "smw-embedded-0019": {
+      "path": "assets/art/fuzzy.png",
+      "mime": "image/png",
+      "size": 10135,
+      "compressed": false
+    },
+    "smw-embedded-0020": {
+      "path": "assets/art/hero_alt.png",
+      "mime": "image/png",
+      "size": 169973,
+      "compressed": true
+    },
+    "smw-embedded-0021": {
+      "path": "assets/art/icon_1up.png",
+      "mime": "image/png",
+      "size": 174,
+      "compressed": false
+    },
+    "smw-embedded-0022": {
+      "path": "assets/art/icon_balloon.png",
+      "mime": "image/png",
+      "size": 182,
+      "compressed": false
+    },
+    "smw-embedded-0023": {
+      "path": "assets/art/icon_dragon_coin.png",
+      "mime": "image/png",
+      "size": 227,
+      "compressed": false
+    },
+    "smw-embedded-0024": {
+      "path": "assets/art/icon_feather.png",
+      "mime": "image/png",
+      "size": 145,
+      "compressed": false
+    },
+    "smw-embedded-0025": {
+      "path": "assets/art/icon_flower.png",
+      "mime": "image/png",
+      "size": 185,
+      "compressed": false
+    },
+    "smw-embedded-0026": {
+      "path": "assets/art/icon_key.png",
+      "mime": "image/png",
+      "size": 207,
+      "compressed": false
+    },
+    "smw-embedded-0027": {
+      "path": "assets/art/icon_keyhole.png",
+      "mime": "image/png",
+      "size": 111,
+      "compressed": false
+    },
+    "smw-embedded-0028": {
+      "path": "assets/art/icon_moon.png",
+      "mime": "image/png",
+      "size": 137,
+      "compressed": false
+    },
+    "smw-embedded-0029": {
+      "path": "assets/art/icon_mushroom.png",
+      "mime": "image/png",
+      "size": 184,
+      "compressed": false
+    },
+    "smw-embedded-0030": {
+      "path": "assets/art/icon_pswitch.png",
+      "mime": "image/png",
+      "size": 170,
+      "compressed": false
+    },
+    "smw-embedded-0031": {
+      "path": "assets/art/icon_silver_switch.png",
+      "mime": "image/png",
+      "size": 173,
+      "compressed": false
+    },
+    "smw-embedded-0032": {
+      "path": "assets/art/icon_star_road.png",
+      "mime": "image/png",
+      "size": 173,
+      "compressed": false
+    },
+    "smw-embedded-0033": {
+      "path": "assets/art/icon_star.png",
+      "mime": "image/png",
+      "size": 138,
+      "compressed": false
+    },
+    "smw-embedded-0034": {
+      "path": "assets/art/icon_wings.png",
+      "mime": "image/png",
+      "size": 220,
+      "compressed": false
+    },
+    "smw-embedded-0035": {
+      "path": "assets/art/key_art.png",
+      "mime": "image/png",
+      "size": 72989,
+      "compressed": false
+    },
+    "smw-embedded-0036": {
+      "path": "assets/art/key_scene.png",
+      "mime": "image/png",
+      "size": 1680128,
+      "compressed": false
+    },
+    "smw-embedded-0037": {
+      "path": "assets/art/logo.png",
+      "mime": "image/png",
+      "size": 205593,
+      "compressed": true
+    },
+    "smw-embedded-0038": {
+      "path": "assets/art/luigi_peach.png",
+      "mime": "image/png",
+      "size": 85742,
+      "compressed": false
+    },
+    "smw-embedded-0039": {
+      "path": "assets/art/magikoopa_cutout.png",
+      "mime": "image/png",
+      "size": 61710,
+      "compressed": true
+    },
+    "smw-embedded-0040": {
+      "path": "assets/art/magikoopa.png",
+      "mime": "image/png",
+      "size": 493090,
+      "compressed": true
+    },
+    "smw-embedded-0041": {
+      "path": "assets/art/mario_yoshi.png",
+      "mime": "image/png",
+      "size": 1862892,
+      "compressed": true
+    },
+    "smw-embedded-0042": {
+      "path": "assets/art/mario.png",
+      "mime": "image/png",
+      "size": 142933,
+      "compressed": false
+    },
+    "smw-embedded-0043": {
+      "path": "assets/art/mechakoopa.png",
+      "mime": "image/png",
+      "size": 14619,
+      "compressed": false
+    },
+    "smw-embedded-0044": {
+      "path": "assets/art/ninji.png",
+      "mime": "image/png",
+      "size": 101621,
+      "compressed": false
+    },
+    "smw-embedded-0045": {
+      "path": "assets/art/rex.png",
+      "mime": "image/png",
+      "size": 149947,
+      "compressed": true
+    },
+    "smw-embedded-0046": {
+      "path": "assets/art/reznor.png",
+      "mime": "image/png",
+      "size": 78241,
+      "compressed": false
+    },
+    "smw-embedded-0047": {
+      "path": "assets/art/shell_blue.png",
+      "mime": "image/png",
+      "size": 190,
+      "compressed": false
+    },
+    "smw-embedded-0048": {
+      "path": "assets/art/shell_green.png",
+      "mime": "image/png",
+      "size": 189,
+      "compressed": false
+    },
+    "smw-embedded-0049": {
+      "path": "assets/art/shell_red.png",
+      "mime": "image/png",
+      "size": 186,
+      "compressed": false
+    },
+    "smw-embedded-0050": {
+      "path": "assets/art/shell_yellow.png",
+      "mime": "image/png",
+      "size": 188,
+      "compressed": false
+    },
+    "smw-embedded-0051": {
+      "path": "assets/art/special_scene.jpg",
+      "mime": "image/jpeg",
+      "size": 540897,
+      "compressed": true
+    },
+    "smw-embedded-0052": {
+      "path": "assets/art/sprite_mario.png",
+      "mime": "image/png",
+      "size": 240,
+      "compressed": false
+    },
+    "smw-embedded-0053": {
+      "path": "assets/art/sprite_rider_blue.png",
+      "mime": "image/png",
+      "size": 405,
+      "compressed": false
+    },
+    "smw-embedded-0054": {
+      "path": "assets/art/sprite_rider_green.png",
+      "mime": "image/png",
+      "size": 451,
+      "compressed": false
+    },
+    "smw-embedded-0055": {
+      "path": "assets/art/sprite_rider_red.png",
+      "mime": "image/png",
+      "size": 361,
+      "compressed": false
+    },
+    "smw-embedded-0056": {
+      "path": "assets/art/sprite_rider_yellow.png",
+      "mime": "image/png",
+      "size": 436,
+      "compressed": false
+    },
+    "smw-embedded-0057": {
+      "path": "assets/art/sprite_yoshi_blue.png",
+      "mime": "image/png",
+      "size": 258,
+      "compressed": false
+    },
+    "smw-embedded-0058": {
+      "path": "assets/art/sprite_yoshi_green.png",
+      "mime": "image/png",
+      "size": 258,
+      "compressed": false
+    },
+    "smw-embedded-0059": {
+      "path": "assets/art/sprite_yoshi_red.png",
+      "mime": "image/png",
+      "size": 258,
+      "compressed": false
+    },
+    "smw-embedded-0060": {
+      "path": "assets/art/sprite_yoshi_yellow.png",
+      "mime": "image/png",
+      "size": 258,
+      "compressed": false
+    },
+    "smw-embedded-0061": {
+      "path": "assets/art/star_scene.png",
+      "mime": "image/png",
+      "size": 5942906,
+      "compressed": true
+    },
+    "smw-embedded-0062": {
+      "path": "assets/art/switch_blue.png",
+      "mime": "image/png",
+      "size": 257,
+      "compressed": false
+    },
+    "smw-embedded-0063": {
+      "path": "assets/art/switch_green.png",
+      "mime": "image/png",
+      "size": 257,
+      "compressed": false
+    },
+    "smw-embedded-0064": {
+      "path": "assets/art/switch_red.png",
+      "mime": "image/png",
+      "size": 247,
+      "compressed": false
+    },
+    "smw-embedded-0065": {
+      "path": "assets/art/switch_yellow.png",
+      "mime": "image/png",
+      "size": 257,
+      "compressed": false
+    },
+    "smw-embedded-0066": {
+      "path": "assets/art/yoshi_blue_cutout.png",
+      "mime": "image/png",
+      "size": 29419,
+      "compressed": true
+    },
+    "smw-embedded-0067": {
+      "path": "assets/art/yoshi_blue.png",
+      "mime": "image/png",
+      "size": 393999,
+      "compressed": true
+    },
+    "smw-embedded-0068": {
+      "path": "assets/art/yoshi_red.png",
+      "mime": "image/png",
+      "size": 30760,
+      "compressed": false
+    },
+    "smw-embedded-0069": {
+      "path": "assets/art/yoshi_yellow.png",
+      "mime": "image/png",
+      "size": 42858,
+      "compressed": true
+    },
+    "smw-embedded-0070": {
+      "path": "assets/art/yoshi.png",
+      "mime": "image/png",
+      "size": 230233,
+      "compressed": true
+    },
+    "smw-embedded-0071": {
+      "path": "assets/audio/castle-clear.wav",
+      "mime": "audio/wav",
+      "size": 358150,
+      "compressed": true
+    },
+    "smw-embedded-0072": {
+      "path": "assets/audio/coin.wav",
+      "mime": "audio/wav",
+      "size": 18570,
+      "compressed": true
+    },
+    "smw-embedded-0073": {
+      "path": "assets/audio/course-clear.wav",
+      "mime": "audio/wav",
+      "size": 330432,
+      "compressed": true
+    },
+    "smw-embedded-0074": {
+      "path": "assets/audio/dragon.wav",
+      "mime": "audio/wav",
+      "size": 15804,
+      "compressed": true
+    },
+    "smw-embedded-0075": {
+      "path": "assets/audio/egg.wav",
+      "mime": "audio/wav",
+      "size": 22660,
+      "compressed": true
+    },
+    "smw-embedded-0076": {
+      "path": "assets/audio/feather.wav",
+      "mime": "audio/wav",
+      "size": 45736,
+      "compressed": true
+    },
+    "smw-embedded-0077": {
+      "path": "assets/audio/jump.wav",
+      "mime": "audio/wav",
+      "size": 14738,
+      "compressed": true
+    },
+    "smw-embedded-0078": {
+      "path": "assets/audio/keyhole.wav",
+      "mime": "audio/wav",
+      "size": 93140,
+      "compressed": true
+    },
+    "smw-embedded-0079": {
+      "path": "assets/audio/map-move.wav",
+      "mime": "audio/wav",
+      "size": 6976,
+      "compressed": true
+    },
+    "smw-embedded-0080": {
+      "path": "assets/audio/midway.wav",
+      "mime": "audio/wav",
+      "size": 36524,
+      "compressed": true
+    },
+    "smw-embedded-0081": {
+      "path": "assets/audio/music_athletic.mp3",
+      "mime": "audio/mpeg",
+      "size": 591711,
+      "compressed": true
+    },
+    "smw-embedded-0082": {
+      "path": "assets/audio/music_bonus.mp3",
+      "mime": "audio/mpeg",
+      "size": 581623,
+      "compressed": true
+    },
+    "smw-embedded-0083": {
+      "path": "assets/audio/music_bowser.mp3",
+      "mime": "audio/mpeg",
+      "size": 581082,
+      "compressed": true
+    },
+    "smw-embedded-0084": {
+      "path": "assets/audio/music_castle.mp3",
+      "mime": "audio/mpeg",
+      "size": 591722,
+      "compressed": true
+    },
+    "smw-embedded-0085": {
+      "path": "assets/audio/music_forest_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 581613,
+      "compressed": true
+    },
+    "smw-embedded-0086": {
+      "path": "assets/audio/music_ghost.mp3",
+      "mime": "audio/mpeg",
+      "size": 591714,
+      "compressed": true
+    },
+    "smw-embedded-0087": {
+      "path": "assets/audio/music_ground.mp3",
+      "mime": "audio/mpeg",
+      "size": 591709,
+      "compressed": true
+    },
+    "smw-embedded-0088": {
+      "path": "assets/audio/music_koopalings.mp3",
+      "mime": "audio/mpeg",
+      "size": 581617,
+      "compressed": true
+    },
+    "smw-embedded-0089": {
+      "path": "assets/audio/music_main_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 581607,
+      "compressed": true
+    },
+    "smw-embedded-0090": {
+      "path": "assets/audio/music_p_switch.mp3",
+      "mime": "audio/mpeg",
+      "size": 481818,
+      "compressed": true
+    },
+    "smw-embedded-0091": {
+      "path": "assets/audio/music_special_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 581608,
+      "compressed": true
+    },
+    "smw-embedded-0092": {
+      "path": "assets/audio/music_star_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 422258,
+      "compressed": true
+    },
+    "smw-embedded-0093": {
+      "path": "assets/audio/music_underground.mp3",
+      "mime": "audio/mpeg",
+      "size": 581608,
+      "compressed": true
+    },
+    "smw-embedded-0094": {
+      "path": "assets/audio/music_underwater.mp3",
+      "mime": "audio/mpeg",
+      "size": 581607,
+      "compressed": true
+    },
+    "smw-embedded-0095": {
+      "path": "assets/audio/music_valley_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 581611,
+      "compressed": true
+    },
+    "smw-embedded-0096": {
+      "path": "assets/audio/music_vanilla_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 581607,
+      "compressed": true
+    },
+    "smw-embedded-0097": {
+      "path": "assets/audio/music_yoshi_ground.mp3",
+      "mime": "audio/mpeg",
+      "size": 581098,
+      "compressed": true
+    },
+    "smw-embedded-0098": {
+      "path": "assets/audio/music_yoshi_map.mp3",
+      "mime": "audio/mpeg",
+      "size": 481480,
+      "compressed": true
+    },
+    "smw-embedded-0099": {
+      "path": "assets/audio/one-up.wav",
+      "mime": "audio/wav",
+      "size": 21972,
+      "compressed": true
+    },
+    "smw-embedded-0100": {
+      "path": "assets/audio/pause.wav",
+      "mime": "audio/wav",
+      "size": 26328,
+      "compressed": true
+    },
+    "smw-embedded-0101": {
+      "path": "assets/audio/power-up.wav",
+      "mime": "audio/wav",
+      "size": 37402,
+      "compressed": true
+    },
+    "smw-embedded-0102": {
+      "path": "assets/audio/switch.wav",
+      "mime": "audio/wav",
+      "size": 11830,
+      "compressed": true
+    },
+    "smw-embedded-0103": {
+      "path": "assets/audio/tongue.wav",
+      "mime": "audio/wav",
+      "size": 13124,
+      "compressed": true
+    },
+    "smw-embedded-0104": {
+      "path": "assets/audio/yoshi.wav",
+      "mime": "audio/wav",
+      "size": 24006,
+      "compressed": true
+    },
+    "smw-embedded-0105": {
+      "path": "assets/fonts/display.ttf",
+      "mime": "font/ttf",
+      "size": 28092,
+      "compressed": true
+    },
+    "smw-embedded-0106": {
+      "path": "assets/fonts/OFL.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 4392,
+      "compressed": true
+    },
+    "smw-embedded-0107": {
+      "path": "assets/maps/a_butter-bridge-1.png",
+      "mime": "image/png",
+      "size": 34903,
+      "compressed": true
+    },
+    "smw-embedded-0108": {
+      "path": "assets/maps/a_butter-bridge-2.png",
+      "mime": "image/png",
+      "size": 42665,
+      "compressed": true
+    },
+    "smw-embedded-0109": {
+      "path": "assets/maps/a_cheesebridgearea.png",
+      "mime": "image/png",
+      "size": 86601,
+      "compressed": true
+    },
+    "smw-embedded-0110": {
+      "path": "assets/maps/a_cookie-mountain.png",
+      "mime": "image/png",
+      "size": 57942,
+      "compressed": true
+    },
+    "smw-embedded-0111": {
+      "path": "assets/maps/a_donut-ghosthouse.png",
+      "mime": "image/png",
+      "size": 62510,
+      "compressed": true
+    },
+    "smw-embedded-0112": {
+      "path": "assets/maps/a_donut-plains-1.png",
+      "mime": "image/png",
+      "size": 86621,
+      "compressed": true
+    },
+    "smw-embedded-0113": {
+      "path": "assets/maps/a_donut-plains-2.png",
+      "mime": "image/png",
+      "size": 63602,
+      "compressed": true
+    },
+    "smw-embedded-0114": {
+      "path": "assets/maps/a_donut-plains-3.png",
+      "mime": "image/png",
+      "size": 63641,
+      "compressed": true
+    },
+    "smw-embedded-0115": {
+      "path": "assets/maps/a_donut-plains-4.png",
+      "mime": "image/png",
+      "size": 64521,
+      "compressed": true
+    },
+    "smw-embedded-0116": {
+      "path": "assets/maps/a_donut-secret-1.png",
+      "mime": "image/png",
+      "size": 102672,
+      "compressed": true
+    },
+    "smw-embedded-0117": {
+      "path": "assets/maps/a_donut-secret-2.png",
+      "mime": "image/png",
+      "size": 59848,
+      "compressed": true
+    },
+    "smw-embedded-0118": {
+      "path": "assets/maps/a_donut-secret-ghosthouse.png",
+      "mime": "image/png",
+      "size": 57274,
+      "compressed": true
+    },
+    "smw-embedded-0119": {
+      "path": "assets/maps/a_green-switchpalace.png",
+      "mime": "image/png",
+      "size": 15441,
+      "compressed": true
+    },
+    "smw-embedded-0120": {
+      "path": "assets/maps/a_iggys-castle.png",
+      "mime": "image/png",
+      "size": 47126,
+      "compressed": true
+    },
+    "smw-embedded-0121": {
+      "path": "assets/maps/a_lemmys-castle.png",
+      "mime": "image/png",
+      "size": 95985,
+      "compressed": true
+    },
+    "smw-embedded-0122": {
+      "path": "assets/maps/a_ludwigs-castle.png",
+      "mime": "image/png",
+      "size": 128819,
+      "compressed": true
+    },
+    "smw-embedded-0123": {
+      "path": "assets/maps/a_mortons-castle.png",
+      "mime": "image/png",
+      "size": 83874,
+      "compressed": true
+    },
+    "smw-embedded-0124": {
+      "path": "assets/maps/a_red-switchpalace.png",
+      "mime": "image/png",
+      "size": 14489,
+      "compressed": true
+    },
+    "smw-embedded-0125": {
+      "path": "assets/maps/a_soda-lake.png",
+      "mime": "image/png",
+      "size": 53111,
+      "compressed": true
+    },
+    "smw-embedded-0126": {
+      "path": "assets/maps/a_topsecretarea.png",
+      "mime": "image/png",
+      "size": 9919,
+      "compressed": true
+    },
+    "smw-embedded-0127": {
+      "path": "assets/maps/a_vanilla-dome-1.png",
+      "mime": "image/png",
+      "size": 86337,
+      "compressed": true
+    },
+    "smw-embedded-0128": {
+      "path": "assets/maps/a_vanilla-dome-2.png",
+      "mime": "image/png",
+      "size": 93575,
+      "compressed": true
+    },
+    "smw-embedded-0129": {
+      "path": "assets/maps/a_vanilla-dome-3.png",
+      "mime": "image/png",
+      "size": 205111,
+      "compressed": true
+    },
+    "smw-embedded-0130": {
+      "path": "assets/maps/a_vanilla-dome-4.png",
+      "mime": "image/png",
+      "size": 68034,
+      "compressed": true
+    },
+    "smw-embedded-0131": {
+      "path": "assets/maps/a_vanilla-fortress.png",
+      "mime": "image/png",
+      "size": 126151,
+      "compressed": true
+    },
+    "smw-embedded-0132": {
+      "path": "assets/maps/a_vanilla-ghosthouse.png",
+      "mime": "image/png",
+      "size": 124404,
+      "compressed": true
+    },
+    "smw-embedded-0133": {
+      "path": "assets/maps/a_vanilla-secret-1.png",
+      "mime": "image/png",
+      "size": 77489,
+      "compressed": true
+    },
+    "smw-embedded-0134": {
+      "path": "assets/maps/a_vanilla-secret-2.png",
+      "mime": "image/png",
+      "size": 56358,
+      "compressed": true
+    },
+    "smw-embedded-0135": {
+      "path": "assets/maps/a_vanilla-secret-3.png",
+      "mime": "image/png",
+      "size": 33890,
+      "compressed": true
+    },
+    "smw-embedded-0136": {
+      "path": "assets/maps/a_yellow-switchpalace.png",
+      "mime": "image/png",
+      "size": 14468,
+      "compressed": true
+    },
+    "smw-embedded-0137": {
+      "path": "assets/maps/a_yoshis-house.png",
+      "mime": "image/png",
+      "size": 10231,
+      "compressed": true
+    },
+    "smw-embedded-0138": {
+      "path": "assets/maps/a_yoshis-island-1.png",
+      "mime": "image/png",
+      "size": 53408,
+      "compressed": true
+    },
+    "smw-embedded-0139": {
+      "path": "assets/maps/a_yoshis-island-2.png",
+      "mime": "image/png",
+      "size": 58399,
+      "compressed": true
+    },
+    "smw-embedded-0140": {
+      "path": "assets/maps/a_yoshis-island-3.png",
+      "mime": "image/png",
+      "size": 66244,
+      "compressed": true
+    },
+    "smw-embedded-0141": {
+      "path": "assets/maps/a_yoshis-island-4.png",
+      "mime": "image/png",
+      "size": 54257,
+      "compressed": true
+    },
+    "smw-embedded-0142": {
+      "path": "assets/maps/b_blue-switchpalace.png",
+      "mime": "image/png",
+      "size": 14326,
+      "compressed": true
+    },
+    "smw-embedded-0143": {
+      "path": "assets/maps/b_chocolate-fortress.png",
+      "mime": "image/png",
+      "size": 62885,
+      "compressed": true
+    },
+    "smw-embedded-0144": {
+      "path": "assets/maps/b_chocolate-ghosthouse.png",
+      "mime": "image/png",
+      "size": 50982,
+      "compressed": true
+    },
+    "smw-embedded-0145": {
+      "path": "assets/maps/b_chocolate-secret.png",
+      "mime": "image/png",
+      "size": 179960,
+      "compressed": true
+    },
+    "smw-embedded-0146": {
+      "path": "assets/maps/b_chocolateisland-1.png",
+      "mime": "image/png",
+      "size": 91882,
+      "compressed": true
+    },
+    "smw-embedded-0147": {
+      "path": "assets/maps/b_chocolateisland-2.png",
+      "mime": "image/png",
+      "size": 187731,
+      "compressed": true
+    },
+    "smw-embedded-0148": {
+      "path": "assets/maps/b_chocolateisland-3.png",
+      "mime": "image/png",
+      "size": 61787,
+      "compressed": true
+    },
+    "smw-embedded-0149": {
+      "path": "assets/maps/b_chocolateisland-4.png",
+      "mime": "image/png",
+      "size": 190857,
+      "compressed": true
+    },
+    "smw-embedded-0150": {
+      "path": "assets/maps/b_chocolateisland-5.png",
+      "mime": "image/png",
+      "size": 65395,
+      "compressed": true
+    },
+    "smw-embedded-0151": {
+      "path": "assets/maps/b_forest-fortress.png",
+      "mime": "image/png",
+      "size": 78216,
+      "compressed": true
+    },
+    "smw-embedded-0152": {
+      "path": "assets/maps/b_forest-ghosthouse.png",
+      "mime": "image/png",
+      "size": 61016,
+      "compressed": true
+    },
+    "smw-embedded-0153": {
+      "path": "assets/maps/b_forest-secretarea.png",
+      "mime": "image/png",
+      "size": 35909,
+      "compressed": true
+    },
+    "smw-embedded-0154": {
+      "path": "assets/maps/b_forestofillusion-1.png",
+      "mime": "image/png",
+      "size": 62420,
+      "compressed": true
+    },
+    "smw-embedded-0155": {
+      "path": "assets/maps/b_forestofillusion-2.png",
+      "mime": "image/png",
+      "size": 57008,
+      "compressed": true
+    },
+    "smw-embedded-0156": {
+      "path": "assets/maps/b_forestofillusion-3.png",
+      "mime": "image/png",
+      "size": 73972,
+      "compressed": true
+    },
+    "smw-embedded-0157": {
+      "path": "assets/maps/b_forestofillusion-4.png",
+      "mime": "image/png",
+      "size": 76973,
+      "compressed": true
+    },
+    "smw-embedded-0158": {
+      "path": "assets/maps/b_larrys-castle.png",
+      "mime": "image/png",
+      "size": 91102,
+      "compressed": true
+    },
+    "smw-embedded-0159": {
+      "path": "assets/maps/b_roys-castle.png",
+      "mime": "image/png",
+      "size": 55466,
+      "compressed": true
+    },
+    "smw-embedded-0160": {
+      "path": "assets/maps/b_valleyofbowser-1.png",
+      "mime": "image/png",
+      "size": 90532,
+      "compressed": true
+    },
+    "smw-embedded-0161": {
+      "path": "assets/maps/b_valleyofbowser-2.png",
+      "mime": "image/png",
+      "size": 57826,
+      "compressed": true
+    },
+    "smw-embedded-0162": {
+      "path": "assets/maps/b_valleyofbowser-3.png",
+      "mime": "image/png",
+      "size": 82903,
+      "compressed": true
+    },
+    "smw-embedded-0163": {
+      "path": "assets/maps/b_valleyofbowser-4.png",
+      "mime": "image/png",
+      "size": 78938,
+      "compressed": true
+    },
+    "smw-embedded-0164": {
+      "path": "assets/maps/b_valleyofbowser-bowserscastle.png",
+      "mime": "image/png",
+      "size": 363785,
+      "compressed": true
+    },
+    "smw-embedded-0165": {
+      "path": "assets/maps/b_valleyofbowser-fortress.png",
+      "mime": "image/png",
+      "size": 41633,
+      "compressed": true
+    },
+    "smw-embedded-0166": {
+      "path": "assets/maps/b_valleyofbowser-ghosthouse.png",
+      "mime": "image/png",
+      "size": 161370,
+      "compressed": true
+    },
+    "smw-embedded-0167": {
+      "path": "assets/maps/b_valleyofbowser-sunkenghostship.png",
+      "mime": "image/png",
+      "size": 126377,
+      "compressed": true
+    },
+    "smw-embedded-0168": {
+      "path": "assets/maps/b_wendys-castle.png",
+      "mime": "image/png",
+      "size": 58396,
+      "compressed": true
+    },
+    "smw-embedded-0169": {
+      "path": "assets/maps/c_awesome.png",
+      "mime": "image/png",
+      "size": 45907,
+      "compressed": true
+    },
+    "smw-embedded-0170": {
+      "path": "assets/maps/c_funky.png",
+      "mime": "image/png",
+      "size": 46314,
+      "compressed": true
+    },
+    "smw-embedded-0171": {
+      "path": "assets/maps/c_gnarly.png",
+      "mime": "image/png",
+      "size": 48396,
+      "compressed": true
+    },
+    "smw-embedded-0172": {
+      "path": "assets/maps/c_groovy.png",
+      "mime": "image/png",
+      "size": 43154,
+      "compressed": true
+    },
+    "smw-embedded-0173": {
+      "path": "assets/maps/c_mondo.png",
+      "mime": "image/png",
+      "size": 45911,
+      "compressed": true
+    },
+    "smw-embedded-0174": {
+      "path": "assets/maps/c_outrageous.png",
+      "mime": "image/png",
+      "size": 53653,
+      "compressed": true
+    },
+    "smw-embedded-0175": {
+      "path": "assets/maps/c_star_world_1.png",
+      "mime": "image/png",
+      "size": 67985,
+      "compressed": true
+    },
+    "smw-embedded-0176": {
+      "path": "assets/maps/c_star_world_2.png",
+      "mime": "image/png",
+      "size": 39009,
+      "compressed": true
+    },
+    "smw-embedded-0177": {
+      "path": "assets/maps/c_star_world_3.png",
+      "mime": "image/png",
+      "size": 12158,
+      "compressed": true
+    },
+    "smw-embedded-0178": {
+      "path": "assets/maps/c_star_world_4.png",
+      "mime": "image/png",
+      "size": 40200,
+      "compressed": true
+    },
+    "smw-embedded-0179": {
+      "path": "assets/maps/c_star_world_5.png",
+      "mime": "image/png",
+      "size": 27236,
+      "compressed": true
+    },
+    "smw-embedded-0180": {
+      "path": "assets/maps/c_tubular.png",
+      "mime": "image/png",
+      "size": 31843,
+      "compressed": true
+    },
+    "smw-embedded-0181": {
+      "path": "assets/maps/c_way_cool.png",
+      "mime": "image/png",
+      "size": 55554,
+      "compressed": true
+    },
+    "smw-embedded-0182": {
+      "path": "assets/world/forest.png",
+      "mime": "image/png",
+      "size": 4733,
+      "compressed": true
+    },
+    "smw-embedded-0183": {
+      "path": "assets/world/forest.svg",
+      "mime": "image/svg+xml",
+      "size": 117970,
+      "compressed": true
+    },
+    "smw-embedded-0184": {
+      "path": "assets/world/global.png",
+      "mime": "image/png",
+      "size": 62625,
+      "compressed": true
+    },
+    "smw-embedded-0185": {
+      "path": "assets/world/global.svg",
+      "mime": "image/svg+xml",
+      "size": 1319873,
+      "compressed": true
+    },
+    "smw-embedded-0186": {
+      "path": "assets/world/main.png",
+      "mime": "image/png",
+      "size": 28130,
+      "compressed": true
+    },
+    "smw-embedded-0187": {
+      "path": "assets/world/main.svg",
+      "mime": "image/svg+xml",
+      "size": 715928,
+      "compressed": true
+    },
+    "smw-embedded-0188": {
+      "path": "assets/world/overview.png",
+      "mime": "image/png",
+      "size": 745363,
+      "compressed": true
+    },
+    "smw-embedded-0189": {
+      "path": "assets/world/overview.svg",
+      "mime": "image/svg+xml",
+      "size": 1406229,
+      "compressed": true
+    },
+    "smw-embedded-0190": {
+      "path": "assets/world/special.png",
+      "mime": "image/png",
+      "size": 1233,
+      "compressed": true
+    },
+    "smw-embedded-0191": {
+      "path": "assets/world/special.svg",
+      "mime": "image/svg+xml",
+      "size": 35894,
+      "compressed": true
+    },
+    "smw-embedded-0192": {
+      "path": "assets/world/star.png",
+      "mime": "image/png",
+      "size": 3548,
+      "compressed": true
+    },
+    "smw-embedded-0193": {
+      "path": "assets/world/star.svg",
+      "mime": "image/svg+xml",
+      "size": 60268,
+      "compressed": true
+    },
+    "smw-embedded-0194": {
+      "path": "assets/world/valley.png",
+      "mime": "image/png",
+      "size": 4641,
+      "compressed": true
+    },
+    "smw-embedded-0195": {
+      "path": "assets/world/valley.svg",
+      "mime": "image/svg+xml",
+      "size": 74912,
+      "compressed": true
+    },
+    "smw-embedded-0196": {
+      "path": "assets/world/vanilla.png",
+      "mime": "image/png",
+      "size": 4926,
+      "compressed": true
+    },
+    "smw-embedded-0197": {
+      "path": "assets/world/vanilla.svg",
+      "mime": "image/svg+xml",
+      "size": 88974,
+      "compressed": true
+    },
+    "smw-embedded-0198": {
+      "path": "assets/world/yoshi.png",
+      "mime": "image/png",
+      "size": 5025,
+      "compressed": true
+    },
+    "smw-embedded-0199": {
+      "path": "assets/world/yoshi.svg",
+      "mime": "image/svg+xml",
+      "size": 100454,
+      "compressed": true
+    }
+  }
+}

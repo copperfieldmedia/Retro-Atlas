@@ -1,0 +1,160 @@
+**GAME:** [Insert game title]  
+**PLATFORM / EDITION:** [Insert exact platform, release or remake]  
+**OPTIONAL DETAILS:** [Region, revision, difficulty, preferred route or special focus]  
+**APPROVED REFERENCE:** [Attach a finished interactive guide HTML/ZIP if available]
+
+Create a complete, thoroughly researched, beautifully illustrated interactive companion for this game. Produce the working guide and downloadable files, not merely a proposal or example page. Use the following specification as the acceptance criteria.
+
+Default scope: a reliable, efficient, glitch-free main walkthrough; complete coverage of verifiable secrets and optional content; substantial lore and reference material; accurate interactive maps; persistent progress; a virtual next-move guide; original game imagery and audio; and backgrounds that respond to the current area or chapter. Include an all-discoveries route alongside the efficient main route. Describe the main route as practical and efficient unless an optimal route has actually been established.
+
+Use the exact edition requested. Ask a concise clarification only when an unresolved edition or other material ambiguity would change the guide. Make routine design and implementation decisions independently. Follow applicable tool and publishing instructions, and report actual limitations honestly.
+
+## 1. Preserve the approved standard
+
+If a reference guide is attached, inspect its actual HTML, assets, data structures and interactions, and open it when possible. Identify the behaviour, visual hierarchy, map tools, audio controls, persistent journal and download structure that made it successful. Preserve that standard while adapting the presentation to the requested game. A prior guide is a design reference, not evidence that its game facts are correct.
+
+If continuing an existing guide, preserve its useful content, original assets, stable identifiers and user progress. Fix the requested features without silently removing others. If no reference is available, build to this specification without pretending to have inspected one.
+
+Treat this as a finished companion application. A polished opening page with thin later chapters, decorative map placeholders or non-working controls does not satisfy the task. Do not substitute plausible filler for research or reduce the agreed scope simply to finish sooner.
+
+## 2. Research the exact game and make coverage auditable
+
+Establish title, platform, region/revision when relevant, difficulty assumptions and scope before edition-dependent writing. Separate ports, remakes, sequels, expansions and special editions. Keep normal play, built-in cheats and glitches clearly identified; the default walkthrough should use ordinary play.
+
+Research with manuals, released-game footage, original-platform maps, period publications, developer interviews and credible specialist references. Prefer direct evidence, and corroborate consequential or disputed details where feasible. A single old guide can be mistaken. Verify stage order, secret entrances and exits, reward triggers, boss vulnerabilities, timed events, item requirements, endings and code sequences against the requested edition.
+
+Actually retrieve and inspect the supporting material. Search snippets, remembered facts and plausible-looking URLs are insufficient evidence for detailed instructions. Cite sources you have inspected, and claim verification only when the evidence supports it. If retrieval is unavailable, identify the affected coverage and verification limits.
+
+Maintain an internal coverage ledger. For each stage, quest, boss, secret, collectible category, optional branch, ending and major lore topic, record its stable ID, relevant edition/state, supporting sources, verification status and location in the finished guide. Mark inapplicable categories explicitly instead of manufacturing content to fill them. Use this ledger to identify omissions before delivery.
+
+Attach supporting source IDs to factual entries and provide readable source titles, URLs and useful page or timestamp references. Citations must support nearby claims. Write original explanations. Resolve contradictions or identify the specific uncertainty; never turn an uncertain search area into a precise-looking location.
+
+Do not call the guide exhaustive while known gaps remain. Distinguish unique secrets, collection steps, route checkpoints and repeatable pickups when reporting totals. Derive displayed counts from the implemented data.
+
+## 3. Write a walkthrough someone can actually play along with
+
+Cover the whole relevant journey, including controls, preparation, required progression, traversal, puzzles, combat, bosses, optional detours, final encounters and endings. Adapt the structure to the genre; games without a campaign need an appropriate complete strategy/reference structure.
+
+At every meaningful checkpoint explain:
+
+- The recognisable starting position: entrance, room, landmark or recent event.
+- Required abilities, items and world conditions.
+- The exact actions to take, in a usable order.
+- Hazards, failure conditions and recovery advice.
+- What success looks like and which reward or change to expect.
+- The destination and starting state of the next checkpoint.
+
+Use directions grounded in the actual map and entry point. Explain separate rooms, floors, transitions and camera-relative directions. Avoid instructions such as “take the lower passage” unless that passage exists from the described position. Distinguish the place where a secret is triggered from the place where its reward appears.
+
+Explain boss attack patterns, openings, safe positioning and an accessible recovery strategy. Integrate nearby optional discoveries at useful moments. Show contextual “before you leave” lists and point-of-no-return warnings for missable content.
+
+Provide a **“Where am I?” recovery path**: let the reader select a visible landmark, room, acquired ability or completed event to find the right instructions. Browsing ahead must remain separate from changing their saved objective.
+
+## 4. Give secrets and lore real depth
+
+Include every verifiable secret and optional discovery within the defined scope: hidden areas, alternate exits, unusual reward triggers, secret characters, equipment upgrades, collectible rewards, optional bosses, alternate endings, Easter eggs and relevant developer secrets. Include built-in codes and practice/debug options in a clearly identified reference section where applicable.
+
+Each secret needs location, prerequisites, trigger, collection steps, reward, return route, missability and any platform or difficulty restrictions. Give mutually exclusive alternatives their own entries. Track important individual collectibles when feasible; explain any grouping of transient or procedurally generated pickups.
+
+Build a substantial lore library covering characters, places, factions, equipment, story events, world history, endings and relevant development or music history. Explain why details matter and how they connect. Distinguish original-game canon, observable game events, later adaptations, developer statements, community theories and your interpretation. Label interpretation explicitly.
+
+Cross-link important names, locations and items in walkthroughs and map popups to the relevant entries, with an easy way to return. Link meaningful phrases; avoid turning ambiguous everyday words into misleading lore links.
+
+Add a compact spoiler setting, with full-detail mode readily available. Where appropriate, offer progressive hints: gentle hint, stronger hint, exact solution. Apply spoiler choices consistently to search results, marker labels, next-step previews and lore, including names or images that themselves reveal a twist.
+
+## 5. Build accurate, high-detail interactive maps
+
+Find the highest-quality original or faithfully reconstructed map sources available. Use full native terrain sheets instead of thumbnails. Preserve original geometry, aspect ratio and pixel detail. Render pixel art with crisp nearest-neighbour scaling; use suitable smooth rendering for painted art. Record source dimensions and provenance. Enlarging a low-resolution preview does not make it a high-resolution source.
+
+Choose a useful map representation for the game:
+
+- **Side-scrolling games:** native side-view terrain and room transitions.
+- **Top-down games:** verified regional, interior and dungeon plans.
+- **Multi-floor spaces:** clear floor/layer selection and linked stairs or lifts.
+- **3D adventures:** accurate top-down or layered layouts, with optional perspective/3D views when verified geometry makes them useful.
+- **Procedural games:** clearly identified seed-specific maps, verified examples or navigation principles rather than a false universal layout.
+
+Do not invent navigational terrain with image generation. When no reliable full map exists, use a clearly labelled logical diagram, arena scene or approximate region view. State what it represents. AI-created decorative art must not masquerade as original game art or verified geography.
+
+Provide pan, wheel/pinch zoom, zoom buttons, fit/reset, useful entry-zone framing, fullscreen, marker filters, and keyboard access. Include a minimap when it genuinely helps. Handle extremely wide, tall and large maps without flattening them into unreadable strips. Clearly show separate rooms and off-map sublevels.
+
+Markers should cover important objectives, secrets, items, bosses, exits and other useful landmarks. Support hover/focus summaries, detailed click/tap popups, completion controls and **“Make this my next move”**. Provide a text list equivalent. Display prerequisites, rewards and uncertainty where relevant. Use clustering or layers when density requires it; dragging must not accidentally activate a marker. Any drawn route must follow actual traversal, not imply shortcuts through walls.
+
+## 6. Make the virtual guide and journal dependable
+
+Keep a generous next-move panel visible alongside reading and map exploration. It needs enough width and readable text, a clear current objective, ordered actions, warnings, rewards, completion and next-step controls. Include an expanded view. On mobile, use an accessible drawer or sheet with ample reading space rather than a cramped miniature sidebar.
+
+Allow objectives to be selected from maps, walkthroughs, search and checklists. Completing a step should advance coherently along the chosen route. Support undo and revisiting. Finishing a route must not unexpectedly wrap to its first step.
+
+Provide efficient main-route, full-discovery and secrets-focused modes when meaningful. Account for prerequisites, revisits, alternative endings and mutually exclusive branches. Repeated events need distinct occurrence IDs. For games with time cycles or changing world states, distinguish permanent progress from temporary inventory, day/night, cycle resets and other relevant conditions.
+
+Browsing a chapter should change its visual/audio context without silently completing checks or replacing the chosen objective. Progress is entered by the reader unless a real, authorised game integration exists; never imply automatic knowledge of their game state.
+
+Persist checks, objective, route choices, notes, relevant world-state selections and preferences locally. Include validated export/import backups, an import preview and confirmation before replacement, and a confirmed reset. Use stable guide IDs and versioned save schemas; migrate existing journals safely during updates. Multiple playthrough profiles are useful if they can be added cleanly. Explain when backups are needed to move between browsers, devices or downloaded copies.
+
+## 7. Create a bespoke visual identity
+
+Make the guide feel native to this game’s world. Study its original interface, artwork, box/manual design, palette, textures, shapes, typography and animation language. Choose a coherent editorial layout that fits its tone. Preserve the approved interaction quality while making the new game’s visual identity distinctive.
+
+Use original character cutouts, icons, item sprites and meaningful illustrations where available. Preserve clean edges and transparency. Prefer suitable high-resolution originals; keep native pixel sprites sharp. Do not stretch or blur assets to conceal poor source quality. Clearly credit original, fan-made, reconstructed and newly created decorative assets.
+
+Give major areas or chapter groups distinct atmosphere through subtle changes in palette, background texture, lighting, decorative silhouettes, particles and movement. Keep transitions smooth and text contrast stable. Connect atmosphere to actual browsing context, including returning from lore to a chapter. A page turn or transition should feel considered without delaying ordinary use.
+
+Keep body text comfortably readable, typography restrained and important controls obvious. Give illustrations room without displacing essential instructions. Respect reduced-motion preferences, provide a calmer-background option and pause expensive decorative work when hidden. Mobile performance and readability are acceptance criteria.
+
+## 8. Spend real effort on sound and music
+
+Use original recordings from the requested platform for background music, recognisable cues, fanfares and voices where available. Verify provenance and platform-specific composer/arranger credits. Label newly generated interface sounds, reconstructed performances and device narration accurately. Prefer compact, meaningful recordings appropriate to the guide; identify excerpts honestly rather than presenting them as a complete soundtrack.
+
+Provide **independent music and menu/game-effect switches**, independent volumes, persistent preferences, visible Now Playing, and clear Start/Resume and error/retry states. Begin playback through an explicit user gesture. Reopening should visibly offer Resume when required. Music being unavailable or blocked must not leave a misleading “playing” display.
+
+Map music to stages, chapters and relevant contexts such as bosses, exploration or endings. Use considered loop boundaries and gentle crossfades. Keep the same recording continuous when the context does not require a change. Background-music OFF must cancel active, fading and pending playback; navigation or an effect must not revive it. Rapid navigation must not allow an outdated track to take over.
+
+Include a Sound Lab with track previews, credits and a visualiser that responds to actual audio. Explain how previews return to the current stage. Duck and restore music appropriately during narration or demonstrations. Optional read-aloud should use an honestly identified voice and remain controllable.
+
+For games with significant playable songs or musical puzzles, include accurate note/controller displays, synchronised note highlighting and interactive demonstrations where useful. Distinguish an original recording from a synthesised performance. Make visual-only instructions available too.
+
+Embed compatible audio formats and verified fallbacks in the offline edition. Manage decoding and memory sensibly; do not preload every decoded track indefinitely. Check audible loop continuity and hidden-tab behaviour as well as the playback controls.
+
+## 9. Make the application comfortable to use
+
+Include coherent navigation for the journey, atlas, walkthrough, secrets, lore, sound and settings. Search across objectives and reference content, with useful filters and readable results. Support direct navigation to entries and restore a sensible place when returning.
+
+Provide keyboard operation, visible focus, descriptive labels, adequate touch targets, accessible contrast and text alternatives. Do not rely on colour, hover or sound alone. Respect reduced motion and avoid flashing or visually aggressive backgrounds. Keep popups on screen and preserve focus when opening and closing them.
+
+Use progressive disclosure for detailed controls and research notes. Keep sources and credits available without overwhelming normal play. If storage, an asset or audio fails, show a concise explanation and practical recovery action. Keep technical diagnostics out of the ordinary guide flow.
+
+## 10. Build a portable, maintainable guide
+
+Use structured, validated data with stable identifiers for areas, rooms, objectives, secrets, lore, sources and media. Separate content, presentation, route logic and audio behaviour so coverage and regressions can be checked. Adapt the implementation to the available tools; do not require a particular framework unnecessarily.
+
+Deliver a **self-contained HTML file that opens directly in a modern browser**. Embed required code, styles, fonts, artwork, maps, icons and audio. Core use must not depend on external CDNs, hotlinked images, remote music, an API key, an account or an installation step. Research links may open external websites.
+
+For large files, use lazy loading/decoding, asset deduplication and bounded memory. Reduce size without sacrificing map detail or silently removing content. Keep a multi-file source project separately where supported. Hosted and downloaded editions should offer the same documented features.
+
+For long tasks, work in organised phases and retain the coverage ledger, source evidence, implementation state and outstanding checks across interruptions. Continue through completion rather than stopping after the attractive front page. If a real tool or access limitation prevents a requirement, identify the specific unfinished part and provide the useful verified work; do not present a stub as complete.
+
+## 11. Verify the finished experience, including the download
+
+Use focused checks to resolve actual risks, then stop redundant testing. At minimum verify:
+
+- **Coverage:** every scoped stage, major objective, documented secret category, branch, boss, ending and lore topic is accounted for; factual and asset sources resolve internally.
+- **Route logic:** prerequisites, repeated events, alternatives, optional detours, undo, final completion and manual objective changes behave coherently.
+- **Maps:** correct images and dimensions, valid markers and room links, honest precision, usable initial framing, pan/zoom, popups and objective selection.
+- **Journal:** save/reload, backup export/import, invalid-backup handling, reset confirmation and update migration where applicable.
+- **Audio:** music ON/effects OFF; music OFF/effects ON; separate volumes; start/resume; stage changes; previews; rapid changes; OFF during loading/fading; fallback/error recovery; ducking; hidden tabs.
+- **Visuals:** desktop and narrow phone layouts, readable expanded guide, no unintended overflow or overlapping controls, meaningful stage themes, reduced motion, keyboard access and consistent spoiler controls.
+- **Content navigation:** search, lore cross-links, return navigation, settings and source references.
+- **Offline delivery:** inspect and exercise the actual exported HTML, including embedded audio and maps. Check for external runtime dependencies. Independently decode embedded assets and compare their sizes/hashes with the source assets where practical. Verify ZIP integrity and that it contains the exact tested HTML.
+
+Fix observed failures before calling the guide complete. Distinguish research verification, automated checks, browser interaction checks and any actual game testing. Never imply that every secret was personally reproduced on hardware unless that happened. State concrete remaining limitations without generic boilerplate.
+
+## 12. Deliver clearly and avoid stale files
+
+Provide a clearly named, versioned HTML download and a ZIP containing that exact HTML plus short opening instructions. Make updated editions unmistakable in their filenames and visible edition information, while preserving canonical file identity and version history where supported. Verify that links point to the new files.
+
+Save the deliverables durably using the environment’s supported workflow. Provide a matching hosted version when supported and authorised by the environment/user context; preserve existing sharing settings. Report publication status accurately.
+
+In the final response, link the files, summarise the game’s distinctive guide features, state approximate download sizes, explain extract/open, point to the exact music/SFX controls, and explain progress backup. Disclose specific coverage or map limitations. Keep credentials and internal implementation details out of the user-facing handover.
+
+The result should be a complete, researched, visually distinctive, enjoyable play-along companion that retains the approved quality of the reference guides throughout its entire contents.

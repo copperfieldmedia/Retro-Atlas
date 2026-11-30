@@ -1,0 +1,391 @@
+{
+  "id": "earthworm-jim",
+  "filename": "Earthworm_Jim_SNES_Music_Edition.html",
+  "sourceSha256": "16576841fad8a50784004bb95ed9da2e74897f7400bb8953aab6bbf77819eb47",
+  "assets": {
+    "ewj-embedded-0000": {
+      "path": "assets/art/chicken-wing.png",
+      "mime": "image/png",
+      "size": 101009,
+      "compressed": true
+    },
+    "ewj-embedded-0001": {
+      "path": "assets/art/concept-art.jpeg",
+      "mime": "image/jpeg",
+      "size": 215649,
+      "compressed": true
+    },
+    "ewj-embedded-0002": {
+      "path": "assets/art/darkness-eyes.png",
+      "mime": "image/png",
+      "size": 31217,
+      "compressed": true
+    },
+    "ewj-embedded-0003": {
+      "path": "assets/art/darkness-sheet.png",
+      "mime": "image/png",
+      "size": 35463,
+      "compressed": true
+    },
+    "ewj-embedded-0004": {
+      "path": "assets/art/evil-the-cat-arena.png",
+      "mime": "image/png",
+      "size": 292930,
+      "compressed": true
+    },
+    "ewj-embedded-0005": {
+      "path": "assets/art/hamster-ride.png",
+      "mime": "image/png",
+      "size": 303910,
+      "compressed": true
+    },
+    "ewj-embedded-0006": {
+      "path": "assets/art/items-sheet.png",
+      "mime": "image/png",
+      "size": 11461,
+      "compressed": true
+    },
+    "ewj-embedded-0007": {
+      "path": "assets/art/jim-cutout.png",
+      "mime": "image/png",
+      "size": 2011667,
+      "compressed": true
+    },
+    "ewj-embedded-0008": {
+      "path": "assets/art/level-5-lab.png",
+      "mime": "image/png",
+      "size": 263261,
+      "compressed": false
+    },
+    "ewj-embedded-0009": {
+      "path": "assets/art/level-5-secret-entry.png",
+      "mime": "image/png",
+      "size": 273834,
+      "compressed": false
+    },
+    "ewj-embedded-0010": {
+      "path": "assets/art/logo.png",
+      "mime": "image/png",
+      "size": 676786,
+      "compressed": true
+    },
+    "ewj-embedded-0011": {
+      "path": "assets/art/peter-castle.png",
+      "mime": "image/png",
+      "size": 175069,
+      "compressed": true
+    },
+    "ewj-embedded-0012": {
+      "path": "assets/art/peter-difficulty-sign.png",
+      "mime": "image/png",
+      "size": 201369,
+      "compressed": true
+    },
+    "ewj-embedded-0013": {
+      "path": "assets/art/psycrow-cutout.png",
+      "mime": "image/png",
+      "size": 2171510,
+      "compressed": true
+    },
+    "ewj-embedded-0014": {
+      "path": "assets/art/queen-battle.png",
+      "mime": "image/png",
+      "size": 200604,
+      "compressed": true
+    },
+    "ewj-embedded-0015": {
+      "path": "assets/art/robo-chicken.png",
+      "mime": "image/png",
+      "size": 234873,
+      "compressed": false
+    },
+    "ewj-embedded-0016": {
+      "path": "assets/art/sea-pod.png",
+      "mime": "image/png",
+      "size": 183909,
+      "compressed": true
+    },
+    "ewj-embedded-0017": {
+      "path": "assets/art/snot-a-problem-duel.png",
+      "mime": "image/png",
+      "size": 292432,
+      "compressed": false
+    },
+    "ewj-embedded-0018": {
+      "path": "assets/art/snot-a-problem-pool.png",
+      "mime": "image/png",
+      "size": 269121,
+      "compressed": false
+    },
+    "ewj-embedded-0019": {
+      "path": "assets/art/title-screen.png",
+      "mime": "image/png",
+      "size": 12654,
+      "compressed": true
+    },
+    "ewj-embedded-0020": {
+      "path": "assets/audio/fanfare-game-over.mp3",
+      "mime": "audio/mpeg",
+      "size": 129175,
+      "compressed": true
+    },
+    "ewj-embedded-0021": {
+      "path": "assets/audio/fanfare-game-over.ogg",
+      "mime": "audio/ogg",
+      "size": 79189,
+      "compressed": true
+    },
+    "ewj-embedded-0022": {
+      "path": "assets/audio/fanfare-lose-race.mp3",
+      "mime": "audio/mpeg",
+      "size": 119249,
+      "compressed": true
+    },
+    "ewj-embedded-0023": {
+      "path": "assets/audio/fanfare-lose-race.ogg",
+      "mime": "audio/ogg",
+      "size": 59338,
+      "compressed": true
+    },
+    "ewj-embedded-0024": {
+      "path": "assets/audio/fanfare-rodeo-jim.mp3",
+      "mime": "audio/mpeg",
+      "size": 211200,
+      "compressed": true
+    },
+    "ewj-embedded-0025": {
+      "path": "assets/audio/fanfare-rodeo-jim.ogg",
+      "mime": "audio/ogg",
+      "size": 137699,
+      "compressed": true
+    },
+    "ewj-embedded-0026": {
+      "path": "assets/audio/music-andy-asteroids.mp3",
+      "mime": "audio/mpeg",
+      "size": 577442,
+      "compressed": true
+    },
+    "ewj-embedded-0027": {
+      "path": "assets/audio/music-andy-asteroids.ogg",
+      "mime": "audio/ogg",
+      "size": 426990,
+      "compressed": true
+    },
+    "ewj-embedded-0028": {
+      "path": "assets/audio/music-buttville.mp3",
+      "mime": "audio/mpeg",
+      "size": 577458,
+      "compressed": true
+    },
+    "ewj-embedded-0029": {
+      "path": "assets/audio/music-buttville.ogg",
+      "mime": "audio/ogg",
+      "size": 432768,
+      "compressed": true
+    },
+    "ewj-embedded-0030": {
+      "path": "assets/audio/music-ending.mp3",
+      "mime": "audio/mpeg",
+      "size": 577434,
+      "compressed": true
+    },
+    "ewj-embedded-0031": {
+      "path": "assets/audio/music-ending.ogg",
+      "mime": "audio/ogg",
+      "size": 474945,
+      "compressed": true
+    },
+    "ewj-embedded-0032": {
+      "path": "assets/audio/music-for-petes-sake.mp3",
+      "mime": "audio/mpeg",
+      "size": 577445,
+      "compressed": true
+    },
+    "ewj-embedded-0033": {
+      "path": "assets/audio/music-for-petes-sake.ogg",
+      "mime": "audio/ogg",
+      "size": 391407,
+      "compressed": true
+    },
+    "ewj-embedded-0034": {
+      "path": "assets/audio/music-level-5.mp3",
+      "mime": "audio/mpeg",
+      "size": 577435,
+      "compressed": true
+    },
+    "ewj-embedded-0035": {
+      "path": "assets/audio/music-level-5.ogg",
+      "mime": "audio/ogg",
+      "size": 422370,
+      "compressed": true
+    },
+    "ewj-embedded-0036": {
+      "path": "assets/audio/music-main-title.mp3",
+      "mime": "audio/mpeg",
+      "size": 577438,
+      "compressed": true
+    },
+    "ewj-embedded-0037": {
+      "path": "assets/audio/music-main-title.ogg",
+      "mime": "audio/ogg",
+      "size": 480039,
+      "compressed": true
+    },
+    "ewj-embedded-0038": {
+      "path": "assets/audio/music-new-junk-city.mp3",
+      "mime": "audio/mpeg",
+      "size": 577441,
+      "compressed": true
+    },
+    "ewj-embedded-0039": {
+      "path": "assets/audio/music-new-junk-city.ogg",
+      "mime": "audio/ogg",
+      "size": 483187,
+      "compressed": true
+    },
+    "ewj-embedded-0040": {
+      "path": "assets/audio/music-psycrow.mp3",
+      "mime": "audio/mpeg",
+      "size": 577435,
+      "compressed": true
+    },
+    "ewj-embedded-0041": {
+      "path": "assets/audio/music-psycrow.ogg",
+      "mime": "audio/ogg",
+      "size": 443243,
+      "compressed": true
+    },
+    "ewj-embedded-0042": {
+      "path": "assets/audio/music-snot-a-problem.mp3",
+      "mime": "audio/mpeg",
+      "size": 577442,
+      "compressed": true
+    },
+    "ewj-embedded-0043": {
+      "path": "assets/audio/music-snot-a-problem.ogg",
+      "mime": "audio/ogg",
+      "size": 412155,
+      "compressed": true
+    },
+    "ewj-embedded-0044": {
+      "path": "assets/audio/music-use-your-head.mp3",
+      "mime": "audio/mpeg",
+      "size": 577451,
+      "compressed": true
+    },
+    "ewj-embedded-0045": {
+      "path": "assets/audio/music-use-your-head.ogg",
+      "mime": "audio/ogg",
+      "size": 443178,
+      "compressed": true
+    },
+    "ewj-embedded-0046": {
+      "path": "assets/audio/music-what-the-heck.mp3",
+      "mime": "audio/mpeg",
+      "size": 577442,
+      "compressed": true
+    },
+    "ewj-embedded-0047": {
+      "path": "assets/audio/music-what-the-heck.ogg",
+      "mime": "audio/ogg",
+      "size": 407836,
+      "compressed": true
+    },
+    "ewj-embedded-0048": {
+      "path": "assets/audio/music-who-turned-out-the-lights.mp3",
+      "mime": "audio/mpeg",
+      "size": 577454,
+      "compressed": true
+    },
+    "ewj-embedded-0049": {
+      "path": "assets/audio/music-who-turned-out-the-lights.ogg",
+      "mime": "audio/ogg",
+      "size": 482561,
+      "compressed": true
+    },
+    "ewj-embedded-0050": {
+      "path": "assets/audio/voice-groovy.mp3",
+      "mime": "audio/mpeg",
+      "size": 17640,
+      "compressed": true
+    },
+    "ewj-embedded-0051": {
+      "path": "assets/audio/voice-groovy.ogg",
+      "mime": "audio/ogg",
+      "size": 15946,
+      "compressed": true
+    },
+    "ewj-embedded-0052": {
+      "path": "assets/fonts/Bangers-Regular.ttf",
+      "mime": "font/ttf",
+      "size": 93148,
+      "compressed": true
+    },
+    "ewj-embedded-0053": {
+      "path": "assets/fonts/OFL.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 4479,
+      "compressed": true
+    },
+    "ewj-embedded-0054": {
+      "path": "assets/maps/andy-asteroids.png",
+      "mime": "image/png",
+      "size": 157268,
+      "compressed": true
+    },
+    "ewj-embedded-0055": {
+      "path": "assets/maps/buttville.png",
+      "mime": "image/png",
+      "size": 517540,
+      "compressed": true
+    },
+    "ewj-embedded-0056": {
+      "path": "assets/maps/down-the-tubes.png",
+      "mime": "image/png",
+      "size": 468666,
+      "compressed": true
+    },
+    "ewj-embedded-0057": {
+      "path": "assets/maps/for-petes-sake.png",
+      "mime": "image/png",
+      "size": 227971,
+      "compressed": true
+    },
+    "ewj-embedded-0058": {
+      "path": "assets/maps/level-5.png",
+      "mime": "image/png",
+      "size": 524112,
+      "compressed": true
+    },
+    "ewj-embedded-0059": {
+      "path": "assets/maps/new-junk-city.png",
+      "mime": "image/png",
+      "size": 656598,
+      "compressed": true
+    },
+    "ewj-embedded-0060": {
+      "path": "assets/maps/tube-race.png",
+      "mime": "image/png",
+      "size": 459242,
+      "compressed": true
+    },
+    "ewj-embedded-0061": {
+      "path": "assets/maps/use-your-head.png",
+      "mime": "image/png",
+      "size": 280740,
+      "compressed": true
+    },
+    "ewj-embedded-0062": {
+      "path": "assets/maps/what-the-heck.png",
+      "mime": "image/png",
+      "size": 833063,
+      "compressed": true
+    },
+    "ewj-embedded-0063": {
+      "path": "assets/maps/who-turned-out-the-lights.svg",
+      "mime": "image/svg+xml",
+      "size": 3187,
+      "compressed": true
+    }
+  }
+}

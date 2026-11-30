@@ -1,0 +1,91 @@
+name: Submit an interactive game guide
+description: Upload a complete HTML guide for the Retro Atlas owner to review.
+title: "[Guide] "
+labels: [guide-submission, pending]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your knowledge of a classic game.
+
+        Upload a ZIP containing **one self-contained HTML guide** at its root. You may also include `cover.png`, `cover.jpg` or `cover.webp`, and README/credits text. Keep all other artwork, fonts, audio and code embedded in the HTML. The ZIP may be up to **25 MB**; the HTML may expand to **96 MiB**.
+
+        Your submission and attachment are public. They enter the library only when **copperfieldmedia** approves the exact reviewed package. Do not include personal information, credentials, game ROMs, installers or content you cannot share.
+  - type: input
+    id: game-title
+    attributes:
+      label: Game title
+      placeholder: e.g. Earthworm Jim
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Nintendo 64
+        - SNES
+        - Mega Drive / Genesis
+        - NES
+        - Game Boy / Game Boy Color
+        - Game Boy Advance
+        - PlayStation
+        - PlayStation 2
+        - Dreamcast
+        - PC
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: genre
+    attributes:
+      label: Genre
+      placeholder: e.g. Platformer, Adventure, RPG
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / display name
+      placeholder: How you would like to be credited
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: In 20–1000 characters, describe what players will find in your guide. Keep this to one paragraph.
+      placeholder: Walkthrough, optional routes, secrets, maps, lore and interactive features…
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition
+      description: An edition name or version makes updates easy to recognise.
+      placeholder: e.g. Complete companion v1.0
+  - type: upload
+    id: guide-zip
+    attributes:
+      label: Guide ZIP
+      description: Drop your .zip file here (up to 25 MB). If this upload control is unavailable, use Attachment fallback below.
+    validations:
+      required: false
+      accept: ".zip"
+  - type: textarea
+    id: attachment-fallback
+    attributes:
+      label: Attachment fallback
+      description: Use only if the upload field above does not work. Drag the same ZIP into this text box, wait for the upload to finish, and leave GitHub's attachment link here. Attach one ZIP in total.
+      placeholder: Drop a ZIP here, or leave empty when Guide ZIP is filled.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Content and permissions
+      options:
+        - label: I have permission to share the guide and its included artwork, audio and other assets.
+          required: true
+        - label: The ZIP contains one self-contained HTML guide and no executable installers or game ROMs.
+          required: true
+        - label: I understand this submission and its uploaded file are public, and the guide is published only after approval.
+          required: true

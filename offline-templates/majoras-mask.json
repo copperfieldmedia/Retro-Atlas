@@ -1,0 +1,1639 @@
+{
+  "id": "majoras-mask",
+  "filename": "Majoras_Mask_Interactive_Companion.html",
+  "sourceSha256": "500bb5d151f11c6ec1e0f8164ed70945002407b123a40c4f2322303a2c672dea",
+  "assets": {
+    "mm-embedded-0000": {
+      "path": "assets/art/art_007.webp",
+      "mime": "image/webp",
+      "size": 172484,
+      "compressed": false
+    },
+    "mm-embedded-0001": {
+      "path": "assets/art/art_008.webp",
+      "mime": "image/webp",
+      "size": 366340,
+      "compressed": false
+    },
+    "mm-embedded-0002": {
+      "path": "assets/art/art_009.webp",
+      "mime": "image/webp",
+      "size": 425670,
+      "compressed": false
+    },
+    "mm-embedded-0003": {
+      "path": "assets/art/art_010.webp",
+      "mime": "image/webp",
+      "size": 223416,
+      "compressed": false
+    },
+    "mm-embedded-0004": {
+      "path": "assets/art/art_011.webp",
+      "mime": "image/webp",
+      "size": 390430,
+      "compressed": false
+    },
+    "mm-embedded-0005": {
+      "path": "assets/art/art_012.webp",
+      "mime": "image/webp",
+      "size": 284350,
+      "compressed": false
+    },
+    "mm-embedded-0006": {
+      "path": "assets/art/art_013.webp",
+      "mime": "image/webp",
+      "size": 445054,
+      "compressed": false
+    },
+    "mm-embedded-0007": {
+      "path": "assets/art/art_014.webp",
+      "mime": "image/webp",
+      "size": 354880,
+      "compressed": false
+    },
+    "mm-embedded-0008": {
+      "path": "assets/art/art_015.webp",
+      "mime": "image/webp",
+      "size": 260572,
+      "compressed": false
+    },
+    "mm-embedded-0009": {
+      "path": "assets/art/art_016.webp",
+      "mime": "image/webp",
+      "size": 169390,
+      "compressed": false
+    },
+    "mm-embedded-0010": {
+      "path": "assets/art/art_017.webp",
+      "mime": "image/webp",
+      "size": 200862,
+      "compressed": false
+    },
+    "mm-embedded-0011": {
+      "path": "assets/art/art_018.webp",
+      "mime": "image/webp",
+      "size": 287486,
+      "compressed": false
+    },
+    "mm-embedded-0012": {
+      "path": "assets/art/art_019.webp",
+      "mime": "image/webp",
+      "size": 447232,
+      "compressed": false
+    },
+    "mm-embedded-0013": {
+      "path": "assets/art/art_020.webp",
+      "mime": "image/webp",
+      "size": 236920,
+      "compressed": false
+    },
+    "mm-embedded-0014": {
+      "path": "assets/art/art_021.webp",
+      "mime": "image/webp",
+      "size": 470322,
+      "compressed": false
+    },
+    "mm-embedded-0015": {
+      "path": "assets/art/art_022.webp",
+      "mime": "image/webp",
+      "size": 210648,
+      "compressed": false
+    },
+    "mm-embedded-0016": {
+      "path": "assets/art/art_023.webp",
+      "mime": "image/webp",
+      "size": 256530,
+      "compressed": false
+    },
+    "mm-embedded-0017": {
+      "path": "assets/art/art_024.webp",
+      "mime": "image/webp",
+      "size": 225126,
+      "compressed": false
+    },
+    "mm-embedded-0018": {
+      "path": "assets/art/art_025.webp",
+      "mime": "image/webp",
+      "size": 528188,
+      "compressed": false
+    },
+    "mm-embedded-0019": {
+      "path": "assets/art/art_026.webp",
+      "mime": "image/webp",
+      "size": 356290,
+      "compressed": false
+    },
+    "mm-embedded-0020": {
+      "path": "assets/art/art_027.webp",
+      "mime": "image/webp",
+      "size": 381190,
+      "compressed": false
+    },
+    "mm-embedded-0021": {
+      "path": "assets/art/art_028.webp",
+      "mime": "image/webp",
+      "size": 168310,
+      "compressed": false
+    },
+    "mm-embedded-0022": {
+      "path": "assets/art/art_029.webp",
+      "mime": "image/webp",
+      "size": 97738,
+      "compressed": false
+    },
+    "mm-embedded-0023": {
+      "path": "assets/art/art_030.webp",
+      "mime": "image/webp",
+      "size": 230148,
+      "compressed": false
+    },
+    "mm-embedded-0024": {
+      "path": "assets/art/art_031.webp",
+      "mime": "image/webp",
+      "size": 282262,
+      "compressed": false
+    },
+    "mm-embedded-0025": {
+      "path": "assets/art/art_032.webp",
+      "mime": "image/webp",
+      "size": 246742,
+      "compressed": false
+    },
+    "mm-embedded-0026": {
+      "path": "assets/art/art_033.webp",
+      "mime": "image/webp",
+      "size": 92890,
+      "compressed": false
+    },
+    "mm-embedded-0027": {
+      "path": "assets/art/art_034.webp",
+      "mime": "image/webp",
+      "size": 306230,
+      "compressed": false
+    },
+    "mm-embedded-0028": {
+      "path": "assets/art/art_035.webp",
+      "mime": "image/webp",
+      "size": 115724,
+      "compressed": false
+    },
+    "mm-embedded-0029": {
+      "path": "assets/art/art_036.webp",
+      "mime": "image/webp",
+      "size": 234814,
+      "compressed": false
+    },
+    "mm-embedded-0030": {
+      "path": "assets/art/art_037.webp",
+      "mime": "image/webp",
+      "size": 75688,
+      "compressed": false
+    },
+    "mm-embedded-0031": {
+      "path": "assets/art/art_038.webp",
+      "mime": "image/webp",
+      "size": 226658,
+      "compressed": false
+    },
+    "mm-embedded-0032": {
+      "path": "assets/art/art_039.webp",
+      "mime": "image/webp",
+      "size": 299538,
+      "compressed": false
+    },
+    "mm-embedded-0033": {
+      "path": "assets/art/art_040.webp",
+      "mime": "image/webp",
+      "size": 450764,
+      "compressed": false
+    },
+    "mm-embedded-0034": {
+      "path": "assets/art/art_041.webp",
+      "mime": "image/webp",
+      "size": 149410,
+      "compressed": false
+    },
+    "mm-embedded-0035": {
+      "path": "assets/art/art_042.webp",
+      "mime": "image/webp",
+      "size": 489466,
+      "compressed": false
+    },
+    "mm-embedded-0036": {
+      "path": "assets/art/art_043.webp",
+      "mime": "image/webp",
+      "size": 112260,
+      "compressed": false
+    },
+    "mm-embedded-0037": {
+      "path": "assets/art/art_044.webp",
+      "mime": "image/webp",
+      "size": 124642,
+      "compressed": false
+    },
+    "mm-embedded-0038": {
+      "path": "assets/art/art_045.webp",
+      "mime": "image/webp",
+      "size": 91118,
+      "compressed": false
+    },
+    "mm-embedded-0039": {
+      "path": "assets/art/art_046.webp",
+      "mime": "image/webp",
+      "size": 172856,
+      "compressed": false
+    },
+    "mm-embedded-0040": {
+      "path": "assets/art/art_047.webp",
+      "mime": "image/webp",
+      "size": 184344,
+      "compressed": false
+    },
+    "mm-embedded-0041": {
+      "path": "assets/art/art_048.webp",
+      "mime": "image/webp",
+      "size": 106064,
+      "compressed": true
+    },
+    "mm-embedded-0042": {
+      "path": "assets/art/art_049.webp",
+      "mime": "image/webp",
+      "size": 156938,
+      "compressed": false
+    },
+    "mm-embedded-0043": {
+      "path": "assets/art/art_050.webp",
+      "mime": "image/webp",
+      "size": 80348,
+      "compressed": false
+    },
+    "mm-embedded-0044": {
+      "path": "assets/art/art_051.webp",
+      "mime": "image/webp",
+      "size": 126738,
+      "compressed": false
+    },
+    "mm-embedded-0045": {
+      "path": "assets/art/art_052.webp",
+      "mime": "image/webp",
+      "size": 133718,
+      "compressed": false
+    },
+    "mm-embedded-0046": {
+      "path": "assets/art/art_053.webp",
+      "mime": "image/webp",
+      "size": 105822,
+      "compressed": false
+    },
+    "mm-embedded-0047": {
+      "path": "assets/art/art_054.webp",
+      "mime": "image/webp",
+      "size": 220672,
+      "compressed": false
+    },
+    "mm-embedded-0048": {
+      "path": "assets/art/art_055.webp",
+      "mime": "image/webp",
+      "size": 143456,
+      "compressed": false
+    },
+    "mm-embedded-0049": {
+      "path": "assets/art/art_058.webp",
+      "mime": "image/webp",
+      "size": 254460,
+      "compressed": false
+    },
+    "mm-embedded-0050": {
+      "path": "assets/art/art_059.webp",
+      "mime": "image/webp",
+      "size": 386224,
+      "compressed": false
+    },
+    "mm-embedded-0051": {
+      "path": "assets/art/art_060.webp",
+      "mime": "image/webp",
+      "size": 357926,
+      "compressed": false
+    },
+    "mm-embedded-0052": {
+      "path": "assets/art/art_061.webp",
+      "mime": "image/webp",
+      "size": 391986,
+      "compressed": false
+    },
+    "mm-embedded-0053": {
+      "path": "assets/art/art_062.webp",
+      "mime": "image/webp",
+      "size": 291538,
+      "compressed": false
+    },
+    "mm-embedded-0054": {
+      "path": "assets/art/clock_tower.webp",
+      "mime": "image/webp",
+      "size": 1690588,
+      "compressed": false
+    },
+    "mm-embedded-0055": {
+      "path": "assets/art/heart_container_n64.webp",
+      "mime": "image/webp",
+      "size": 1148,
+      "compressed": false
+    },
+    "mm-embedded-0056": {
+      "path": "assets/art/heart_piece_n64.webp",
+      "mime": "image/webp",
+      "size": 1170,
+      "compressed": false
+    },
+    "mm-embedded-0057": {
+      "path": "assets/art/igos_n64.webp",
+      "mime": "image/webp",
+      "size": 2304628,
+      "compressed": false
+    },
+    "mm-embedded-0058": {
+      "path": "assets/art/koume.webp",
+      "mime": "image/webp",
+      "size": 95222,
+      "compressed": false
+    },
+    "mm-embedded-0059": {
+      "path": "assets/art/lulu_n64.webp",
+      "mime": "image/webp",
+      "size": 145708,
+      "compressed": false
+    },
+    "mm-embedded-0060": {
+      "path": "assets/art/mm_logo_n64.webp",
+      "mime": "image/webp",
+      "size": 489248,
+      "compressed": false
+    },
+    "mm-embedded-0061": {
+      "path": "assets/art/moon_n64.webp",
+      "mime": "image/webp",
+      "size": 59670,
+      "compressed": false
+    },
+    "mm-embedded-0062": {
+      "path": "assets/art/n64_adult_s_wallet.webp",
+      "mime": "image/webp",
+      "size": 1538,
+      "compressed": false
+    },
+    "mm-embedded-0063": {
+      "path": "assets/art/n64_all_night_mask.webp",
+      "mime": "image/webp",
+      "size": 1496,
+      "compressed": false
+    },
+    "mm-embedded-0064": {
+      "path": "assets/art/n64_big_poe.webp",
+      "mime": "image/webp",
+      "size": 1736,
+      "compressed": false
+    },
+    "mm-embedded-0065": {
+      "path": "assets/art/n64_blast_mask.webp",
+      "mime": "image/webp",
+      "size": 1594,
+      "compressed": false
+    },
+    "mm-embedded-0066": {
+      "path": "assets/art/n64_bomb_30.webp",
+      "mime": "image/webp",
+      "size": 1462,
+      "compressed": false
+    },
+    "mm-embedded-0067": {
+      "path": "assets/art/n64_bomb_40.webp",
+      "mime": "image/webp",
+      "size": 1436,
+      "compressed": false
+    },
+    "mm-embedded-0068": {
+      "path": "assets/art/n64_bomb_bag_20.webp",
+      "mime": "image/webp",
+      "size": 788,
+      "compressed": false
+    },
+    "mm-embedded-0069": {
+      "path": "assets/art/n64_bomb_bag_30.webp",
+      "mime": "image/webp",
+      "size": 1050,
+      "compressed": false
+    },
+    "mm-embedded-0070": {
+      "path": "assets/art/n64_bomb_bag_40.webp",
+      "mime": "image/webp",
+      "size": 1370,
+      "compressed": false
+    },
+    "mm-embedded-0071": {
+      "path": "assets/art/n64_bomb.webp",
+      "mime": "image/webp",
+      "size": 1202,
+      "compressed": false
+    },
+    "mm-embedded-0072": {
+      "path": "assets/art/n64_bombchu.webp",
+      "mime": "image/webp",
+      "size": 1532,
+      "compressed": false
+    },
+    "mm-embedded-0073": {
+      "path": "assets/art/n64_bombers_notebook.webp",
+      "mime": "image/webp",
+      "size": 1604,
+      "compressed": false
+    },
+    "mm-embedded-0074": {
+      "path": "assets/art/n64_bremen_mask.webp",
+      "mime": "image/webp",
+      "size": 1430,
+      "compressed": false
+    },
+    "mm-embedded-0075": {
+      "path": "assets/art/n64_bunny_hood.webp",
+      "mime": "image/webp",
+      "size": 1234,
+      "compressed": false
+    },
+    "mm-embedded-0076": {
+      "path": "assets/art/n64_captain_s_hat.webp",
+      "mime": "image/webp",
+      "size": 1994,
+      "compressed": false
+    },
+    "mm-embedded-0077": {
+      "path": "assets/art/n64_chateau_romani.webp",
+      "mime": "image/webp",
+      "size": 1628,
+      "compressed": false
+    },
+    "mm-embedded-0078": {
+      "path": "assets/art/n64_circus_leader_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1938,
+      "compressed": false
+    },
+    "mm-embedded-0079": {
+      "path": "assets/art/n64_couple_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1266,
+      "compressed": false
+    },
+    "mm-embedded-0080": {
+      "path": "assets/art/n64_deku_mask.webp",
+      "mime": "image/webp",
+      "size": 1628,
+      "compressed": false
+    },
+    "mm-embedded-0081": {
+      "path": "assets/art/n64_deku_nut.webp",
+      "mime": "image/webp",
+      "size": 1104,
+      "compressed": false
+    },
+    "mm-embedded-0082": {
+      "path": "assets/art/n64_deku_stick.webp",
+      "mime": "image/webp",
+      "size": 1006,
+      "compressed": false
+    },
+    "mm-embedded-0083": {
+      "path": "assets/art/n64_don_gero_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1692,
+      "compressed": false
+    },
+    "mm-embedded-0084": {
+      "path": "assets/art/n64_elegy_of_emptiness.webp",
+      "mime": "image/webp",
+      "size": 2110,
+      "compressed": false
+    },
+    "mm-embedded-0085": {
+      "path": "assets/art/n64_empty_bottle.webp",
+      "mime": "image/webp",
+      "size": 1290,
+      "compressed": false
+    },
+    "mm-embedded-0086": {
+      "path": "assets/art/n64_fierce_deity_s_mask.webp",
+      "mime": "image/webp",
+      "size": 2084,
+      "compressed": false
+    },
+    "mm-embedded-0087": {
+      "path": "assets/art/n64_fire_arrow.webp",
+      "mime": "image/webp",
+      "size": 1292,
+      "compressed": false
+    },
+    "mm-embedded-0088": {
+      "path": "assets/art/n64_fish.webp",
+      "mime": "image/webp",
+      "size": 1838,
+      "compressed": false
+    },
+    "mm-embedded-0089": {
+      "path": "assets/art/n64_garo_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1772,
+      "compressed": false
+    },
+    "mm-embedded-0090": {
+      "path": "assets/art/n64_giant_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1160,
+      "compressed": false
+    },
+    "mm-embedded-0091": {
+      "path": "assets/art/n64_giant_s_wallet.webp",
+      "mime": "image/webp",
+      "size": 1582,
+      "compressed": false
+    },
+    "mm-embedded-0092": {
+      "path": "assets/art/n64_gibdo_mask.webp",
+      "mime": "image/webp",
+      "size": 1226,
+      "compressed": false
+    },
+    "mm-embedded-0093": {
+      "path": "assets/art/n64_gilded_sword.webp",
+      "mime": "image/webp",
+      "size": 1376,
+      "compressed": false
+    },
+    "mm-embedded-0094": {
+      "path": "assets/art/n64_goht_s_remains.webp",
+      "mime": "image/webp",
+      "size": 1872,
+      "compressed": false
+    },
+    "mm-embedded-0095": {
+      "path": "assets/art/n64_gold_dust.webp",
+      "mime": "image/webp",
+      "size": 1708,
+      "compressed": false
+    },
+    "mm-embedded-0096": {
+      "path": "assets/art/n64_goron_lullaby.webp",
+      "mime": "image/webp",
+      "size": 1820,
+      "compressed": false
+    },
+    "mm-embedded-0097": {
+      "path": "assets/art/n64_goron_mask.webp",
+      "mime": "image/webp",
+      "size": 1622,
+      "compressed": false
+    },
+    "mm-embedded-0098": {
+      "path": "assets/art/n64_great_fairy_s_mask.webp",
+      "mime": "image/webp",
+      "size": 2246,
+      "compressed": false
+    },
+    "mm-embedded-0099": {
+      "path": "assets/art/n64_great_fairy_s_sword.webp",
+      "mime": "image/webp",
+      "size": 1334,
+      "compressed": false
+    },
+    "mm-embedded-0100": {
+      "path": "assets/art/n64_gyorg_s_remains.webp",
+      "mime": "image/webp",
+      "size": 1604,
+      "compressed": false
+    },
+    "mm-embedded-0101": {
+      "path": "assets/art/n64_hero_s_bow_40.webp",
+      "mime": "image/webp",
+      "size": 1906,
+      "compressed": false
+    },
+    "mm-embedded-0102": {
+      "path": "assets/art/n64_hero_s_bow_50.webp",
+      "mime": "image/webp",
+      "size": 1966,
+      "compressed": false
+    },
+    "mm-embedded-0103": {
+      "path": "assets/art/n64_hero_s_bow.webp",
+      "mime": "image/webp",
+      "size": 1592,
+      "compressed": false
+    },
+    "mm-embedded-0104": {
+      "path": "assets/art/n64_hero_s_shield.webp",
+      "mime": "image/webp",
+      "size": 2042,
+      "compressed": false
+    },
+    "mm-embedded-0105": {
+      "path": "assets/art/n64_hookshot.webp",
+      "mime": "image/webp",
+      "size": 1432,
+      "compressed": false
+    },
+    "mm-embedded-0106": {
+      "path": "assets/art/n64_ice_arrow.webp",
+      "mime": "image/webp",
+      "size": 1350,
+      "compressed": false
+    },
+    "mm-embedded-0107": {
+      "path": "assets/art/n64_kafei_s_mask.webp",
+      "mime": "image/webp",
+      "size": 2006,
+      "compressed": false
+    },
+    "mm-embedded-0108": {
+      "path": "assets/art/n64_kamaro_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1268,
+      "compressed": false
+    },
+    "mm-embedded-0109": {
+      "path": "assets/art/n64_keaton_mask.webp",
+      "mime": "image/webp",
+      "size": 1218,
+      "compressed": false
+    },
+    "mm-embedded-0110": {
+      "path": "assets/art/n64_kokiri_sword.webp",
+      "mime": "image/webp",
+      "size": 1070,
+      "compressed": false
+    },
+    "mm-embedded-0111": {
+      "path": "assets/art/n64_land_title_deed.webp",
+      "mime": "image/webp",
+      "size": 1798,
+      "compressed": false
+    },
+    "mm-embedded-0112": {
+      "path": "assets/art/n64_lens_of_truth.webp",
+      "mime": "image/webp",
+      "size": 1468,
+      "compressed": false
+    },
+    "mm-embedded-0113": {
+      "path": "assets/art/n64_letter_to_kafei.webp",
+      "mime": "image/webp",
+      "size": 1362,
+      "compressed": false
+    },
+    "mm-embedded-0114": {
+      "path": "assets/art/n64_light_arrow.webp",
+      "mime": "image/webp",
+      "size": 1318,
+      "compressed": false
+    },
+    "mm-embedded-0115": {
+      "path": "assets/art/n64_magic_beans.webp",
+      "mime": "image/webp",
+      "size": 1110,
+      "compressed": false
+    },
+    "mm-embedded-0116": {
+      "path": "assets/art/n64_mask_of_scents.webp",
+      "mime": "image/webp",
+      "size": 2080,
+      "compressed": false
+    },
+    "mm-embedded-0117": {
+      "path": "assets/art/n64_mask_of_truth.webp",
+      "mime": "image/webp",
+      "size": 1350,
+      "compressed": false
+    },
+    "mm-embedded-0118": {
+      "path": "assets/art/n64_milk.webp",
+      "mime": "image/webp",
+      "size": 1470,
+      "compressed": false
+    },
+    "mm-embedded-0119": {
+      "path": "assets/art/n64_mirror_shield.webp",
+      "mime": "image/webp",
+      "size": 2006,
+      "compressed": false
+    },
+    "mm-embedded-0120": {
+      "path": "assets/art/n64_moon_s_tear.webp",
+      "mime": "image/webp",
+      "size": 2114,
+      "compressed": false
+    },
+    "mm-embedded-0121": {
+      "path": "assets/art/n64_mountain_title_deed.webp",
+      "mime": "image/webp",
+      "size": 1784,
+      "compressed": false
+    },
+    "mm-embedded-0122": {
+      "path": "assets/art/n64_new_wave_bossa_nova.webp",
+      "mime": "image/webp",
+      "size": 2120,
+      "compressed": false
+    },
+    "mm-embedded-0123": {
+      "path": "assets/art/n64_oath_to_order.webp",
+      "mime": "image/webp",
+      "size": 2030,
+      "compressed": false
+    },
+    "mm-embedded-0124": {
+      "path": "assets/art/n64_ocarina_of_time.webp",
+      "mime": "image/webp",
+      "size": 1382,
+      "compressed": false
+    },
+    "mm-embedded-0125": {
+      "path": "assets/art/n64_ocean_title_deed.webp",
+      "mime": "image/webp",
+      "size": 1612,
+      "compressed": false
+    },
+    "mm-embedded-0126": {
+      "path": "assets/art/n64_odolwa_s_remains.webp",
+      "mime": "image/webp",
+      "size": 2048,
+      "compressed": false
+    },
+    "mm-embedded-0127": {
+      "path": "assets/art/n64_pendant_of_memories.webp",
+      "mime": "image/webp",
+      "size": 1446,
+      "compressed": false
+    },
+    "mm-embedded-0128": {
+      "path": "assets/art/n64_pictograph_box.webp",
+      "mime": "image/webp",
+      "size": 2016,
+      "compressed": false
+    },
+    "mm-embedded-0129": {
+      "path": "assets/art/n64_postman_s_hat.webp",
+      "mime": "image/webp",
+      "size": 1376,
+      "compressed": false
+    },
+    "mm-embedded-0130": {
+      "path": "assets/art/n64_powder_keg.webp",
+      "mime": "image/webp",
+      "size": 2134,
+      "compressed": false
+    },
+    "mm-embedded-0131": {
+      "path": "assets/art/n64_quiver_30.webp",
+      "mime": "image/webp",
+      "size": 1000,
+      "compressed": false
+    },
+    "mm-embedded-0132": {
+      "path": "assets/art/n64_quiver_40.webp",
+      "mime": "image/webp",
+      "size": 1042,
+      "compressed": false
+    },
+    "mm-embedded-0133": {
+      "path": "assets/art/n64_quiver_50.webp",
+      "mime": "image/webp",
+      "size": 1016,
+      "compressed": false
+    },
+    "mm-embedded-0134": {
+      "path": "assets/art/n64_razor_sword.webp",
+      "mime": "image/webp",
+      "size": 854,
+      "compressed": false
+    },
+    "mm-embedded-0135": {
+      "path": "assets/art/n64_red_potion.webp",
+      "mime": "image/webp",
+      "size": 1468,
+      "compressed": false
+    },
+    "mm-embedded-0136": {
+      "path": "assets/art/n64_romani_s_mask.webp",
+      "mime": "image/webp",
+      "size": 1612,
+      "compressed": false
+    },
+    "mm-embedded-0137": {
+      "path": "assets/art/n64_room_key.webp",
+      "mime": "image/webp",
+      "size": 1870,
+      "compressed": false
+    },
+    "mm-embedded-0138": {
+      "path": "assets/art/n64_sonata_of_awakening.webp",
+      "mime": "image/webp",
+      "size": 1944,
+      "compressed": false
+    },
+    "mm-embedded-0139": {
+      "path": "assets/art/n64_special_delivery_to_mama.webp",
+      "mime": "image/webp",
+      "size": 1488,
+      "compressed": false
+    },
+    "mm-embedded-0140": {
+      "path": "assets/art/n64_stone_mask.webp",
+      "mime": "image/webp",
+      "size": 1628,
+      "compressed": false
+    },
+    "mm-embedded-0141": {
+      "path": "assets/art/n64_swamp_title_deed.webp",
+      "mime": "image/webp",
+      "size": 1510,
+      "compressed": false
+    },
+    "mm-embedded-0142": {
+      "path": "assets/art/n64_twinmold_s_remains.webp",
+      "mime": "image/webp",
+      "size": 2118,
+      "compressed": false
+    },
+    "mm-embedded-0143": {
+      "path": "assets/art/n64_zora_mask.webp",
+      "mime": "image/webp",
+      "size": 1218,
+      "compressed": false
+    },
+    "mm-embedded-0144": {
+      "path": "assets/art/ocarina_art.webp",
+      "mime": "image/webp",
+      "size": 132726,
+      "compressed": false
+    },
+    "mm-embedded-0145": {
+      "path": "assets/art/pamela_n64.webp",
+      "mime": "image/webp",
+      "size": 111268,
+      "compressed": false
+    },
+    "mm-embedded-0146": {
+      "path": "assets/art/skulltula_token_n64.webp",
+      "mime": "image/webp",
+      "size": 1534,
+      "compressed": false
+    },
+    "mm-embedded-0147": {
+      "path": "assets/art/tael_n64.webp",
+      "mime": "image/webp",
+      "size": 16660,
+      "compressed": false
+    },
+    "mm-embedded-0148": {
+      "path": "assets/art/tatl_n64.webp",
+      "mime": "image/webp",
+      "size": 22562,
+      "compressed": false
+    },
+    "mm-embedded-0149": {
+      "path": "assets/art/turtle_n64.webp",
+      "mime": "image/webp",
+      "size": 154292,
+      "compressed": false
+    },
+    "mm-embedded-0150": {
+      "path": "assets/audio/MM_Clock_Tick.wav",
+      "mime": "audio/wav",
+      "size": 28358,
+      "compressed": true
+    },
+    "mm-embedded-0151": {
+      "path": "assets/audio/MM_ClockTower_Bell.wav",
+      "mime": "audio/wav",
+      "size": 459576,
+      "compressed": true
+    },
+    "mm-embedded-0152": {
+      "path": "assets/audio/MM_Notebook_Exit.wav",
+      "mime": "audio/wav",
+      "size": 25706,
+      "compressed": true
+    },
+    "mm-embedded-0153": {
+      "path": "assets/audio/MM_Notebook.wav",
+      "mime": "audio/wav",
+      "size": 90534,
+      "compressed": true
+    },
+    "mm-embedded-0154": {
+      "path": "assets/audio/MM_Notes_Drums_A_long.wav",
+      "mime": "audio/wav",
+      "size": 39726,
+      "compressed": true
+    },
+    "mm-embedded-0155": {
+      "path": "assets/audio/MM_Notes_Drums_A_short.wav",
+      "mime": "audio/wav",
+      "size": 23858,
+      "compressed": true
+    },
+    "mm-embedded-0156": {
+      "path": "assets/audio/MM_Notes_Drums_B_long.wav",
+      "mime": "audio/wav",
+      "size": 36606,
+      "compressed": true
+    },
+    "mm-embedded-0157": {
+      "path": "assets/audio/MM_Notes_Drums_B_short.wav",
+      "mime": "audio/wav",
+      "size": 24138,
+      "compressed": true
+    },
+    "mm-embedded-0158": {
+      "path": "assets/audio/MM_Notes_Drums_D_long.wav",
+      "mime": "audio/wav",
+      "size": 55294,
+      "compressed": true
+    },
+    "mm-embedded-0159": {
+      "path": "assets/audio/MM_Notes_Drums_D_short.wav",
+      "mime": "audio/wav",
+      "size": 24292,
+      "compressed": true
+    },
+    "mm-embedded-0160": {
+      "path": "assets/audio/MM_Notes_Drums_D2_long.wav",
+      "mime": "audio/wav",
+      "size": 31454,
+      "compressed": true
+    },
+    "mm-embedded-0161": {
+      "path": "assets/audio/MM_Notes_Drums_D2_short.wav",
+      "mime": "audio/wav",
+      "size": 23670,
+      "compressed": true
+    },
+    "mm-embedded-0162": {
+      "path": "assets/audio/MM_Notes_Drums_F_long.wav",
+      "mime": "audio/wav",
+      "size": 45590,
+      "compressed": true
+    },
+    "mm-embedded-0163": {
+      "path": "assets/audio/MM_Notes_Drums_F_short.wav",
+      "mime": "audio/wav",
+      "size": 23580,
+      "compressed": true
+    },
+    "mm-embedded-0164": {
+      "path": "assets/audio/MM_Notes_Guitar_A_long.wav",
+      "mime": "audio/wav",
+      "size": 62038,
+      "compressed": true
+    },
+    "mm-embedded-0165": {
+      "path": "assets/audio/MM_Notes_Guitar_A_med.wav",
+      "mime": "audio/wav",
+      "size": 39312,
+      "compressed": true
+    },
+    "mm-embedded-0166": {
+      "path": "assets/audio/MM_Notes_Guitar_A_short.wav",
+      "mime": "audio/wav",
+      "size": 25676,
+      "compressed": true
+    },
+    "mm-embedded-0167": {
+      "path": "assets/audio/MM_Notes_Guitar_B_long.wav",
+      "mime": "audio/wav",
+      "size": 59298,
+      "compressed": true
+    },
+    "mm-embedded-0168": {
+      "path": "assets/audio/MM_Notes_Guitar_B_med.wav",
+      "mime": "audio/wav",
+      "size": 33430,
+      "compressed": true
+    },
+    "mm-embedded-0169": {
+      "path": "assets/audio/MM_Notes_Guitar_B_short.wav",
+      "mime": "audio/wav",
+      "size": 21442,
+      "compressed": true
+    },
+    "mm-embedded-0170": {
+      "path": "assets/audio/MM_Notes_Guitar_D_long.wav",
+      "mime": "audio/wav",
+      "size": 62096,
+      "compressed": true
+    },
+    "mm-embedded-0171": {
+      "path": "assets/audio/MM_Notes_Guitar_D_med.wav",
+      "mime": "audio/wav",
+      "size": 34918,
+      "compressed": true
+    },
+    "mm-embedded-0172": {
+      "path": "assets/audio/MM_Notes_Guitar_D_short.wav",
+      "mime": "audio/wav",
+      "size": 24514,
+      "compressed": true
+    },
+    "mm-embedded-0173": {
+      "path": "assets/audio/MM_Notes_Guitar_D2_long.wav",
+      "mime": "audio/wav",
+      "size": 61992,
+      "compressed": true
+    },
+    "mm-embedded-0174": {
+      "path": "assets/audio/MM_Notes_Guitar_D2_med.wav",
+      "mime": "audio/wav",
+      "size": 36554,
+      "compressed": true
+    },
+    "mm-embedded-0175": {
+      "path": "assets/audio/MM_Notes_Guitar_D2_short.wav",
+      "mime": "audio/wav",
+      "size": 24212,
+      "compressed": true
+    },
+    "mm-embedded-0176": {
+      "path": "assets/audio/MM_Notes_Guitar_F_long.wav",
+      "mime": "audio/wav",
+      "size": 59024,
+      "compressed": true
+    },
+    "mm-embedded-0177": {
+      "path": "assets/audio/MM_Notes_Guitar_F_med.wav",
+      "mime": "audio/wav",
+      "size": 35694,
+      "compressed": true
+    },
+    "mm-embedded-0178": {
+      "path": "assets/audio/MM_Notes_Guitar_F_short.wav",
+      "mime": "audio/wav",
+      "size": 23206,
+      "compressed": true
+    },
+    "mm-embedded-0179": {
+      "path": "assets/audio/MM_Notes_Pipes_A_long.wav",
+      "mime": "audio/wav",
+      "size": 74242,
+      "compressed": true
+    },
+    "mm-embedded-0180": {
+      "path": "assets/audio/MM_Notes_Pipes_A_med.wav",
+      "mime": "audio/wav",
+      "size": 48092,
+      "compressed": true
+    },
+    "mm-embedded-0181": {
+      "path": "assets/audio/MM_Notes_Pipes_A_short.wav",
+      "mime": "audio/wav",
+      "size": 28402,
+      "compressed": true
+    },
+    "mm-embedded-0182": {
+      "path": "assets/audio/MM_Notes_Pipes_B_long.wav",
+      "mime": "audio/wav",
+      "size": 74426,
+      "compressed": true
+    },
+    "mm-embedded-0183": {
+      "path": "assets/audio/MM_Notes_Pipes_B_med.wav",
+      "mime": "audio/wav",
+      "size": 47162,
+      "compressed": true
+    },
+    "mm-embedded-0184": {
+      "path": "assets/audio/MM_Notes_Pipes_B_short.wav",
+      "mime": "audio/wav",
+      "size": 28146,
+      "compressed": true
+    },
+    "mm-embedded-0185": {
+      "path": "assets/audio/MM_Notes_Pipes_D_long.wav",
+      "mime": "audio/wav",
+      "size": 75532,
+      "compressed": true
+    },
+    "mm-embedded-0186": {
+      "path": "assets/audio/MM_Notes_Pipes_D_med.wav",
+      "mime": "audio/wav",
+      "size": 50408,
+      "compressed": true
+    },
+    "mm-embedded-0187": {
+      "path": "assets/audio/MM_Notes_Pipes_D_short.wav",
+      "mime": "audio/wav",
+      "size": 28100,
+      "compressed": true
+    },
+    "mm-embedded-0188": {
+      "path": "assets/audio/MM_Notes_Pipes_D2_long.wav",
+      "mime": "audio/wav",
+      "size": 74472,
+      "compressed": true
+    },
+    "mm-embedded-0189": {
+      "path": "assets/audio/MM_Notes_Pipes_D2_med.wav",
+      "mime": "audio/wav",
+      "size": 50320,
+      "compressed": true
+    },
+    "mm-embedded-0190": {
+      "path": "assets/audio/MM_Notes_Pipes_D2_short.wav",
+      "mime": "audio/wav",
+      "size": 28696,
+      "compressed": true
+    },
+    "mm-embedded-0191": {
+      "path": "assets/audio/MM_Notes_Pipes_F_long.wav",
+      "mime": "audio/wav",
+      "size": 75772,
+      "compressed": true
+    },
+    "mm-embedded-0192": {
+      "path": "assets/audio/MM_Notes_Pipes_F_med.wav",
+      "mime": "audio/wav",
+      "size": 49730,
+      "compressed": true
+    },
+    "mm-embedded-0193": {
+      "path": "assets/audio/MM_Notes_Pipes_F_short.wav",
+      "mime": "audio/wav",
+      "size": 28128,
+      "compressed": true
+    },
+    "mm-embedded-0194": {
+      "path": "assets/audio/MM_Tatl_Gleam.wav",
+      "mime": "audio/wav",
+      "size": 42558,
+      "compressed": true
+    },
+    "mm-embedded-0195": {
+      "path": "assets/audio/MM_Tatl_Hey.wav",
+      "mime": "audio/wav",
+      "size": 70352,
+      "compressed": true
+    },
+    "mm-embedded-0196": {
+      "path": "assets/audio/MM_Tatl_In.wav",
+      "mime": "audio/wav",
+      "size": 31366,
+      "compressed": true
+    },
+    "mm-embedded-0197": {
+      "path": "assets/audio/MM_Tatl_Listen4.wav",
+      "mime": "audio/wav",
+      "size": 75132,
+      "compressed": true
+    },
+    "mm-embedded-0198": {
+      "path": "assets/audio/MM_Tatl_Out.wav",
+      "mime": "audio/wav",
+      "size": 56838,
+      "compressed": true
+    },
+    "mm-embedded-0199": {
+      "path": "assets/audio/OOT_Fanfare_HeartContainer.wav",
+      "mime": "audio/wav",
+      "size": 407236,
+      "compressed": true
+    },
+    "mm-embedded-0200": {
+      "path": "assets/audio/OOT_Fanfare_SmallItem.wav",
+      "mime": "audio/wav",
+      "size": 349760,
+      "compressed": true
+    },
+    "mm-embedded-0201": {
+      "path": "assets/audio/OOT_MainMenu_Cancel.wav",
+      "mime": "audio/wav",
+      "size": 47328,
+      "compressed": true
+    },
+    "mm-embedded-0202": {
+      "path": "assets/audio/OOT_Morning_BirdChirp1.wav",
+      "mime": "audio/wav",
+      "size": 12552,
+      "compressed": true
+    },
+    "mm-embedded-0203": {
+      "path": "assets/audio/OOT_Night_Cricket1.wav",
+      "mime": "audio/wav",
+      "size": 24280,
+      "compressed": true
+    },
+    "mm-embedded-0204": {
+      "path": "assets/audio/OOT_Notes_Ocarina_A_loop.wav",
+      "mime": "audio/wav",
+      "size": 10292,
+      "compressed": true
+    },
+    "mm-embedded-0205": {
+      "path": "assets/audio/OOT_Notes_Ocarina_B_loop.wav",
+      "mime": "audio/wav",
+      "size": 9086,
+      "compressed": true
+    },
+    "mm-embedded-0206": {
+      "path": "assets/audio/OOT_Notes_Ocarina_D_loop.wav",
+      "mime": "audio/wav",
+      "size": 15402,
+      "compressed": true
+    },
+    "mm-embedded-0207": {
+      "path": "assets/audio/OOT_Notes_Ocarina_D2_loop.wav",
+      "mime": "audio/wav",
+      "size": 7610,
+      "compressed": true
+    },
+    "mm-embedded-0208": {
+      "path": "assets/audio/OOT_Notes_Ocarina_F_loop.wav",
+      "mime": "audio/wav",
+      "size": 12958,
+      "compressed": true
+    },
+    "mm-embedded-0209": {
+      "path": "assets/audio/OOT_PauseMenu_Close_Mono.wav",
+      "mime": "audio/wav",
+      "size": 31604,
+      "compressed": true
+    },
+    "mm-embedded-0210": {
+      "path": "assets/audio/OOT_PauseMenu_Cursor.wav",
+      "mime": "audio/wav",
+      "size": 20548,
+      "compressed": true
+    },
+    "mm-embedded-0211": {
+      "path": "assets/audio/OOT_PauseMenu_Open_Mono.wav",
+      "mime": "audio/wav",
+      "size": 51892,
+      "compressed": true
+    },
+    "mm-embedded-0212": {
+      "path": "assets/audio/OOT_PauseMenu_Select_Mono.wav",
+      "mime": "audio/wav",
+      "size": 34324,
+      "compressed": true
+    },
+    "mm-embedded-0213": {
+      "path": "assets/audio/OOT_PauseMenu_Turn_Left.wav",
+      "mime": "audio/wav",
+      "size": 61072,
+      "compressed": true
+    },
+    "mm-embedded-0214": {
+      "path": "assets/audio/OOT_PauseMenu_Turn_Right.wav",
+      "mime": "audio/wav",
+      "size": 61020,
+      "compressed": true
+    },
+    "mm-embedded-0215": {
+      "path": "assets/audio/OOT_Secret_Mono.wav",
+      "mime": "audio/wav",
+      "size": 89346,
+      "compressed": true
+    },
+    "mm-embedded-0216": {
+      "path": "assets/audio/OOT_Song_Correct_Mono.wav",
+      "mime": "audio/wav",
+      "size": 76312,
+      "compressed": true
+    },
+    "mm-embedded-0217": {
+      "path": "assets/audio/OOT_Woods_BirdSing1.wav",
+      "mime": "audio/wav",
+      "size": 13034,
+      "compressed": true
+    },
+    "mm-embedded-0218": {
+      "path": "assets/fonts/body-bold.ttf",
+      "mime": "font/ttf",
+      "size": 221328,
+      "compressed": true
+    },
+    "mm-embedded-0219": {
+      "path": "assets/fonts/body.ttf",
+      "mime": "font/ttf",
+      "size": 217360,
+      "compressed": true
+    },
+    "mm-embedded-0220": {
+      "path": "assets/fonts/serif-bold.ttf",
+      "mime": "font/ttf",
+      "size": 611904,
+      "compressed": true
+    },
+    "mm-embedded-0221": {
+      "path": "assets/fonts/serif.ttf",
+      "mime": "font/ttf",
+      "size": 588876,
+      "compressed": true
+    },
+    "mm-embedded-0222": {
+      "path": "assets/licenses/esbuild-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1069,
+      "compressed": true
+    },
+    "mm-embedded-0223": {
+      "path": "assets/licenses/fflate-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1069,
+      "compressed": true
+    },
+    "mm-embedded-0224": {
+      "path": "assets/licenses/Noto-fonts-copyright.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 5208,
+      "compressed": true
+    },
+    "mm-embedded-0225": {
+      "path": "assets/licenses/OpenSans-copyright.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1031,
+      "compressed": true
+    },
+    "mm-embedded-0226": {
+      "path": "assets/licenses/Three.js-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1081,
+      "compressed": true
+    },
+    "mm-embedded-0227": {
+      "path": "assets/maps/highres/mmbeneaththewell-np.webp",
+      "mime": "image/webp",
+      "size": 492728,
+      "compressed": true
+    },
+    "mm-embedded-0228": {
+      "path": "assets/maps/highres/mmclocktown-np.webp",
+      "mime": "image/webp",
+      "size": 791014,
+      "compressed": true
+    },
+    "mm-embedded-0229": {
+      "path": "assets/maps/highres/mmgreatbaycoast-np.webp",
+      "mime": "image/webp",
+      "size": 752342,
+      "compressed": true
+    },
+    "mm-embedded-0230": {
+      "path": "assets/maps/highres/mmgreatbaytemple-np.webp",
+      "mime": "image/webp",
+      "size": 653742,
+      "compressed": true
+    },
+    "mm-embedded-0231": {
+      "path": "assets/maps/highres/mmgreatbaytemplefairy-np.webp",
+      "mime": "image/webp",
+      "size": 1448970,
+      "compressed": true
+    },
+    "mm-embedded-0232": {
+      "path": "assets/maps/highres/mmikanacanyon-np.webp",
+      "mime": "image/webp",
+      "size": 603920,
+      "compressed": true
+    },
+    "mm-embedded-0233": {
+      "path": "assets/maps/highres/mmmountainvillage-np.webp",
+      "mime": "image/webp",
+      "size": 550934,
+      "compressed": true
+    },
+    "mm-embedded-0234": {
+      "path": "assets/maps/highres/mmoceansidespiderhouse-np.webp",
+      "mime": "image/webp",
+      "size": 629160,
+      "compressed": true
+    },
+    "mm-embedded-0235": {
+      "path": "assets/maps/highres/mmsnowheadtemple-np.webp",
+      "mime": "image/webp",
+      "size": 600656,
+      "compressed": true
+    },
+    "mm-embedded-0236": {
+      "path": "assets/maps/highres/mmsnowheadtemplefairy-np.webp",
+      "mime": "image/webp",
+      "size": 1443896,
+      "compressed": true
+    },
+    "mm-embedded-0237": {
+      "path": "assets/maps/highres/mmsouthernswamp-np.webp",
+      "mime": "image/webp",
+      "size": 571944,
+      "compressed": true
+    },
+    "mm-embedded-0238": {
+      "path": "assets/maps/highres/mmstonetowertemple-np.webp",
+      "mime": "image/webp",
+      "size": 520936,
+      "compressed": true
+    },
+    "mm-embedded-0239": {
+      "path": "assets/maps/highres/mmstonetowertemple2-np.webp",
+      "mime": "image/webp",
+      "size": 744944,
+      "compressed": true
+    },
+    "mm-embedded-0240": {
+      "path": "assets/maps/highres/mmstonetowertemplefairy-np.webp",
+      "mime": "image/webp",
+      "size": 2042626,
+      "compressed": true
+    },
+    "mm-embedded-0241": {
+      "path": "assets/maps/highres/mmswampspiderhouse-np.webp",
+      "mime": "image/webp",
+      "size": 701128,
+      "compressed": true
+    },
+    "mm-embedded-0242": {
+      "path": "assets/maps/highres/mmterminafield-np.webp",
+      "mime": "image/webp",
+      "size": 602148,
+      "compressed": true
+    },
+    "mm-embedded-0243": {
+      "path": "assets/maps/highres/mmwoodfalltemple-np.webp",
+      "mime": "image/webp",
+      "size": 694288,
+      "compressed": true
+    },
+    "mm-embedded-0244": {
+      "path": "assets/maps/highres/mmwoodfalltemplefairy-np.webp",
+      "mime": "image/webp",
+      "size": 626298,
+      "compressed": true
+    },
+    "mm-embedded-0245": {
+      "path": "assets/maps/termina-world-atlas.png",
+      "mime": "image/png",
+      "size": 4951692,
+      "compressed": true
+    },
+    "mm-embedded-0246": {
+      "path": "assets/maps/termina-world-atlas.svg",
+      "mime": "image/svg+xml",
+      "size": 145505,
+      "compressed": true
+    },
+    "mm-embedded-0247": {
+      "path": "assets/music/cave.ogg",
+      "mime": "audio/ogg",
+      "size": 423195,
+      "compressed": true
+    },
+    "mm-embedded-0248": {
+      "path": "assets/music/clock-town-day-1.ogg",
+      "mime": "audio/ogg",
+      "size": 470030,
+      "compressed": true
+    },
+    "mm-embedded-0249": {
+      "path": "assets/music/clock-town-day-2.ogg",
+      "mime": "audio/ogg",
+      "size": 494524,
+      "compressed": true
+    },
+    "mm-embedded-0250": {
+      "path": "assets/music/clock-town-day-3.ogg",
+      "mime": "audio/ogg",
+      "size": 458460,
+      "compressed": true
+    },
+    "mm-embedded-0251": {
+      "path": "assets/music/deku-palace.ogg",
+      "mime": "audio/ogg",
+      "size": 489606,
+      "compressed": true
+    },
+    "mm-embedded-0252": {
+      "path": "assets/music/goron-race.ogg",
+      "mime": "audio/ogg",
+      "size": 526184,
+      "compressed": true
+    },
+    "mm-embedded-0253": {
+      "path": "assets/music/goron-shrine.ogg",
+      "mime": "audio/ogg",
+      "size": 460958,
+      "compressed": true
+    },
+    "mm-embedded-0254": {
+      "path": "assets/music/great-bay-coast.ogg",
+      "mime": "audio/ogg",
+      "size": 480943,
+      "compressed": true
+    },
+    "mm-embedded-0255": {
+      "path": "assets/music/great-bay-temple.ogg",
+      "mime": "audio/ogg",
+      "size": 524854,
+      "compressed": true
+    },
+    "mm-embedded-0256": {
+      "path": "assets/music/ikana-castle.ogg",
+      "mime": "audio/ogg",
+      "size": 426061,
+      "compressed": true
+    },
+    "mm-embedded-0257": {
+      "path": "assets/music/ikana-valley.ogg",
+      "mime": "audio/ogg",
+      "size": 428261,
+      "compressed": true
+    },
+    "mm-embedded-0258": {
+      "path": "assets/music/milk-bar.ogg",
+      "mime": "audio/ogg",
+      "size": 496725,
+      "compressed": true
+    },
+    "mm-embedded-0259": {
+      "path": "assets/music/moon.ogg",
+      "mime": "audio/ogg",
+      "size": 453669,
+      "compressed": true
+    },
+    "mm-embedded-0260": {
+      "path": "assets/music/observatory.ogg",
+      "mime": "audio/ogg",
+      "size": 520446,
+      "compressed": true
+    },
+    "mm-embedded-0261": {
+      "path": "assets/music/pirates-fortress.ogg",
+      "mime": "audio/ogg",
+      "size": 435420,
+      "compressed": true
+    },
+    "mm-embedded-0262": {
+      "path": "assets/music/romani-ranch.ogg",
+      "mime": "audio/ogg",
+      "size": 443677,
+      "compressed": true
+    },
+    "mm-embedded-0263": {
+      "path": "assets/music/snow-mountain.ogg",
+      "mime": "audio/ogg",
+      "size": 477749,
+      "compressed": true
+    },
+    "mm-embedded-0264": {
+      "path": "assets/music/snowhead-temple.ogg",
+      "mime": "audio/ogg",
+      "size": 446459,
+      "compressed": true
+    },
+    "mm-embedded-0265": {
+      "path": "assets/music/southern-swamp.ogg",
+      "mime": "audio/ogg",
+      "size": 522267,
+      "compressed": true
+    },
+    "mm-embedded-0266": {
+      "path": "assets/music/stone-tower-inverted.ogg",
+      "mime": "audio/ogg",
+      "size": 485970,
+      "compressed": true
+    },
+    "mm-embedded-0267": {
+      "path": "assets/music/stone-tower.ogg",
+      "mime": "audio/ogg",
+      "size": 443186,
+      "compressed": true
+    },
+    "mm-embedded-0268": {
+      "path": "assets/music/termina-field.ogg",
+      "mime": "audio/ogg",
+      "size": 458767,
+      "compressed": true
+    },
+    "mm-embedded-0269": {
+      "path": "assets/music/woodfall-temple.ogg",
+      "mime": "audio/ogg",
+      "size": 466079,
+      "compressed": true
+    },
+    "mm-embedded-0270": {
+      "path": "assets/music/woods-of-mystery.ogg",
+      "mime": "audio/ogg",
+      "size": 476055,
+      "compressed": true
+    },
+    "mm-embedded-0271": {
+      "path": "assets/music/zora-hall.ogg",
+      "mime": "audio/ogg",
+      "size": 520227,
+      "compressed": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "guide": "ocarina-of-time",
+    "cover": "assets/covers/ocarina-of-time.webp",
+    "sourceAsset": "guides/ocarina-of-time/assets/art/oot_link_and_epona_artwork_723.webp",
+    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  },
+  {
+    "guide": "majoras-mask",
+    "cover": "assets/covers/majoras-mask.webp",
+    "sourceAsset": "guides/majoras-mask/assets/art/art_020.webp",
+    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  },
+  {
+    "guide": "super-mario-world",
+    "cover": "assets/covers/super-mario-world.webp",
+    "sourceAsset": "guides/super-mario-world/assets/art/dinosaur_land.png",
+    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  },
+  {
+    "guide": "pugsleys-scavenger-hunt",
+    "cover": "assets/covers/pugsleys-scavenger-hunt.webp",
+    "sourceAsset": "guides/pugsleys-scavenger-hunt/assets/art/cover.jpg",
+    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  },
+  {
+    "guide": "comix-zone",
+    "cover": "assets/covers/comix-zone.webp",
+    "sourceAsset": "guides/comix-zone/assets/sprites/cover_europe.jpg",
+    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  },
+  {
+    "guide": "earthworm-jim",
+    "cover": "assets/covers/earthworm-jim.webp",
+    "sourceAsset": "guides/earthworm-jim/assets/art/jim-cutout.png",
+    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+  }
+]

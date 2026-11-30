@@ -1,0 +1,1939 @@
+{
+  "id": "ocarina-of-time",
+  "filename": "Ocarina_of_Time_Interactive_Companion.html",
+  "sourceSha256": "181a8fceebd66bf2214c57464efdd44662307ca32976b776f08ca8348245654f",
+  "assets": {
+    "oot-embedded-0000": {
+      "path": "assets/art/adult_link_attack_706.webp",
+      "mime": "image/webp",
+      "size": 794722,
+      "compressed": false
+    },
+    "oot-embedded-0001": {
+      "path": "assets/art/adult_princess_zelda_oot_582.webp",
+      "mime": "image/webp",
+      "size": 714622,
+      "compressed": false
+    },
+    "oot-embedded-0002": {
+      "path": "assets/art/barinade_608.webp",
+      "mime": "image/webp",
+      "size": 2349960,
+      "compressed": false
+    },
+    "oot-embedded-0003": {
+      "path": "assets/art/bigocto_art_609.webp",
+      "mime": "image/webp",
+      "size": 1481142,
+      "compressed": false
+    },
+    "oot-embedded-0004": {
+      "path": "assets/art/blue_tunic_oot_641.webp",
+      "mime": "image/webp",
+      "size": 52734,
+      "compressed": false
+    },
+    "oot-embedded-0005": {
+      "path": "assets/art/bombchu2_669.webp",
+      "mime": "image/webp",
+      "size": 49106,
+      "compressed": false
+    },
+    "oot-embedded-0006": {
+      "path": "assets/art/bombs_670.webp",
+      "mime": "image/webp",
+      "size": 26508,
+      "compressed": false
+    },
+    "oot-embedded-0007": {
+      "path": "assets/art/bottle.webp",
+      "mime": "image/webp",
+      "size": 46456,
+      "compressed": false
+    },
+    "oot-embedded-0008": {
+      "path": "assets/art/bunnyhoodoot_671.webp",
+      "mime": "image/webp",
+      "size": 10846,
+      "compressed": false
+    },
+    "oot-embedded-0009": {
+      "path": "assets/art/cujiro_673.webp",
+      "mime": "image/webp",
+      "size": 11502,
+      "compressed": false
+    },
+    "oot-embedded-0010": {
+      "path": "assets/art/darunia_583.webp",
+      "mime": "image/webp",
+      "size": 1473210,
+      "compressed": false
+    },
+    "oot-embedded-0011": {
+      "path": "assets/art/deku_baba_613.webp",
+      "mime": "image/webp",
+      "size": 1297438,
+      "compressed": false
+    },
+    "oot-embedded-0012": {
+      "path": "assets/art/deku_scrub_614.webp",
+      "mime": "image/webp",
+      "size": 1778070,
+      "compressed": false
+    },
+    "oot-embedded-0013": {
+      "path": "assets/art/deku_shield_642.webp",
+      "mime": "image/webp",
+      "size": 11418,
+      "compressed": false
+    },
+    "oot-embedded-0014": {
+      "path": "assets/art/dodongo2_615.webp",
+      "mime": "image/webp",
+      "size": 2402888,
+      "compressed": false
+    },
+    "oot-embedded-0015": {
+      "path": "assets/art/eyeball_frog_675.webp",
+      "mime": "image/webp",
+      "size": 14288,
+      "compressed": false
+    },
+    "oot-embedded-0016": {
+      "path": "assets/art/fairybow_677.webp",
+      "mime": "image/webp",
+      "size": 62740,
+      "compressed": false
+    },
+    "oot-embedded-0017": {
+      "path": "assets/art/fairyocarina_678.webp",
+      "mime": "image/webp",
+      "size": 47378,
+      "compressed": false
+    },
+    "oot-embedded-0018": {
+      "path": "assets/art/firearrow_679.webp",
+      "mime": "image/webp",
+      "size": 88504,
+      "compressed": false
+    },
+    "oot-embedded-0019": {
+      "path": "assets/art/ganondorf_584.webp",
+      "mime": "image/webp",
+      "size": 919112,
+      "compressed": false
+    },
+    "oot-embedded-0020": {
+      "path": "assets/art/gerudo_guard_585.webp",
+      "mime": "image/webp",
+      "size": 70372,
+      "compressed": false
+    },
+    "oot-embedded-0021": {
+      "path": "assets/art/gohma_616.webp",
+      "mime": "image/webp",
+      "size": 2905500,
+      "compressed": false
+    },
+    "oot-embedded-0022": {
+      "path": "assets/art/gold_gauntlet_643.webp",
+      "mime": "image/webp",
+      "size": 52918,
+      "compressed": false
+    },
+    "oot-embedded-0023": {
+      "path": "assets/art/golden_scale_644.webp",
+      "mime": "image/webp",
+      "size": 54282,
+      "compressed": false
+    },
+    "oot-embedded-0024": {
+      "path": "assets/art/hover_boots_647.webp",
+      "mime": "image/webp",
+      "size": 73488,
+      "compressed": false
+    },
+    "oot-embedded-0025": {
+      "path": "assets/art/icearrow_682.webp",
+      "mime": "image/webp",
+      "size": 76278,
+      "compressed": false
+    },
+    "oot-embedded-0026": {
+      "path": "assets/art/impa2_587.webp",
+      "mime": "image/webp",
+      "size": 554472,
+      "compressed": false
+    },
+    "oot-embedded-0027": {
+      "path": "assets/art/ingo_588.webp",
+      "mime": "image/webp",
+      "size": 532160,
+      "compressed": false
+    },
+    "oot-embedded-0028": {
+      "path": "assets/art/iron_knuckle_617.webp",
+      "mime": "image/webp",
+      "size": 1016852,
+      "compressed": false
+    },
+    "oot-embedded-0029": {
+      "path": "assets/art/kingzora_589.webp",
+      "mime": "image/webp",
+      "size": 1307604,
+      "compressed": false
+    },
+    "oot-embedded-0030": {
+      "path": "assets/art/kokiri_kids_590.webp",
+      "mime": "image/webp",
+      "size": 1587770,
+      "compressed": false
+    },
+    "oot-embedded-0031": {
+      "path": "assets/art/lens_of_truth_artwork_684.webp",
+      "mime": "image/webp",
+      "size": 71110,
+      "compressed": false
+    },
+    "oot-embedded-0032": {
+      "path": "assets/art/light_arrow_685.webp",
+      "mime": "image/webp",
+      "size": 84854,
+      "compressed": false
+    },
+    "oot-embedded-0033": {
+      "path": "assets/art/link_block_oot_708.webp",
+      "mime": "image/webp",
+      "size": 226978,
+      "compressed": false
+    },
+    "oot-embedded-0034": {
+      "path": "assets/art/link_bow_710.webp",
+      "mime": "image/webp",
+      "size": 676610,
+      "compressed": false
+    },
+    "oot-embedded-0035": {
+      "path": "assets/art/link_music.webp",
+      "mime": "image/webp",
+      "size": 212682,
+      "compressed": false
+    },
+    "oot-embedded-0036": {
+      "path": "assets/art/link_ocarina_714.webp",
+      "mime": "image/webp",
+      "size": 624700,
+      "compressed": false
+    },
+    "oot-embedded-0037": {
+      "path": "assets/art/link_ready.webp",
+      "mime": "image/webp",
+      "size": 203854,
+      "compressed": false
+    },
+    "oot-embedded-0038": {
+      "path": "assets/art/lizalfos_620.webp",
+      "mime": "image/webp",
+      "size": 1437802,
+      "compressed": false
+    },
+    "oot-embedded-0039": {
+      "path": "assets/art/magic_beans_686.webp",
+      "mime": "image/webp",
+      "size": 38436,
+      "compressed": false
+    },
+    "oot-embedded-0040": {
+      "path": "assets/art/malon2_591.webp",
+      "mime": "image/webp",
+      "size": 501908,
+      "compressed": false
+    },
+    "oot-embedded-0041": {
+      "path": "assets/art/mask_of_truth_687.webp",
+      "mime": "image/webp",
+      "size": 17218,
+      "compressed": false
+    },
+    "oot-embedded-0042": {
+      "path": "assets/art/master_sword.webp",
+      "mime": "image/webp",
+      "size": 73970,
+      "compressed": false
+    },
+    "oot-embedded-0043": {
+      "path": "assets/art/megaton_hammer_688.webp",
+      "mime": "image/webp",
+      "size": 11934,
+      "compressed": false
+    },
+    "oot-embedded-0044": {
+      "path": "assets/art/morpha_621.webp",
+      "mime": "image/webp",
+      "size": 714124,
+      "compressed": false
+    },
+    "oot-embedded-0045": {
+      "path": "assets/art/n64_big_poe.webp",
+      "mime": "image/webp",
+      "size": 1752,
+      "compressed": false
+    },
+    "oot-embedded-0046": {
+      "path": "assets/art/n64_biggorons_sword.webp",
+      "mime": "image/webp",
+      "size": 826,
+      "compressed": false
+    },
+    "oot-embedded-0047": {
+      "path": "assets/art/n64_blue_fire.webp",
+      "mime": "image/webp",
+      "size": 1874,
+      "compressed": false
+    },
+    "oot-embedded-0048": {
+      "path": "assets/art/n64_blue_potion.webp",
+      "mime": "image/webp",
+      "size": 1458,
+      "compressed": false
+    },
+    "oot-embedded-0049": {
+      "path": "assets/art/n64_bomb_bag_20.webp",
+      "mime": "image/webp",
+      "size": 788,
+      "compressed": false
+    },
+    "oot-embedded-0050": {
+      "path": "assets/art/n64_bomb_bag_30.webp",
+      "mime": "image/webp",
+      "size": 1054,
+      "compressed": false
+    },
+    "oot-embedded-0051": {
+      "path": "assets/art/n64_bomb_bag_40.webp",
+      "mime": "image/webp",
+      "size": 1388,
+      "compressed": false
+    },
+    "oot-embedded-0052": {
+      "path": "assets/art/n64_bombchus.webp",
+      "mime": "image/webp",
+      "size": 1300,
+      "compressed": false
+    },
+    "oot-embedded-0053": {
+      "path": "assets/art/n64_bombs.webp",
+      "mime": "image/webp",
+      "size": 1098,
+      "compressed": false
+    },
+    "oot-embedded-0054": {
+      "path": "assets/art/n64_boomerang.webp",
+      "mime": "image/webp",
+      "size": 968,
+      "compressed": false
+    },
+    "oot-embedded-0055": {
+      "path": "assets/art/n64_bottle.webp",
+      "mime": "image/webp",
+      "size": 800,
+      "compressed": false
+    },
+    "oot-embedded-0056": {
+      "path": "assets/art/n64_bugs.webp",
+      "mime": "image/webp",
+      "size": 1650,
+      "compressed": false
+    },
+    "oot-embedded-0057": {
+      "path": "assets/art/n64_bullet_bag_30.webp",
+      "mime": "image/webp",
+      "size": 980,
+      "compressed": false
+    },
+    "oot-embedded-0058": {
+      "path": "assets/art/n64_bullet_bag_40.webp",
+      "mime": "image/webp",
+      "size": 1166,
+      "compressed": false
+    },
+    "oot-embedded-0059": {
+      "path": "assets/art/n64_bullet_bag_50.webp",
+      "mime": "image/webp",
+      "size": 1762,
+      "compressed": false
+    },
+    "oot-embedded-0060": {
+      "path": "assets/art/n64_bunny_hood.webp",
+      "mime": "image/webp",
+      "size": 1238,
+      "compressed": false
+    },
+    "oot-embedded-0061": {
+      "path": "assets/art/n64_chicken.webp",
+      "mime": "image/webp",
+      "size": 1164,
+      "compressed": false
+    },
+    "oot-embedded-0062": {
+      "path": "assets/art/n64_claim_check.webp",
+      "mime": "image/webp",
+      "size": 1052,
+      "compressed": false
+    },
+    "oot-embedded-0063": {
+      "path": "assets/art/n64_cojiro.webp",
+      "mime": "image/webp",
+      "size": 1450,
+      "compressed": false
+    },
+    "oot-embedded-0064": {
+      "path": "assets/art/n64_deku_nuts.webp",
+      "mime": "image/webp",
+      "size": 1022,
+      "compressed": false
+    },
+    "oot-embedded-0065": {
+      "path": "assets/art/n64_deku_shield.webp",
+      "mime": "image/webp",
+      "size": 1420,
+      "compressed": false
+    },
+    "oot-embedded-0066": {
+      "path": "assets/art/n64_deku_sticks.webp",
+      "mime": "image/webp",
+      "size": 860,
+      "compressed": false
+    },
+    "oot-embedded-0067": {
+      "path": "assets/art/n64_dins_fire.webp",
+      "mime": "image/webp",
+      "size": 1438,
+      "compressed": false
+    },
+    "oot-embedded-0068": {
+      "path": "assets/art/n64_eye_drops.webp",
+      "mime": "image/webp",
+      "size": 1566,
+      "compressed": false
+    },
+    "oot-embedded-0069": {
+      "path": "assets/art/n64_eyeball_frog.webp",
+      "mime": "image/webp",
+      "size": 1278,
+      "compressed": false
+    },
+    "oot-embedded-0070": {
+      "path": "assets/art/n64_fairy_bow.webp",
+      "mime": "image/webp",
+      "size": 1476,
+      "compressed": false
+    },
+    "oot-embedded-0071": {
+      "path": "assets/art/n64_fairy_ocarina.webp",
+      "mime": "image/webp",
+      "size": 834,
+      "compressed": false
+    },
+    "oot-embedded-0072": {
+      "path": "assets/art/n64_fairy_slingshot.webp",
+      "mime": "image/webp",
+      "size": 1450,
+      "compressed": false
+    },
+    "oot-embedded-0073": {
+      "path": "assets/art/n64_fairy.webp",
+      "mime": "image/webp",
+      "size": 1750,
+      "compressed": false
+    },
+    "oot-embedded-0074": {
+      "path": "assets/art/n64_farores_wind.webp",
+      "mime": "image/webp",
+      "size": 1430,
+      "compressed": false
+    },
+    "oot-embedded-0075": {
+      "path": "assets/art/n64_fire_arrows.webp",
+      "mime": "image/webp",
+      "size": 1286,
+      "compressed": false
+    },
+    "oot-embedded-0076": {
+      "path": "assets/art/n64_fish.webp",
+      "mime": "image/webp",
+      "size": 1834,
+      "compressed": false
+    },
+    "oot-embedded-0077": {
+      "path": "assets/art/n64_gerudo_mask.webp",
+      "mime": "image/webp",
+      "size": 1676,
+      "compressed": false
+    },
+    "oot-embedded-0078": {
+      "path": "assets/art/n64_gold_scale.webp",
+      "mime": "image/webp",
+      "size": 1478,
+      "compressed": false
+    },
+    "oot-embedded-0079": {
+      "path": "assets/art/n64_golden_gauntlets.webp",
+      "mime": "image/webp",
+      "size": 1264,
+      "compressed": false
+    },
+    "oot-embedded-0080": {
+      "path": "assets/art/n64_goron_bracelet.webp",
+      "mime": "image/webp",
+      "size": 1614,
+      "compressed": false
+    },
+    "oot-embedded-0081": {
+      "path": "assets/art/n64_goron_mask.webp",
+      "mime": "image/webp",
+      "size": 1612,
+      "compressed": false
+    },
+    "oot-embedded-0082": {
+      "path": "assets/art/n64_goron_tunic.webp",
+      "mime": "image/webp",
+      "size": 1002,
+      "compressed": false
+    },
+    "oot-embedded-0083": {
+      "path": "assets/art/n64_gorons_sword_broken.webp",
+      "mime": "image/webp",
+      "size": 628,
+      "compressed": false
+    },
+    "oot-embedded-0084": {
+      "path": "assets/art/n64_green_potion.webp",
+      "mime": "image/webp",
+      "size": 1480,
+      "compressed": false
+    },
+    "oot-embedded-0085": {
+      "path": "assets/art/n64_half_milk.webp",
+      "mime": "image/webp",
+      "size": 1402,
+      "compressed": false
+    },
+    "oot-embedded-0086": {
+      "path": "assets/art/n64_hear_piece.webp",
+      "mime": "image/webp",
+      "size": 1170,
+      "compressed": false
+    },
+    "oot-embedded-0087": {
+      "path": "assets/art/n64_heart_container.webp",
+      "mime": "image/webp",
+      "size": 1148,
+      "compressed": false
+    },
+    "oot-embedded-0088": {
+      "path": "assets/art/n64_hookshot.webp",
+      "mime": "image/webp",
+      "size": 1064,
+      "compressed": false
+    },
+    "oot-embedded-0089": {
+      "path": "assets/art/n64_hover_boots.webp",
+      "mime": "image/webp",
+      "size": 1544,
+      "compressed": false
+    },
+    "oot-embedded-0090": {
+      "path": "assets/art/n64_hylian_shield.webp",
+      "mime": "image/webp",
+      "size": 1902,
+      "compressed": false
+    },
+    "oot-embedded-0091": {
+      "path": "assets/art/n64_ice_arrows.webp",
+      "mime": "image/webp",
+      "size": 1364,
+      "compressed": false
+    },
+    "oot-embedded-0092": {
+      "path": "assets/art/n64_iron_boots.webp",
+      "mime": "image/webp",
+      "size": 1322,
+      "compressed": false
+    },
+    "oot-embedded-0093": {
+      "path": "assets/art/n64_keaton_mask.webp",
+      "mime": "image/webp",
+      "size": 1210,
+      "compressed": false
+    },
+    "oot-embedded-0094": {
+      "path": "assets/art/n64_kokiri_boots.webp",
+      "mime": "image/webp",
+      "size": 1148,
+      "compressed": false
+    },
+    "oot-embedded-0095": {
+      "path": "assets/art/n64_kokiri_sword.webp",
+      "mime": "image/webp",
+      "size": 596,
+      "compressed": false
+    },
+    "oot-embedded-0096": {
+      "path": "assets/art/n64_kokiri_tunic.webp",
+      "mime": "image/webp",
+      "size": 940,
+      "compressed": false
+    },
+    "oot-embedded-0097": {
+      "path": "assets/art/n64_lens_of_truth.webp",
+      "mime": "image/webp",
+      "size": 1454,
+      "compressed": false
+    },
+    "oot-embedded-0098": {
+      "path": "assets/art/n64_light_arrows.webp",
+      "mime": "image/webp",
+      "size": 1318,
+      "compressed": false
+    },
+    "oot-embedded-0099": {
+      "path": "assets/art/n64_longshot.webp",
+      "mime": "image/webp",
+      "size": 1252,
+      "compressed": false
+    },
+    "oot-embedded-0100": {
+      "path": "assets/art/n64_magic_beans.webp",
+      "mime": "image/webp",
+      "size": 974,
+      "compressed": false
+    },
+    "oot-embedded-0101": {
+      "path": "assets/art/n64_mask_of_truth.webp",
+      "mime": "image/webp",
+      "size": 1348,
+      "compressed": false
+    },
+    "oot-embedded-0102": {
+      "path": "assets/art/n64_master_sword.webp",
+      "mime": "image/webp",
+      "size": 920,
+      "compressed": false
+    },
+    "oot-embedded-0103": {
+      "path": "assets/art/n64_megaton_hammer.webp",
+      "mime": "image/webp",
+      "size": 1120,
+      "compressed": false
+    },
+    "oot-embedded-0104": {
+      "path": "assets/art/n64_milk.webp",
+      "mime": "image/webp",
+      "size": 1476,
+      "compressed": false
+    },
+    "oot-embedded-0105": {
+      "path": "assets/art/n64_mirror_shield.webp",
+      "mime": "image/webp",
+      "size": 1630,
+      "compressed": false
+    },
+    "oot-embedded-0106": {
+      "path": "assets/art/n64_nayrus_love.webp",
+      "mime": "image/webp",
+      "size": 1920,
+      "compressed": false
+    },
+    "oot-embedded-0107": {
+      "path": "assets/art/n64_ocarina_of_time.webp",
+      "mime": "image/webp",
+      "size": 1280,
+      "compressed": false
+    },
+    "oot-embedded-0108": {
+      "path": "assets/art/n64_odd_mushroom.webp",
+      "mime": "image/webp",
+      "size": 1670,
+      "compressed": false
+    },
+    "oot-embedded-0109": {
+      "path": "assets/art/n64_odd_potion.webp",
+      "mime": "image/webp",
+      "size": 1682,
+      "compressed": false
+    },
+    "oot-embedded-0110": {
+      "path": "assets/art/n64_poachers_saw.webp",
+      "mime": "image/webp",
+      "size": 1206,
+      "compressed": false
+    },
+    "oot-embedded-0111": {
+      "path": "assets/art/n64_pocket_egg.webp",
+      "mime": "image/webp",
+      "size": 1084,
+      "compressed": false
+    },
+    "oot-embedded-0112": {
+      "path": "assets/art/n64_poe.webp",
+      "mime": "image/webp",
+      "size": 1604,
+      "compressed": false
+    },
+    "oot-embedded-0113": {
+      "path": "assets/art/n64_prescription.webp",
+      "mime": "image/webp",
+      "size": 1252,
+      "compressed": false
+    },
+    "oot-embedded-0114": {
+      "path": "assets/art/n64_red_potion.webp",
+      "mime": "image/webp",
+      "size": 1458,
+      "compressed": false
+    },
+    "oot-embedded-0115": {
+      "path": "assets/art/n64_rutos_letter.webp",
+      "mime": "image/webp",
+      "size": 1104,
+      "compressed": false
+    },
+    "oot-embedded-0116": {
+      "path": "assets/art/n64_silver_gauntlets.webp",
+      "mime": "image/webp",
+      "size": 1276,
+      "compressed": false
+    },
+    "oot-embedded-0117": {
+      "path": "assets/art/n64_silver_scale.webp",
+      "mime": "image/webp",
+      "size": 1770,
+      "compressed": false
+    },
+    "oot-embedded-0118": {
+      "path": "assets/art/n64_skull_mask.webp",
+      "mime": "image/webp",
+      "size": 1222,
+      "compressed": false
+    },
+    "oot-embedded-0119": {
+      "path": "assets/art/n64_spooky_mask.webp",
+      "mime": "image/webp",
+      "size": 1446,
+      "compressed": false
+    },
+    "oot-embedded-0120": {
+      "path": "assets/art/n64_zeldas_letter.webp",
+      "mime": "image/webp",
+      "size": 1328,
+      "compressed": false
+    },
+    "oot-embedded-0121": {
+      "path": "assets/art/n64_zora_mask.webp",
+      "mime": "image/webp",
+      "size": 1210,
+      "compressed": false
+    },
+    "oot-embedded-0122": {
+      "path": "assets/art/n64_zora_tunic.webp",
+      "mime": "image/webp",
+      "size": 1246,
+      "compressed": false
+    },
+    "oot-embedded-0123": {
+      "path": "assets/art/nabooru36_592.webp",
+      "mime": "image/webp",
+      "size": 615444,
+      "compressed": false
+    },
+    "oot-embedded-0124": {
+      "path": "assets/art/ocarina_of_time_690.webp",
+      "mime": "image/webp",
+      "size": 132726,
+      "compressed": false
+    },
+    "oot-embedded-0125": {
+      "path": "assets/art/ocarina_of_time_mirror_shield_649.webp",
+      "mime": "image/webp",
+      "size": 20990,
+      "compressed": false
+    },
+    "oot-embedded-0126": {
+      "path": "assets/art/octorockoot_622.webp",
+      "mime": "image/webp",
+      "size": 1190938,
+      "compressed": false
+    },
+    "oot-embedded-0127": {
+      "path": "assets/art/oot_black_logo_733.webp",
+      "mime": "image/webp",
+      "size": 896812,
+      "compressed": false
+    },
+    "oot-embedded-0128": {
+      "path": "assets/art/oot_bongo_bongo_artwork_625.webp",
+      "mime": "image/webp",
+      "size": 966220,
+      "compressed": true
+    },
+    "oot-embedded-0129": {
+      "path": "assets/art/oot_cow_artwork_593.webp",
+      "mime": "image/webp",
+      "size": 65418,
+      "compressed": false
+    },
+    "oot-embedded-0130": {
+      "path": "assets/art/oot_cucco_artwork_594.webp",
+      "mime": "image/webp",
+      "size": 90224,
+      "compressed": false
+    },
+    "oot-embedded-0131": {
+      "path": "assets/art/oot_din_s_fire_artwork_695.webp",
+      "mime": "image/webp",
+      "size": 9210,
+      "compressed": false
+    },
+    "oot-embedded-0132": {
+      "path": "assets/art/oot_fairy_slingshot_artwork_696.webp",
+      "mime": "image/webp",
+      "size": 50462,
+      "compressed": false
+    },
+    "oot-embedded-0133": {
+      "path": "assets/art/oot_farore_s_wind_artwork_697.webp",
+      "mime": "image/webp",
+      "size": 8542,
+      "compressed": false
+    },
+    "oot-embedded-0134": {
+      "path": "assets/art/oot_ganon_627.webp",
+      "mime": "image/webp",
+      "size": 1221918,
+      "compressed": false
+    },
+    "oot-embedded-0135": {
+      "path": "assets/art/oot_goron_artwork_595.webp",
+      "mime": "image/webp",
+      "size": 1005712,
+      "compressed": false
+    },
+    "oot-embedded-0136": {
+      "path": "assets/art/oot_great_deku_tree_662.webp",
+      "mime": "image/webp",
+      "size": 1192638,
+      "compressed": false
+    },
+    "oot-embedded-0137": {
+      "path": "assets/art/oot_hookshot_692.webp",
+      "mime": "image/webp",
+      "size": 31694,
+      "compressed": false
+    },
+    "oot-embedded-0138": {
+      "path": "assets/art/oot_hylian_shield_651.webp",
+      "mime": "image/webp",
+      "size": 13596,
+      "compressed": false
+    },
+    "oot-embedded-0139": {
+      "path": "assets/art/oot_iron_boots_2_652.webp",
+      "mime": "image/webp",
+      "size": 69080,
+      "compressed": false
+    },
+    "oot-embedded-0140": {
+      "path": "assets/art/oot_link_and_epona_artwork_723.webp",
+      "mime": "image/webp",
+      "size": 1573782,
+      "compressed": false
+    },
+    "oot-embedded-0141": {
+      "path": "assets/art/oot_logo_734.webp",
+      "mime": "image/webp",
+      "size": 873214,
+      "compressed": false
+    },
+    "oot-embedded-0142": {
+      "path": "assets/art/oot_nayru_s_love_artwork_698.webp",
+      "mime": "image/webp",
+      "size": 8560,
+      "compressed": false
+    },
+    "oot-embedded-0143": {
+      "path": "assets/art/oot_rauru_597.webp",
+      "mime": "image/webp",
+      "size": 1228472,
+      "compressed": false
+    },
+    "oot-embedded-0144": {
+      "path": "assets/art/oot_saria_598.webp",
+      "mime": "image/webp",
+      "size": 488310,
+      "compressed": false
+    },
+    "oot-embedded-0145": {
+      "path": "assets/art/oot_skulltula_artwork_629.webp",
+      "mime": "image/webp",
+      "size": 668040,
+      "compressed": false
+    },
+    "oot-embedded-0146": {
+      "path": "assets/art/oot_stalfos_artwork_630.webp",
+      "mime": "image/webp",
+      "size": 1126698,
+      "compressed": false
+    },
+    "oot-embedded-0147": {
+      "path": "assets/art/oot_talon_art_599.webp",
+      "mime": "image/webp",
+      "size": 1028420,
+      "compressed": false
+    },
+    "oot-embedded-0148": {
+      "path": "assets/art/oot_twinrova_632.webp",
+      "mime": "image/webp",
+      "size": 1483538,
+      "compressed": false
+    },
+    "oot-embedded-0149": {
+      "path": "assets/art/ootboomerang_699.webp",
+      "mime": "image/webp",
+      "size": 5678,
+      "compressed": false
+    },
+    "oot-embedded-0150": {
+      "path": "assets/art/ootmoblin_633.webp",
+      "mime": "image/webp",
+      "size": 673832,
+      "compressed": false
+    },
+    "oot-embedded-0151": {
+      "path": "assets/art/owl_600.webp",
+      "mime": "image/webp",
+      "size": 906166,
+      "compressed": false
+    },
+    "oot-embedded-0152": {
+      "path": "assets/art/phantom_634.webp",
+      "mime": "image/webp",
+      "size": 1123088,
+      "compressed": false
+    },
+    "oot-embedded-0153": {
+      "path": "assets/art/pierre_601.webp",
+      "mime": "image/webp",
+      "size": 144822,
+      "compressed": false
+    },
+    "oot-embedded-0154": {
+      "path": "assets/art/poe_635.webp",
+      "mime": "image/webp",
+      "size": 840190,
+      "compressed": false
+    },
+    "oot-embedded-0155": {
+      "path": "assets/art/red_tunic_oot_654.webp",
+      "mime": "image/webp",
+      "size": 75744,
+      "compressed": false
+    },
+    "oot-embedded-0156": {
+      "path": "assets/art/redead_oot_637.webp",
+      "mime": "image/webp",
+      "size": 705090,
+      "compressed": false
+    },
+    "oot-embedded-0157": {
+      "path": "assets/art/rutoadult_602.webp",
+      "mime": "image/webp",
+      "size": 786134,
+      "compressed": false
+    },
+    "oot-embedded-0158": {
+      "path": "assets/art/sheik_603.webp",
+      "mime": "image/webp",
+      "size": 538476,
+      "compressed": false
+    },
+    "oot-embedded-0159": {
+      "path": "assets/art/silver_gauntlet_655.webp",
+      "mime": "image/webp",
+      "size": 48050,
+      "compressed": false
+    },
+    "oot-embedded-0160": {
+      "path": "assets/art/silver_scale_656.webp",
+      "mime": "image/webp",
+      "size": 70402,
+      "compressed": false
+    },
+    "oot-embedded-0161": {
+      "path": "assets/art/skull_kid_artwork_638.webp",
+      "mime": "image/webp",
+      "size": 975158,
+      "compressed": false
+    },
+    "oot-embedded-0162": {
+      "path": "assets/art/twinrovasisters_604.webp",
+      "mime": "image/webp",
+      "size": 1825628,
+      "compressed": false
+    },
+    "oot-embedded-0163": {
+      "path": "assets/art/volvagia_640.webp",
+      "mime": "image/webp",
+      "size": 2407060,
+      "compressed": false
+    },
+    "oot-embedded-0164": {
+      "path": "assets/art/young_link_727.webp",
+      "mime": "image/webp",
+      "size": 951520,
+      "compressed": false
+    },
+    "oot-embedded-0165": {
+      "path": "assets/art/young_link_navi_728.webp",
+      "mime": "image/webp",
+      "size": 1250000,
+      "compressed": false
+    },
+    "oot-embedded-0166": {
+      "path": "assets/art/young_link_slingshot_730.webp",
+      "mime": "image/webp",
+      "size": 261330,
+      "compressed": false
+    },
+    "oot-embedded-0167": {
+      "path": "assets/art/youngruto_605.webp",
+      "mime": "image/webp",
+      "size": 637334,
+      "compressed": false
+    },
+    "oot-embedded-0168": {
+      "path": "assets/art/zelda_oot_2_606.webp",
+      "mime": "image/webp",
+      "size": 622022,
+      "compressed": false
+    },
+    "oot-embedded-0169": {
+      "path": "assets/art/zoraoot_607.webp",
+      "mime": "image/webp",
+      "size": 808462,
+      "compressed": false
+    },
+    "oot-embedded-0170": {
+      "path": "assets/audio/OOT_Fanfare_HeartContainer.wav",
+      "mime": "audio/wav",
+      "size": 407236,
+      "compressed": true
+    },
+    "oot-embedded-0171": {
+      "path": "assets/audio/OOT_Fanfare_SmallItem.wav",
+      "mime": "audio/wav",
+      "size": 349760,
+      "compressed": true
+    },
+    "oot-embedded-0172": {
+      "path": "assets/audio/OOT_MainMenu_Cancel.wav",
+      "mime": "audio/wav",
+      "size": 47328,
+      "compressed": true
+    },
+    "oot-embedded-0173": {
+      "path": "assets/audio/OOT_Morning_BirdChirp1.wav",
+      "mime": "audio/wav",
+      "size": 12552,
+      "compressed": true
+    },
+    "oot-embedded-0174": {
+      "path": "assets/audio/OOT_Navi_Hello3.wav",
+      "mime": "audio/wav",
+      "size": 29878,
+      "compressed": true
+    },
+    "oot-embedded-0175": {
+      "path": "assets/audio/OOT_Navi_Hey3.wav",
+      "mime": "audio/wav",
+      "size": 29766,
+      "compressed": true
+    },
+    "oot-embedded-0176": {
+      "path": "assets/audio/OOT_Navi_In.wav",
+      "mime": "audio/wav",
+      "size": 21906,
+      "compressed": true
+    },
+    "oot-embedded-0177": {
+      "path": "assets/audio/OOT_Navi_Listen3.wav",
+      "mime": "audio/wav",
+      "size": 42956,
+      "compressed": true
+    },
+    "oot-embedded-0178": {
+      "path": "assets/audio/OOT_Navi_Out.wav",
+      "mime": "audio/wav",
+      "size": 36026,
+      "compressed": true
+    },
+    "oot-embedded-0179": {
+      "path": "assets/audio/OOT_Night_Cricket1.wav",
+      "mime": "audio/wav",
+      "size": 24280,
+      "compressed": true
+    },
+    "oot-embedded-0180": {
+      "path": "assets/audio/OOT_Notes_Ocarina_A_loop.wav",
+      "mime": "audio/wav",
+      "size": 10292,
+      "compressed": true
+    },
+    "oot-embedded-0181": {
+      "path": "assets/audio/OOT_Notes_Ocarina_B_loop.wav",
+      "mime": "audio/wav",
+      "size": 9086,
+      "compressed": true
+    },
+    "oot-embedded-0182": {
+      "path": "assets/audio/OOT_Notes_Ocarina_D_loop.wav",
+      "mime": "audio/wav",
+      "size": 15402,
+      "compressed": true
+    },
+    "oot-embedded-0183": {
+      "path": "assets/audio/OOT_Notes_Ocarina_D2_loop.wav",
+      "mime": "audio/wav",
+      "size": 7610,
+      "compressed": true
+    },
+    "oot-embedded-0184": {
+      "path": "assets/audio/OOT_Notes_Ocarina_F_loop.wav",
+      "mime": "audio/wav",
+      "size": 12958,
+      "compressed": true
+    },
+    "oot-embedded-0185": {
+      "path": "assets/audio/OOT_PauseMenu_Close_Mono.wav",
+      "mime": "audio/wav",
+      "size": 31604,
+      "compressed": true
+    },
+    "oot-embedded-0186": {
+      "path": "assets/audio/OOT_PauseMenu_Cursor.wav",
+      "mime": "audio/wav",
+      "size": 20548,
+      "compressed": true
+    },
+    "oot-embedded-0187": {
+      "path": "assets/audio/OOT_PauseMenu_Open_Mono.wav",
+      "mime": "audio/wav",
+      "size": 51892,
+      "compressed": true
+    },
+    "oot-embedded-0188": {
+      "path": "assets/audio/OOT_PauseMenu_Select_Mono.wav",
+      "mime": "audio/wav",
+      "size": 34324,
+      "compressed": true
+    },
+    "oot-embedded-0189": {
+      "path": "assets/audio/OOT_PauseMenu_Turn_Left.wav",
+      "mime": "audio/wav",
+      "size": 61072,
+      "compressed": true
+    },
+    "oot-embedded-0190": {
+      "path": "assets/audio/OOT_PauseMenu_Turn_Right.wav",
+      "mime": "audio/wav",
+      "size": 61020,
+      "compressed": true
+    },
+    "oot-embedded-0191": {
+      "path": "assets/audio/OOT_Secret_Mono.wav",
+      "mime": "audio/wav",
+      "size": 89346,
+      "compressed": true
+    },
+    "oot-embedded-0192": {
+      "path": "assets/audio/OOT_Song_Correct_Mono.wav",
+      "mime": "audio/wav",
+      "size": 76312,
+      "compressed": true
+    },
+    "oot-embedded-0193": {
+      "path": "assets/audio/OOT_Woods_BirdSing1.wav",
+      "mime": "audio/wav",
+      "size": 13034,
+      "compressed": true
+    },
+    "oot-embedded-0194": {
+      "path": "assets/fonts/body-bold.ttf",
+      "mime": "font/ttf",
+      "size": 221328,
+      "compressed": true
+    },
+    "oot-embedded-0195": {
+      "path": "assets/fonts/body.ttf",
+      "mime": "font/ttf",
+      "size": 217360,
+      "compressed": true
+    },
+    "oot-embedded-0196": {
+      "path": "assets/fonts/serif-bold.ttf",
+      "mime": "font/ttf",
+      "size": 611904,
+      "compressed": true
+    },
+    "oot-embedded-0197": {
+      "path": "assets/fonts/serif.ttf",
+      "mime": "font/ttf",
+      "size": 588876,
+      "compressed": true
+    },
+    "oot-embedded-0198": {
+      "path": "assets/licenses/esbuild-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1069,
+      "compressed": true
+    },
+    "oot-embedded-0199": {
+      "path": "assets/licenses/fflate-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1069,
+      "compressed": true
+    },
+    "oot-embedded-0200": {
+      "path": "assets/licenses/Noto-fonts-copyright.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 5208,
+      "compressed": true
+    },
+    "oot-embedded-0201": {
+      "path": "assets/licenses/OpenSans-copyright.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1031,
+      "compressed": true
+    },
+    "oot-embedded-0202": {
+      "path": "assets/licenses/Three.js-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1081,
+      "compressed": true
+    },
+    "oot-embedded-0203": {
+      "path": "assets/maps/highres/additional_connections_top_DampesGrave-native.webp",
+      "mime": "image/webp",
+      "size": 286392,
+      "compressed": true
+    },
+    "oot-embedded-0204": {
+      "path": "assets/maps/highres/additional_connections_top_ThievesHideout-native.webp",
+      "mime": "image/webp",
+      "size": 284500,
+      "compressed": true
+    },
+    "oot-embedded-0205": {
+      "path": "assets/maps/highres/adult_only_top_GerudosFortress-native.webp",
+      "mime": "image/webp",
+      "size": 1120576,
+      "compressed": true
+    },
+    "oot-embedded-0206": {
+      "path": "assets/maps/highres/adult_only_top_HauntedWasteland-native.webp",
+      "mime": "image/webp",
+      "size": 4035852,
+      "compressed": true
+    },
+    "oot-embedded-0207": {
+      "path": "assets/maps/highres/dungeons_top_BottomOfTheWell-native.webp",
+      "mime": "image/webp",
+      "size": 374776,
+      "compressed": true
+    },
+    "oot-embedded-0208": {
+      "path": "assets/maps/highres/dungeons_top_DodongosCavern-native.webp",
+      "mime": "image/webp",
+      "size": 1521026,
+      "compressed": true
+    },
+    "oot-embedded-0209": {
+      "path": "assets/maps/highres/dungeons_top_FireTemple-native.webp",
+      "mime": "image/webp",
+      "size": 2241252,
+      "compressed": true
+    },
+    "oot-embedded-0210": {
+      "path": "assets/maps/highres/dungeons_top_ForestTemple-native.webp",
+      "mime": "image/webp",
+      "size": 1028670,
+      "compressed": true
+    },
+    "oot-embedded-0211": {
+      "path": "assets/maps/highres/dungeons_top_GerudoTrainingGround-native.webp",
+      "mime": "image/webp",
+      "size": 592608,
+      "compressed": true
+    },
+    "oot-embedded-0212": {
+      "path": "assets/maps/highres/dungeons_top_IceCavern-native.webp",
+      "mime": "image/webp",
+      "size": 552024,
+      "compressed": true
+    },
+    "oot-embedded-0213": {
+      "path": "assets/maps/highres/dungeons_top_InsideGanonsCastle-native.webp",
+      "mime": "image/webp",
+      "size": 1189288,
+      "compressed": true
+    },
+    "oot-embedded-0214": {
+      "path": "assets/maps/highres/dungeons_top_InsideJabuJabusBelly-native.webp",
+      "mime": "image/webp",
+      "size": 813028,
+      "compressed": true
+    },
+    "oot-embedded-0215": {
+      "path": "assets/maps/highres/dungeons_top_InsideTheDekuTree-native.webp",
+      "mime": "image/webp",
+      "size": 609936,
+      "compressed": true
+    },
+    "oot-embedded-0216": {
+      "path": "assets/maps/highres/dungeons_top_ShadowTemple-native.webp",
+      "mime": "image/webp",
+      "size": 1423674,
+      "compressed": true
+    },
+    "oot-embedded-0217": {
+      "path": "assets/maps/highres/dungeons_top_SpiritTemple-native.webp",
+      "mime": "image/webp",
+      "size": 889512,
+      "compressed": true
+    },
+    "oot-embedded-0218": {
+      "path": "assets/maps/highres/dungeons_top_WaterTemple-native.webp",
+      "mime": "image/webp",
+      "size": 1284446,
+      "compressed": true
+    },
+    "oot-embedded-0219": {
+      "path": "assets/maps/highres/overworld_adult_top_DeathMountainCrater-native.webp",
+      "mime": "image/webp",
+      "size": 846392,
+      "compressed": true
+    },
+    "oot-embedded-0220": {
+      "path": "assets/maps/highres/overworld_adult_top_DeathMountainTrail-native.webp",
+      "mime": "image/webp",
+      "size": 1136742,
+      "compressed": true
+    },
+    "oot-embedded-0221": {
+      "path": "assets/maps/highres/overworld_adult_top_DesertColossus-native.webp",
+      "mime": "image/webp",
+      "size": 1708544,
+      "compressed": true
+    },
+    "oot-embedded-0222": {
+      "path": "assets/maps/highres/overworld_adult_top_GerudoValley-native.webp",
+      "mime": "image/webp",
+      "size": 1179310,
+      "compressed": true
+    },
+    "oot-embedded-0223": {
+      "path": "assets/maps/highres/overworld_adult_top_GoronCity-native.webp",
+      "mime": "image/webp",
+      "size": 363540,
+      "compressed": true
+    },
+    "oot-embedded-0224": {
+      "path": "assets/maps/highres/overworld_adult_top_Graveyard-native.webp",
+      "mime": "image/webp",
+      "size": 225860,
+      "compressed": true
+    },
+    "oot-embedded-0225": {
+      "path": "assets/maps/highres/overworld_adult_top_HyruleCastle-native.webp",
+      "mime": "image/webp",
+      "size": 1146808,
+      "compressed": true
+    },
+    "oot-embedded-0226": {
+      "path": "assets/maps/highres/overworld_adult_top_HyruleField-native.webp",
+      "mime": "image/webp",
+      "size": 7543082,
+      "compressed": true
+    },
+    "oot-embedded-0227": {
+      "path": "assets/maps/highres/overworld_adult_top_KakarikoVillage-native.webp",
+      "mime": "image/webp",
+      "size": 782828,
+      "compressed": true
+    },
+    "oot-embedded-0228": {
+      "path": "assets/maps/highres/overworld_adult_top_KokiriForest-native.webp",
+      "mime": "image/webp",
+      "size": 605676,
+      "compressed": true
+    },
+    "oot-embedded-0229": {
+      "path": "assets/maps/highres/overworld_adult_top_LakeHylia-native.webp",
+      "mime": "image/webp",
+      "size": 1693890,
+      "compressed": true
+    },
+    "oot-embedded-0230": {
+      "path": "assets/maps/highres/overworld_adult_top_LonLonRanch-native.webp",
+      "mime": "image/webp",
+      "size": 945952,
+      "compressed": true
+    },
+    "oot-embedded-0231": {
+      "path": "assets/maps/highres/overworld_adult_top_LostWoods-native.webp",
+      "mime": "image/webp",
+      "size": 260846,
+      "compressed": true
+    },
+    "oot-embedded-0232": {
+      "path": "assets/maps/highres/overworld_adult_top_SacredForestMeadow-native.webp",
+      "mime": "image/webp",
+      "size": 242980,
+      "compressed": true
+    },
+    "oot-embedded-0233": {
+      "path": "assets/maps/highres/overworld_adult_top_ZorasDomain-native.webp",
+      "mime": "image/webp",
+      "size": 245192,
+      "compressed": true
+    },
+    "oot-embedded-0234": {
+      "path": "assets/maps/highres/overworld_adult_top_ZorasFountain-native.webp",
+      "mime": "image/webp",
+      "size": 1400308,
+      "compressed": true
+    },
+    "oot-embedded-0235": {
+      "path": "assets/maps/highres/overworld_adult_top_ZorasRiver-native.webp",
+      "mime": "image/webp",
+      "size": 420026,
+      "compressed": true
+    },
+    "oot-embedded-0236": {
+      "path": "assets/maps/highres/overworld_child_top_DeathMountainCrater-native.webp",
+      "mime": "image/webp",
+      "size": 845624,
+      "compressed": true
+    },
+    "oot-embedded-0237": {
+      "path": "assets/maps/highres/overworld_child_top_DeathMountainTrail-native.webp",
+      "mime": "image/webp",
+      "size": 1122382,
+      "compressed": true
+    },
+    "oot-embedded-0238": {
+      "path": "assets/maps/highres/overworld_child_top_DesertColossus-native.webp",
+      "mime": "image/webp",
+      "size": 1704424,
+      "compressed": true
+    },
+    "oot-embedded-0239": {
+      "path": "assets/maps/highres/overworld_child_top_GerudoValley-native.webp",
+      "mime": "image/webp",
+      "size": 1160688,
+      "compressed": true
+    },
+    "oot-embedded-0240": {
+      "path": "assets/maps/highres/overworld_child_top_GoronCity-native.webp",
+      "mime": "image/webp",
+      "size": 343240,
+      "compressed": true
+    },
+    "oot-embedded-0241": {
+      "path": "assets/maps/highres/overworld_child_top_Graveyard-native.webp",
+      "mime": "image/webp",
+      "size": 224538,
+      "compressed": true
+    },
+    "oot-embedded-0242": {
+      "path": "assets/maps/highres/overworld_child_top_HyruleCastle-native.webp",
+      "mime": "image/webp",
+      "size": 1137242,
+      "compressed": true
+    },
+    "oot-embedded-0243": {
+      "path": "assets/maps/highres/overworld_child_top_HyruleField-native.webp",
+      "mime": "image/webp",
+      "size": 7157458,
+      "compressed": true
+    },
+    "oot-embedded-0244": {
+      "path": "assets/maps/highres/overworld_child_top_KakarikoVillage-native.webp",
+      "mime": "image/webp",
+      "size": 791416,
+      "compressed": true
+    },
+    "oot-embedded-0245": {
+      "path": "assets/maps/highres/overworld_child_top_KokiriForest-native.webp",
+      "mime": "image/webp",
+      "size": 777430,
+      "compressed": true
+    },
+    "oot-embedded-0246": {
+      "path": "assets/maps/highres/overworld_child_top_LakeHylia-native.webp",
+      "mime": "image/webp",
+      "size": 2627318,
+      "compressed": true
+    },
+    "oot-embedded-0247": {
+      "path": "assets/maps/highres/overworld_child_top_LonLonRanch-native.webp",
+      "mime": "image/webp",
+      "size": 949452,
+      "compressed": true
+    },
+    "oot-embedded-0248": {
+      "path": "assets/maps/highres/overworld_child_top_LostWoods-native.webp",
+      "mime": "image/webp",
+      "size": 272576,
+      "compressed": true
+    },
+    "oot-embedded-0249": {
+      "path": "assets/maps/highres/overworld_child_top_SacredForestMeadow-native.webp",
+      "mime": "image/webp",
+      "size": 239952,
+      "compressed": true
+    },
+    "oot-embedded-0250": {
+      "path": "assets/maps/highres/overworld_child_top_ZorasDomain-native.webp",
+      "mime": "image/webp",
+      "size": 269790,
+      "compressed": true
+    },
+    "oot-embedded-0251": {
+      "path": "assets/maps/highres/overworld_child_top_ZorasFountain-native.webp",
+      "mime": "image/webp",
+      "size": 1379040,
+      "compressed": true
+    },
+    "oot-embedded-0252": {
+      "path": "assets/maps/highres/overworld_child_top_ZorasRiver-native.webp",
+      "mime": "image/webp",
+      "size": 423222,
+      "compressed": true
+    },
+    "oot-embedded-0253": {
+      "path": "assets/maps/hyrule-world-atlas.png",
+      "mime": "image/png",
+      "size": 7858711,
+      "compressed": true
+    },
+    "oot-embedded-0254": {
+      "path": "assets/maps/hyrule-world-atlas.svg",
+      "mime": "image/svg+xml",
+      "size": 200339,
+      "compressed": true
+    },
+    "oot-embedded-0255": {
+      "path": "assets/maps/icons/heart.png",
+      "mime": "image/png",
+      "size": 4333,
+      "compressed": false
+    },
+    "oot-embedded-0256": {
+      "path": "assets/maps/icons/skulltula.png",
+      "mime": "image/png",
+      "size": 2075,
+      "compressed": false
+    },
+    "oot-embedded-0257": {
+      "path": "assets/maps/illustrated/gerudo-fortress-exterior-reference.svg",
+      "mime": "image/svg+xml",
+      "size": 360090,
+      "compressed": true
+    },
+    "oot-embedded-0258": {
+      "path": "assets/maps/illustrated/gerudo-fortress-exterior-reference.webp",
+      "mime": "image/webp",
+      "size": 475632,
+      "compressed": true
+    },
+    "oot-embedded-0259": {
+      "path": "assets/maps/illustrated/links-house-reference.svg",
+      "mime": "image/svg+xml",
+      "size": 111621,
+      "compressed": true
+    },
+    "oot-embedded-0260": {
+      "path": "assets/maps/illustrated/links-house-reference.webp",
+      "mime": "image/webp",
+      "size": 1314958,
+      "compressed": false
+    },
+    "oot-embedded-0261": {
+      "path": "assets/maps/illustrated/market-adult-plan.svg",
+      "mime": "image/svg+xml",
+      "size": 7936,
+      "compressed": true
+    },
+    "oot-embedded-0262": {
+      "path": "assets/maps/illustrated/market-adult-plan.webp",
+      "mime": "image/webp",
+      "size": 130266,
+      "compressed": true
+    },
+    "oot-embedded-0263": {
+      "path": "assets/maps/illustrated/market-child-plan.svg",
+      "mime": "image/svg+xml",
+      "size": 12848,
+      "compressed": true
+    },
+    "oot-embedded-0264": {
+      "path": "assets/maps/illustrated/market-child-plan.webp",
+      "mime": "image/webp",
+      "size": 202488,
+      "compressed": true
+    },
+    "oot-embedded-0265": {
+      "path": "assets/maps/illustrated/market-entrance-adult.svg",
+      "mime": "image/svg+xml",
+      "size": 60477,
+      "compressed": true
+    },
+    "oot-embedded-0266": {
+      "path": "assets/maps/illustrated/market-entrance-adult.webp",
+      "mime": "image/webp",
+      "size": 435624,
+      "compressed": true
+    },
+    "oot-embedded-0267": {
+      "path": "assets/maps/illustrated/market-entrance-child.svg",
+      "mime": "image/svg+xml",
+      "size": 74445,
+      "compressed": true
+    },
+    "oot-embedded-0268": {
+      "path": "assets/maps/illustrated/market-entrance-child.webp",
+      "mime": "image/webp",
+      "size": 481610,
+      "compressed": true
+    },
+    "oot-embedded-0269": {
+      "path": "assets/maps/illustrated/potion-shop-reference.svg",
+      "mime": "image/svg+xml",
+      "size": 15113,
+      "compressed": true
+    },
+    "oot-embedded-0270": {
+      "path": "assets/maps/illustrated/potion-shop-reference.webp",
+      "mime": "image/webp",
+      "size": 388120,
+      "compressed": true
+    },
+    "oot-embedded-0271": {
+      "path": "assets/maps/illustrated/temple-entrance-adult.svg",
+      "mime": "image/svg+xml",
+      "size": 35312,
+      "compressed": true
+    },
+    "oot-embedded-0272": {
+      "path": "assets/maps/illustrated/temple-entrance-adult.webp",
+      "mime": "image/webp",
+      "size": 358996,
+      "compressed": true
+    },
+    "oot-embedded-0273": {
+      "path": "assets/maps/illustrated/temple-entrance-child.svg",
+      "mime": "image/svg+xml",
+      "size": 71194,
+      "compressed": true
+    },
+    "oot-embedded-0274": {
+      "path": "assets/maps/illustrated/temple-entrance-child.webp",
+      "mime": "image/webp",
+      "size": 424068,
+      "compressed": true
+    },
+    "oot-embedded-0275": {
+      "path": "assets/maps/illustrated/temple-of-time-plan.svg",
+      "mime": "image/svg+xml",
+      "size": 12829,
+      "compressed": true
+    },
+    "oot-embedded-0276": {
+      "path": "assets/maps/illustrated/temple-of-time-plan.webp",
+      "mime": "image/webp",
+      "size": 345470,
+      "compressed": true
+    },
+    "oot-embedded-0277": {
+      "path": "assets/maps/illustrated/windmill-reference.svg",
+      "mime": "image/svg+xml",
+      "size": 7517,
+      "compressed": true
+    },
+    "oot-embedded-0278": {
+      "path": "assets/maps/illustrated/windmill-reference.webp",
+      "mime": "image/webp",
+      "size": 389112,
+      "compressed": true
+    },
+    "oot-embedded-0279": {
+      "path": "assets/maps/licenses/Ecksters-MIT.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1067,
+      "compressed": true
+    },
+    "oot-embedded-0280": {
+      "path": "assets/maps/licenses/SiriusGG-ootm-Unlicense.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 1211,
+      "compressed": true
+    },
+    "oot-embedded-0281": {
+      "path": "assets/music/castle-courtyard.mp3",
+      "mime": "audio/mpeg",
+      "size": 479473,
+      "compressed": true
+    },
+    "oot-embedded-0282": {
+      "path": "assets/music/deku-tree.mp3",
+      "mime": "audio/mpeg",
+      "size": 506866,
+      "compressed": true
+    },
+    "oot-embedded-0283": {
+      "path": "assets/music/dodongo-cavern.mp3",
+      "mime": "audio/mpeg",
+      "size": 453610,
+      "compressed": true
+    },
+    "oot-embedded-0284": {
+      "path": "assets/music/fairy-fountain.mp3",
+      "mime": "audio/mpeg",
+      "size": 552606,
+      "compressed": true
+    },
+    "oot-embedded-0285": {
+      "path": "assets/music/fire-temple.mp3",
+      "mime": "audio/mpeg",
+      "size": 447626,
+      "compressed": true
+    },
+    "oot-embedded-0286": {
+      "path": "assets/music/forest-temple.mp3",
+      "mime": "audio/mpeg",
+      "size": 497208,
+      "compressed": true
+    },
+    "oot-embedded-0287": {
+      "path": "assets/music/ganon-tower.mp3",
+      "mime": "audio/mpeg",
+      "size": 517060,
+      "compressed": true
+    },
+    "oot-embedded-0288": {
+      "path": "assets/music/ganon-underground.mp3",
+      "mime": "audio/mpeg",
+      "size": 483001,
+      "compressed": true
+    },
+    "oot-embedded-0289": {
+      "path": "assets/music/ganondorf-theme.mp3",
+      "mime": "audio/mpeg",
+      "size": 486287,
+      "compressed": true
+    },
+    "oot-embedded-0290": {
+      "path": "assets/music/gerudo-valley.mp3",
+      "mime": "audio/mpeg",
+      "size": 575730,
+      "compressed": true
+    },
+    "oot-embedded-0291": {
+      "path": "assets/music/goron-city.mp3",
+      "mime": "audio/mpeg",
+      "size": 439107,
+      "compressed": true
+    },
+    "oot-embedded-0292": {
+      "path": "assets/music/hyrule-field.mp3",
+      "mime": "audio/mpeg",
+      "size": 554356,
+      "compressed": true
+    },
+    "oot-embedded-0293": {
+      "path": "assets/music/ice-cavern.mp3",
+      "mime": "audio/mpeg",
+      "size": 581891,
+      "compressed": true
+    },
+    "oot-embedded-0294": {
+      "path": "assets/music/jabu-jabu.mp3",
+      "mime": "audio/mpeg",
+      "size": 446642,
+      "compressed": true
+    },
+    "oot-embedded-0295": {
+      "path": "assets/music/kakariko-adult.mp3",
+      "mime": "audio/mpeg",
+      "size": 539716,
+      "compressed": true
+    },
+    "oot-embedded-0296": {
+      "path": "assets/music/kakariko-child.mp3",
+      "mime": "audio/mpeg",
+      "size": 562935,
+      "compressed": true
+    },
+    "oot-embedded-0297": {
+      "path": "assets/music/kokiri-forest.mp3",
+      "mime": "audio/mpeg",
+      "size": 537488,
+      "compressed": true
+    },
+    "oot-embedded-0298": {
+      "path": "assets/music/lon-lon-ranch.mp3",
+      "mime": "audio/mpeg",
+      "size": 475245,
+      "compressed": true
+    },
+    "oot-embedded-0299": {
+      "path": "assets/music/lost-woods.mp3",
+      "mime": "audio/mpeg",
+      "size": 612965,
+      "compressed": true
+    },
+    "oot-embedded-0300": {
+      "path": "assets/music/market.mp3",
+      "mime": "audio/mpeg",
+      "size": 531994,
+      "compressed": true
+    },
+    "oot-embedded-0301": {
+      "path": "assets/music/shadow-temple.mp3",
+      "mime": "audio/mpeg",
+      "size": 469999,
+      "compressed": true
+    },
+    "oot-embedded-0302": {
+      "path": "assets/music/spirit-temple.mp3",
+      "mime": "audio/mpeg",
+      "size": 495075,
+      "compressed": true
+    },
+    "oot-embedded-0303": {
+      "path": "assets/music/temple-of-time.mp3",
+      "mime": "audio/mpeg",
+      "size": 531569,
+      "compressed": true
+    },
+    "oot-embedded-0304": {
+      "path": "assets/music/title.mp3",
+      "mime": "audio/mpeg",
+      "size": 519336,
+      "compressed": true
+    },
+    "oot-embedded-0305": {
+      "path": "assets/music/water-temple.mp3",
+      "mime": "audio/mpeg",
+      "size": 633026,
+      "compressed": true
+    },
+    "oot-embedded-0306": {
+      "path": "assets/music/windmill.mp3",
+      "mime": "audio/mpeg",
+      "size": 542086,
+      "compressed": true
+    },
+    "oot-embedded-0307": {
+      "path": "assets/music/zora-domain.mp3",
+      "mime": "audio/mpeg",
+      "size": 517671,
+      "compressed": true
+    },
+    "oot-embedded-0308": {
+      "path": "assets/ui_extra/fire_medallion.png",
+      "mime": "image/png",
+      "size": 2750,
+      "compressed": false
+    },
+    "oot-embedded-0309": {
+      "path": "assets/ui_extra/forest_medallion.png",
+      "mime": "image/png",
+      "size": 2864,
+      "compressed": false
+    },
+    "oot-embedded-0310": {
+      "path": "assets/ui_extra/gorons_ruby.png",
+      "mime": "image/png",
+      "size": 2206,
+      "compressed": false
+    },
+    "oot-embedded-0311": {
+      "path": "assets/ui_extra/kokiris_emerald.png",
+      "mime": "image/png",
+      "size": 2775,
+      "compressed": false
+    },
+    "oot-embedded-0312": {
+      "path": "assets/ui_extra/light_medallion.png",
+      "mime": "image/png",
+      "size": 3021,
+      "compressed": false
+    },
+    "oot-embedded-0313": {
+      "path": "assets/ui_extra/magic_meter.png",
+      "mime": "image/png",
+      "size": 1323,
+      "compressed": false
+    },
+    "oot-embedded-0314": {
+      "path": "assets/ui_extra/membership_card.png",
+      "mime": "image/png",
+      "size": 4094,
+      "compressed": false
+    },
+    "oot-embedded-0315": {
+      "path": "assets/ui_extra/navi.png",
+      "mime": "image/png",
+      "size": 334971,
+      "compressed": true
+    },
+    "oot-embedded-0316": {
+      "path": "assets/ui_extra/shadow_medallion.png",
+      "mime": "image/png",
+      "size": 3013,
+      "compressed": false
+    },
+    "oot-embedded-0317": {
+      "path": "assets/ui_extra/spirit_medallion.png",
+      "mime": "image/png",
+      "size": 2967,
+      "compressed": false
+    },
+    "oot-embedded-0318": {
+      "path": "assets/ui_extra/stone_of_agony.png",
+      "mime": "image/png",
+      "size": 410,
+      "compressed": false
+    },
+    "oot-embedded-0319": {
+      "path": "assets/ui_extra/wallet.png",
+      "mime": "image/png",
+      "size": 1374,
+      "compressed": false
+    },
+    "oot-embedded-0320": {
+      "path": "assets/ui_extra/water_medallion.png",
+      "mime": "image/png",
+      "size": 3009,
+      "compressed": false
+    },
+    "oot-embedded-0321": {
+      "path": "assets/ui_extra/zoras_sapphire.png",
+      "mime": "image/png",
+      "size": 2218,
+      "compressed": false
+    }
+  }
+}

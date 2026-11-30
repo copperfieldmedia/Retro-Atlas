@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "guides": [
+    {
+      "id": "ocarina-of-time",
+      "title": "Ocarina of Time",
+      "subtitle": "The Hyrule Companion",
+      "platform": "Nintendo 64",
+      "year": 1998,
+      "genre": "Action adventure",
+      "description": "Follow the original N64 quest with a living Hyrule atlas, secrets, lore and saved collectible checklists.",
+      "features": [
+        "Interactive atlas",
+        "Saved progress",
+        "Secrets & lore",
+        "Music & sound"
+      ],
+      "edition": "Original N64 · Music Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/ocarina-of-time.webp",
+      "entry": "guides/ocarina-of-time/guide.txt",
+      "download": "downloads/ocarina-of-time.zip",
+      "sizeBytes": 150757848,
+      "community": false,
+      "added": "2026-11-30"
+    },
+    {
+      "id": "majoras-mask",
+      "title": "Majora’s Mask",
+      "subtitle": "The Termina Companion",
+      "platform": "Nintendo 64",
+      "year": 2000,
+      "genre": "Action adventure",
+      "description": "Make the most of every three-day cycle with an interactive atlas, a quest planner, masks and a complete companion journey.",
+      "features": [
+        "Three-day planner",
+        "Interactive atlas",
+        "Masks & quests",
+        "Music & sound"
+      ],
+      "edition": "Original N64 · Music Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/majoras-mask.webp",
+      "entry": "guides/majoras-mask/guide.txt",
+      "download": "downloads/majoras-mask.zip",
+      "sizeBytes": 55770483,
+      "community": false,
+      "added": "2026-11-30"
+    },
+    {
+      "id": "super-mario-world",
+      "title": "Super Mario World",
+      "subtitle": "The Dinosaur Land Companion",
+      "platform": "SNES",
+      "year": 1990,
+      "genre": "Platformer",
+      "description": "Explore Dinosaur Land, track all 96 exits and uncover secret routes with original level maps and a virtual Yoshi guide.",
+      "features": [
+        "All 96 exits",
+        "Original maps",
+        "Yoshi guide",
+        "Music & sound"
+      ],
+      "edition": "Original SNES · Music Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/super-mario-world.webp",
+      "entry": "guides/super-mario-world/guide.txt",
+      "download": "downloads/super-mario-world.zip",
+      "sizeBytes": 59875403,
+      "community": false,
+      "added": "2026-11-30"
+    },
+    {
+      "id": "pugsleys-scavenger-hunt",
+      "title": "Pugsley’s Scavenger Hunt",
+      "subtitle": "The Secret Keeper’s Companion",
+      "platform": "SNES",
+      "year": 1993,
+      "genre": "Platformer",
+      "description": "Explore the Addams mansion with detailed terrain maps, documented secrets, switch rehearsals and a persistent route guide.",
+      "features": [
+        "Original maps",
+        "Secret ledger",
+        "Switch puzzles",
+        "Music & sound"
+      ],
+      "edition": "Original SNES",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/pugsleys-scavenger-hunt.webp",
+      "entry": "guides/pugsleys-scavenger-hunt/guide.txt",
+      "download": "downloads/pugsleys-scavenger-hunt.zip",
+      "sizeBytes": 15029271,
+      "community": false,
+      "added": "2026-11-30"
+    },
+    {
+      "id": "comix-zone",
+      "title": "Comix Zone",
+      "subtitle": "The Living Companion",
+      "platform": "Mega Drive",
+      "year": 1995,
+      "genre": "Beat ’em up",
+      "description": "Read the panels, choose your route and keep Roadkill close. Six comic-page maps, hidden items and branching walkthroughs.",
+      "features": [
+        "Branching routes",
+        "Comic-page maps",
+        "Roadkill secrets",
+        "Music & sound"
+      ],
+      "edition": "Original Mega Drive / Genesis",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/comix-zone.webp",
+      "entry": "guides/comix-zone/guide.txt",
+      "download": "downloads/comix-zone.zip",
+      "sizeBytes": 17799419,
+      "community": false,
+      "added": "2026-11-30"
+    },
+    {
+      "id": "earthworm-jim",
+      "title": "Earthworm Jim",
+      "subtitle": "The Groovy Field Guide",
+      "platform": "SNES",
+      "year": 1994,
+      "genre": "Platformer",
+      "description": "A stage-by-stage SNES companion packed with secrets, terrain maps and lore, with music that follows the adventure.",
+      "features": [
+        "Stage maps",
+        "Secrets & lore",
+        "Next-move guide",
+        "Dynamic music"
+      ],
+      "edition": "Original SNES · Music Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/earthworm-jim.webp",
+      "entry": "guides/earthworm-jim/guide.txt",
+      "download": "downloads/earthworm-jim.zip",
+      "sizeBytes": 25083679,
+      "community": false,
+      "added": "2026-11-30"
+    }
+  ]
+}

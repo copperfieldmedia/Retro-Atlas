@@ -1,0 +1,319 @@
+{
+  "id": "pugsleys-scavenger-hunt",
+  "filename": "Pugsleys_Scavenger_Hunt_SNES_Interactive_Companion.html",
+  "sourceSha256": "4f6f7acc3cf02b023d6529e5bf91c73fd395d7dc0388b3e6c05d8c06712e63bc",
+  "assets": {
+    "pugsley-embedded-0000": {
+      "path": "assets/art/attic_intro.png",
+      "mime": "image/png",
+      "size": 283203,
+      "compressed": true
+    },
+    "pugsley-embedded-0001": {
+      "path": "assets/art/attic_puzzle.png",
+      "mime": "image/png",
+      "size": 322446,
+      "compressed": true
+    },
+    "pugsley-embedded-0002": {
+      "path": "assets/art/basement_intro.jpg",
+      "mime": "image/jpeg",
+      "size": 22506,
+      "compressed": true
+    },
+    "pugsley-embedded-0003": {
+      "path": "assets/art/bathroom_intro.png",
+      "mime": "image/png",
+      "size": 333137,
+      "compressed": true
+    },
+    "pugsley-embedded-0004": {
+      "path": "assets/art/bathroom_underwater.png",
+      "mime": "image/png",
+      "size": 406060,
+      "compressed": true
+    },
+    "pugsley-embedded-0005": {
+      "path": "assets/art/continue_screen.jpg",
+      "mime": "image/jpeg",
+      "size": 10379,
+      "compressed": true
+    },
+    "pugsley-embedded-0006": {
+      "path": "assets/art/cover.jpg",
+      "mime": "image/jpeg",
+      "size": 147590,
+      "compressed": true
+    },
+    "pugsley-embedded-0007": {
+      "path": "assets/art/credits.png",
+      "mime": "image/png",
+      "size": 597746,
+      "compressed": true
+    },
+    "pugsley-embedded-0008": {
+      "path": "assets/art/crystal_ceiling.jpg",
+      "mime": "image/jpeg",
+      "size": 43236,
+      "compressed": true
+    },
+    "pugsley-embedded-0009": {
+      "path": "assets/art/ending_boss.png",
+      "mime": "image/png",
+      "size": 788763,
+      "compressed": true
+    },
+    "pugsley-embedded-0010": {
+      "path": "assets/art/ending_hard.png",
+      "mime": "image/png",
+      "size": 714645,
+      "compressed": true
+    },
+    "pugsley-embedded-0011": {
+      "path": "assets/art/ending_normal.png",
+      "mime": "image/png",
+      "size": 705694,
+      "compressed": true
+    },
+    "pugsley-embedded-0012": {
+      "path": "assets/art/fester_portrait.jpg",
+      "mime": "image/jpeg",
+      "size": 24137,
+      "compressed": true
+    },
+    "pugsley-embedded-0013": {
+      "path": "assets/art/freezer_landscape.jpg",
+      "mime": "image/jpeg",
+      "size": 41044,
+      "compressed": true
+    },
+    "pugsley-embedded-0014": {
+      "path": "assets/art/granny.jpg",
+      "mime": "image/jpeg",
+      "size": 39081,
+      "compressed": true
+    },
+    "pugsley-embedded-0015": {
+      "path": "assets/art/hub_original.png",
+      "mime": "image/png",
+      "size": 23056,
+      "compressed": true
+    },
+    "pugsley-embedded-0016": {
+      "path": "assets/art/hub_vector.svg",
+      "mime": "image/svg+xml",
+      "size": 869940,
+      "compressed": true
+    },
+    "pugsley-embedded-0017": {
+      "path": "assets/art/inventory.png",
+      "mime": "image/png",
+      "size": 6442,
+      "compressed": true
+    },
+    "pugsley-embedded-0018": {
+      "path": "assets/art/lab_intro.png",
+      "mime": "image/png",
+      "size": 222196,
+      "compressed": true
+    },
+    "pugsley-embedded-0019": {
+      "path": "assets/art/lab_late.png",
+      "mime": "image/png",
+      "size": 224680,
+      "compressed": true
+    },
+    "pugsley-embedded-0020": {
+      "path": "assets/art/lurch_portrait.png",
+      "mime": "image/png",
+      "size": 146815,
+      "compressed": true
+    },
+    "pugsley-embedded-0021": {
+      "path": "assets/art/mansion.png",
+      "mime": "image/png",
+      "size": 569046,
+      "compressed": true
+    },
+    "pugsley-embedded-0022": {
+      "path": "assets/art/media_attic-boss-native.png",
+      "mime": "image/png",
+      "size": 23255,
+      "compressed": false
+    },
+    "pugsley-embedded-0023": {
+      "path": "assets/art/media_crystal-native.png",
+      "mime": "image/png",
+      "size": 23307,
+      "compressed": true
+    },
+    "pugsley-embedded-0024": {
+      "path": "assets/art/media_game-over-native.png",
+      "mime": "image/png",
+      "size": 17343,
+      "compressed": false
+    },
+    "pugsley-embedded-0025": {
+      "path": "assets/art/media_house-native.png",
+      "mime": "image/png",
+      "size": 19775,
+      "compressed": false
+    },
+    "pugsley-embedded-0026": {
+      "path": "assets/art/media_title-native.png",
+      "mime": "image/png",
+      "size": 18533,
+      "compressed": true
+    },
+    "pugsley-embedded-0027": {
+      "path": "assets/art/morticia_portrait.jpg",
+      "mime": "image/jpeg",
+      "size": 19562,
+      "compressed": true
+    },
+    "pugsley-embedded-0028": {
+      "path": "assets/art/normanmeyers_portrait.jpg",
+      "mime": "image/jpeg",
+      "size": 33151,
+      "compressed": true
+    },
+    "pugsley-embedded-0029": {
+      "path": "assets/art/normanmeyers.jpg",
+      "mime": "image/jpeg",
+      "size": 32089,
+      "compressed": true
+    },
+    "pugsley-embedded-0030": {
+      "path": "assets/art/options_hard.png",
+      "mime": "image/png",
+      "size": 309014,
+      "compressed": true
+    },
+    "pugsley-embedded-0031": {
+      "path": "assets/art/options.png",
+      "mime": "image/png",
+      "size": 313697,
+      "compressed": true
+    },
+    "pugsley-embedded-0032": {
+      "path": "assets/art/spider_boss.png",
+      "mime": "image/png",
+      "size": 290562,
+      "compressed": true
+    },
+    "pugsley-embedded-0033": {
+      "path": "assets/art/title.png",
+      "mime": "image/png",
+      "size": 3066,
+      "compressed": false
+    },
+    "pugsley-embedded-0034": {
+      "path": "assets/art/washing_machine.jpg",
+      "mime": "image/jpeg",
+      "size": 46227,
+      "compressed": true
+    },
+    "pugsley-embedded-0035": {
+      "path": "assets/audio/addams-theme.mp3",
+      "mime": "audio/mpeg",
+      "size": 465557,
+      "compressed": true
+    },
+    "pugsley-embedded-0036": {
+      "path": "assets/audio/attic.mp3",
+      "mime": "audio/mpeg",
+      "size": 465513,
+      "compressed": true
+    },
+    "pugsley-embedded-0037": {
+      "path": "assets/audio/bathroom.mp3",
+      "mime": "audio/mpeg",
+      "size": 465519,
+      "compressed": true
+    },
+    "pugsley-embedded-0038": {
+      "path": "assets/audio/boss-battle.mp3",
+      "mime": "audio/mpeg",
+      "size": 465525,
+      "compressed": true
+    },
+    "pugsley-embedded-0039": {
+      "path": "assets/audio/game-over.mp3",
+      "mime": "audio/mpeg",
+      "size": 129481,
+      "compressed": true
+    },
+    "pugsley-embedded-0040": {
+      "path": "assets/audio/house-interior.mp3",
+      "mime": "audio/mpeg",
+      "size": 465531,
+      "compressed": true
+    },
+    "pugsley-embedded-0041": {
+      "path": "assets/audio/icebox.mp3",
+      "mime": "audio/mpeg",
+      "size": 465515,
+      "compressed": true
+    },
+    "pugsley-embedded-0042": {
+      "path": "assets/audio/item-collected.mp3",
+      "mime": "audio/mpeg",
+      "size": 55932,
+      "compressed": true
+    },
+    "pugsley-embedded-0043": {
+      "path": "assets/audio/lost-life.mp3",
+      "mime": "audio/mpeg",
+      "size": 94374,
+      "compressed": true
+    },
+    "pugsley-embedded-0044": {
+      "path": "assets/fonts/creepster.ttf",
+      "mime": "font/ttf",
+      "size": 62724,
+      "compressed": true
+    },
+    "pugsley-embedded-0045": {
+      "path": "assets/fonts/LICENSE.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 4399,
+      "compressed": true
+    },
+    "pugsley-embedded-0046": {
+      "path": "assets/maps/a_attic.png",
+      "mime": "image/png",
+      "size": 986581,
+      "compressed": true
+    },
+    "pugsley-embedded-0047": {
+      "path": "assets/maps/a_bathroom.png",
+      "mime": "image/png",
+      "size": 1451493,
+      "compressed": true
+    },
+    "pugsley-embedded-0048": {
+      "path": "assets/maps/a_laboratory.png",
+      "mime": "image/png",
+      "size": 1045748,
+      "compressed": true
+    },
+    "pugsley-embedded-0049": {
+      "path": "assets/maps/b_stage4_dragons_fire.png",
+      "mime": "image/png",
+      "size": 401514,
+      "compressed": true
+    },
+    "pugsley-embedded-0050": {
+      "path": "assets/maps/b_stage5_normal_underwear.png",
+      "mime": "image/png",
+      "size": 247368,
+      "compressed": true
+    },
+    "pugsley-embedded-0051": {
+      "path": "assets/maps/b_stage6_magicians_gloves.png",
+      "mime": "image/png",
+      "size": 842363,
+      "compressed": true
+    }
+  }
+}

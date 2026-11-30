@@ -1,0 +1,673 @@
+{
+  "id": "comix-zone",
+  "filename": "Comix_Zone_Mega_Drive_Interactive_Companion.html",
+  "sourceSha256": "f6ef365d4ea69911f4b5d3a71be64db76e2d3cf8bcaedcfc18e6ea11a2b74443",
+  "assets": {
+    "comix-embedded-0000": {
+      "path": "assets/audio/boss.ogg",
+      "mime": "audio/ogg",
+      "size": 490747,
+      "compressed": true
+    },
+    "comix-embedded-0001": {
+      "path": "assets/audio/ending.ogg",
+      "mime": "audio/ogg",
+      "size": 480192,
+      "compressed": true
+    },
+    "comix-embedded-0002": {
+      "path": "assets/audio/ep1p1.ogg",
+      "mime": "audio/ogg",
+      "size": 465245,
+      "compressed": true
+    },
+    "comix-embedded-0003": {
+      "path": "assets/audio/ep1p2.ogg",
+      "mime": "audio/ogg",
+      "size": 446323,
+      "compressed": true
+    },
+    "comix-embedded-0004": {
+      "path": "assets/audio/ep2p1.ogg",
+      "mime": "audio/ogg",
+      "size": 465307,
+      "compressed": true
+    },
+    "comix-embedded-0005": {
+      "path": "assets/audio/ep2p2.ogg",
+      "mime": "audio/ogg",
+      "size": 437874,
+      "compressed": true
+    },
+    "comix-embedded-0006": {
+      "path": "assets/audio/ep3p1.ogg",
+      "mime": "audio/ogg",
+      "size": 453858,
+      "compressed": true
+    },
+    "comix-embedded-0007": {
+      "path": "assets/audio/ep3p2.ogg",
+      "mime": "audio/ogg",
+      "size": 505059,
+      "compressed": true
+    },
+    "comix-embedded-0008": {
+      "path": "assets/audio/game_over.ogg",
+      "mime": "audio/ogg",
+      "size": 140112,
+      "compressed": true
+    },
+    "comix-embedded-0009": {
+      "path": "assets/audio/mortus.ogg",
+      "mime": "audio/ogg",
+      "size": 476178,
+      "compressed": true
+    },
+    "comix-embedded-0010": {
+      "path": "assets/audio/results.ogg",
+      "mime": "audio/ogg",
+      "size": 431398,
+      "compressed": true
+    },
+    "comix-embedded-0011": {
+      "path": "assets/audio/title.ogg",
+      "mime": "audio/ogg",
+      "size": 271720,
+      "compressed": true
+    },
+    "comix-embedded-0012": {
+      "path": "assets/fonts/Bangers-Regular.ttf",
+      "mime": "font/ttf",
+      "size": 93148,
+      "compressed": true
+    },
+    "comix-embedded-0013": {
+      "path": "assets/fonts/OFL.txt",
+      "mime": "text/plain;charset=utf-8",
+      "size": 4479,
+      "compressed": true
+    },
+    "comix-embedded-0014": {
+      "path": "assets/maps/page_01.png",
+      "mime": "image/png",
+      "size": 111419,
+      "compressed": true
+    },
+    "comix-embedded-0015": {
+      "path": "assets/maps/page_02.png",
+      "mime": "image/png",
+      "size": 112144,
+      "compressed": true
+    },
+    "comix-embedded-0016": {
+      "path": "assets/maps/page_03.png",
+      "mime": "image/png",
+      "size": 83494,
+      "compressed": true
+    },
+    "comix-embedded-0017": {
+      "path": "assets/maps/page_04.png",
+      "mime": "image/png",
+      "size": 95225,
+      "compressed": true
+    },
+    "comix-embedded-0018": {
+      "path": "assets/maps/page_05.png",
+      "mime": "image/png",
+      "size": 99323,
+      "compressed": true
+    },
+    "comix-embedded-0019": {
+      "path": "assets/maps/page_06.png",
+      "mime": "image/png",
+      "size": 106888,
+      "compressed": true
+    },
+    "comix-embedded-0020": {
+      "path": "assets/screens/hg_413_01.jpg",
+      "mime": "image/jpeg",
+      "size": 87343,
+      "compressed": true
+    },
+    "comix-embedded-0021": {
+      "path": "assets/screens/hg_413_02.jpg",
+      "mime": "image/jpeg",
+      "size": 50827,
+      "compressed": true
+    },
+    "comix-embedded-0022": {
+      "path": "assets/screens/hg_413_03.jpg",
+      "mime": "image/jpeg",
+      "size": 81145,
+      "compressed": true
+    },
+    "comix-embedded-0023": {
+      "path": "assets/screens/hg_413_04.jpg",
+      "mime": "image/jpeg",
+      "size": 77781,
+      "compressed": true
+    },
+    "comix-embedded-0024": {
+      "path": "assets/screens/hg_413_05.jpg",
+      "mime": "image/jpeg",
+      "size": 63757,
+      "compressed": true
+    },
+    "comix-embedded-0025": {
+      "path": "assets/screens/hg_413_06.jpg",
+      "mime": "image/jpeg",
+      "size": 67262,
+      "compressed": true
+    },
+    "comix-embedded-0026": {
+      "path": "assets/screens/hg_415_01.jpg",
+      "mime": "image/jpeg",
+      "size": 73612,
+      "compressed": true
+    },
+    "comix-embedded-0027": {
+      "path": "assets/screens/hg_415_02.jpg",
+      "mime": "image/jpeg",
+      "size": 69784,
+      "compressed": true
+    },
+    "comix-embedded-0028": {
+      "path": "assets/screens/hg_415_03.jpg",
+      "mime": "image/jpeg",
+      "size": 67388,
+      "compressed": true
+    },
+    "comix-embedded-0029": {
+      "path": "assets/screens/hg_415_04.jpg",
+      "mime": "image/jpeg",
+      "size": 84125,
+      "compressed": true
+    },
+    "comix-embedded-0030": {
+      "path": "assets/screens/hg_415_05.jpg",
+      "mime": "image/jpeg",
+      "size": 89565,
+      "compressed": true
+    },
+    "comix-embedded-0031": {
+      "path": "assets/screens/hg_415_06.jpg",
+      "mime": "image/jpeg",
+      "size": 73691,
+      "compressed": true
+    },
+    "comix-embedded-0032": {
+      "path": "assets/screens/hg_415_07.jpg",
+      "mime": "image/jpeg",
+      "size": 90775,
+      "compressed": true
+    },
+    "comix-embedded-0033": {
+      "path": "assets/screens/hg_415_08.jpg",
+      "mime": "image/jpeg",
+      "size": 88245,
+      "compressed": true
+    },
+    "comix-embedded-0034": {
+      "path": "assets/screens/hg_415_09.jpg",
+      "mime": "image/jpeg",
+      "size": 82156,
+      "compressed": true
+    },
+    "comix-embedded-0035": {
+      "path": "assets/screens/hg_415_10.jpg",
+      "mime": "image/jpeg",
+      "size": 68815,
+      "compressed": true
+    },
+    "comix-embedded-0036": {
+      "path": "assets/screens/hg_416_01.jpg",
+      "mime": "image/jpeg",
+      "size": 82235,
+      "compressed": true
+    },
+    "comix-embedded-0037": {
+      "path": "assets/screens/hg_416_02.jpg",
+      "mime": "image/jpeg",
+      "size": 92221,
+      "compressed": true
+    },
+    "comix-embedded-0038": {
+      "path": "assets/screens/hg_416_03.jpg",
+      "mime": "image/jpeg",
+      "size": 87432,
+      "compressed": true
+    },
+    "comix-embedded-0039": {
+      "path": "assets/screens/hg_416_04.jpg",
+      "mime": "image/jpeg",
+      "size": 100549,
+      "compressed": true
+    },
+    "comix-embedded-0040": {
+      "path": "assets/screens/hg_416_05.jpg",
+      "mime": "image/jpeg",
+      "size": 87859,
+      "compressed": true
+    },
+    "comix-embedded-0041": {
+      "path": "assets/screens/hg_416_06.jpg",
+      "mime": "image/jpeg",
+      "size": 106001,
+      "compressed": true
+    },
+    "comix-embedded-0042": {
+      "path": "assets/screens/hg_416_07.jpg",
+      "mime": "image/jpeg",
+      "size": 105241,
+      "compressed": true
+    },
+    "comix-embedded-0043": {
+      "path": "assets/screens/hg_416_08.jpg",
+      "mime": "image/jpeg",
+      "size": 101696,
+      "compressed": true
+    },
+    "comix-embedded-0044": {
+      "path": "assets/screens/hg_416_09.jpg",
+      "mime": "image/jpeg",
+      "size": 100613,
+      "compressed": true
+    },
+    "comix-embedded-0045": {
+      "path": "assets/screens/hg_417_01.jpg",
+      "mime": "image/jpeg",
+      "size": 73809,
+      "compressed": true
+    },
+    "comix-embedded-0046": {
+      "path": "assets/screens/hg_417_02.jpg",
+      "mime": "image/jpeg",
+      "size": 98179,
+      "compressed": true
+    },
+    "comix-embedded-0047": {
+      "path": "assets/screens/hg_417_03.jpg",
+      "mime": "image/jpeg",
+      "size": 90729,
+      "compressed": true
+    },
+    "comix-embedded-0048": {
+      "path": "assets/screens/hg_417_04.jpg",
+      "mime": "image/jpeg",
+      "size": 108044,
+      "compressed": true
+    },
+    "comix-embedded-0049": {
+      "path": "assets/screens/hg_417_05.jpg",
+      "mime": "image/jpeg",
+      "size": 109858,
+      "compressed": true
+    },
+    "comix-embedded-0050": {
+      "path": "assets/screens/hg_417_06.jpg",
+      "mime": "image/jpeg",
+      "size": 71746,
+      "compressed": true
+    },
+    "comix-embedded-0051": {
+      "path": "assets/screens/hg_417_07.jpg",
+      "mime": "image/jpeg",
+      "size": 82289,
+      "compressed": true
+    },
+    "comix-embedded-0052": {
+      "path": "assets/screens/hg_417_08.jpg",
+      "mime": "image/jpeg",
+      "size": 59539,
+      "compressed": true
+    },
+    "comix-embedded-0053": {
+      "path": "assets/screens/hg_417_09.jpg",
+      "mime": "image/jpeg",
+      "size": 62190,
+      "compressed": true
+    },
+    "comix-embedded-0054": {
+      "path": "assets/screens/hg_417_10.jpg",
+      "mime": "image/jpeg",
+      "size": 71789,
+      "compressed": true
+    },
+    "comix-embedded-0055": {
+      "path": "assets/screens/hg_417_11.jpg",
+      "mime": "image/jpeg",
+      "size": 60134,
+      "compressed": true
+    },
+    "comix-embedded-0056": {
+      "path": "assets/screens/hg_438_01.jpg",
+      "mime": "image/jpeg",
+      "size": 44929,
+      "compressed": true
+    },
+    "comix-embedded-0057": {
+      "path": "assets/screens/hg_438_02.jpg",
+      "mime": "image/jpeg",
+      "size": 54146,
+      "compressed": true
+    },
+    "comix-embedded-0058": {
+      "path": "assets/screens/hg_438_03.jpg",
+      "mime": "image/jpeg",
+      "size": 57472,
+      "compressed": true
+    },
+    "comix-embedded-0059": {
+      "path": "assets/screens/hg_438_04.jpg",
+      "mime": "image/jpeg",
+      "size": 76523,
+      "compressed": true
+    },
+    "comix-embedded-0060": {
+      "path": "assets/screens/hg_438_05.jpg",
+      "mime": "image/jpeg",
+      "size": 77919,
+      "compressed": true
+    },
+    "comix-embedded-0061": {
+      "path": "assets/screens/hg_438_06.jpg",
+      "mime": "image/jpeg",
+      "size": 79934,
+      "compressed": true
+    },
+    "comix-embedded-0062": {
+      "path": "assets/screens/hg_438_07.jpg",
+      "mime": "image/jpeg",
+      "size": 82043,
+      "compressed": true
+    },
+    "comix-embedded-0063": {
+      "path": "assets/screens/hg_438_08.jpg",
+      "mime": "image/jpeg",
+      "size": 78818,
+      "compressed": true
+    },
+    "comix-embedded-0064": {
+      "path": "assets/screens/hg_439_01.jpg",
+      "mime": "image/jpeg",
+      "size": 73951,
+      "compressed": true
+    },
+    "comix-embedded-0065": {
+      "path": "assets/screens/hg_439_02.jpg",
+      "mime": "image/jpeg",
+      "size": 91543,
+      "compressed": true
+    },
+    "comix-embedded-0066": {
+      "path": "assets/screens/hg_439_03.jpg",
+      "mime": "image/jpeg",
+      "size": 102012,
+      "compressed": true
+    },
+    "comix-embedded-0067": {
+      "path": "assets/screens/hg_439_04.jpg",
+      "mime": "image/jpeg",
+      "size": 94469,
+      "compressed": true
+    },
+    "comix-embedded-0068": {
+      "path": "assets/screens/hg_439_05.jpg",
+      "mime": "image/jpeg",
+      "size": 106565,
+      "compressed": true
+    },
+    "comix-embedded-0069": {
+      "path": "assets/screens/hg_439_06.jpg",
+      "mime": "image/jpeg",
+      "size": 102191,
+      "compressed": true
+    },
+    "comix-embedded-0070": {
+      "path": "assets/screens/hg_439_07.jpg",
+      "mime": "image/jpeg",
+      "size": 110946,
+      "compressed": true
+    },
+    "comix-embedded-0071": {
+      "path": "assets/screens/hg_439_08.jpg",
+      "mime": "image/jpeg",
+      "size": 100997,
+      "compressed": true
+    },
+    "comix-embedded-0072": {
+      "path": "assets/screens/hg_439_09.jpg",
+      "mime": "image/jpeg",
+      "size": 98063,
+      "compressed": true
+    },
+    "comix-embedded-0073": {
+      "path": "assets/screens/hg_440_01.jpg",
+      "mime": "image/jpeg",
+      "size": 100526,
+      "compressed": true
+    },
+    "comix-embedded-0074": {
+      "path": "assets/screens/hg_440_02.jpg",
+      "mime": "image/jpeg",
+      "size": 85799,
+      "compressed": true
+    },
+    "comix-embedded-0075": {
+      "path": "assets/screens/hg_440_03.jpg",
+      "mime": "image/jpeg",
+      "size": 81965,
+      "compressed": true
+    },
+    "comix-embedded-0076": {
+      "path": "assets/screens/hg_440_04.jpg",
+      "mime": "image/jpeg",
+      "size": 99893,
+      "compressed": true
+    },
+    "comix-embedded-0077": {
+      "path": "assets/screens/hg_440_05.jpg",
+      "mime": "image/jpeg",
+      "size": 88467,
+      "compressed": true
+    },
+    "comix-embedded-0078": {
+      "path": "assets/screens/hg_440_06.jpg",
+      "mime": "image/jpeg",
+      "size": 84998,
+      "compressed": true
+    },
+    "comix-embedded-0079": {
+      "path": "assets/screens/hg_440_07.jpg",
+      "mime": "image/jpeg",
+      "size": 77588,
+      "compressed": true
+    },
+    "comix-embedded-0080": {
+      "path": "assets/screens/hg_440_08.jpg",
+      "mime": "image/jpeg",
+      "size": 82244,
+      "compressed": true
+    },
+    "comix-embedded-0081": {
+      "path": "assets/screens/hg_440_09.jpg",
+      "mime": "image/jpeg",
+      "size": 99351,
+      "compressed": true
+    },
+    "comix-embedded-0082": {
+      "path": "assets/screens/hg_440_10.jpg",
+      "mime": "image/jpeg",
+      "size": 56308,
+      "compressed": true
+    },
+    "comix-embedded-0083": {
+      "path": "assets/sprites/big_mama_sheet.png",
+      "mime": "image/png",
+      "size": 89311,
+      "compressed": true
+    },
+    "comix-embedded-0084": {
+      "path": "assets/sprites/cover_europe.jpg",
+      "mime": "image/jpeg",
+      "size": 4937992,
+      "compressed": true
+    },
+    "comix-embedded-0085": {
+      "path": "assets/sprites/crawler_sheet.png",
+      "mime": "image/png",
+      "size": 26455,
+      "compressed": true
+    },
+    "comix-embedded-0086": {
+      "path": "assets/sprites/fish_maw_sheet.png",
+      "mime": "image/png",
+      "size": 24908,
+      "compressed": true
+    },
+    "comix-embedded-0087": {
+      "path": "assets/sprites/gravis_sheet.png",
+      "mime": "image/png",
+      "size": 139692,
+      "compressed": true
+    },
+    "comix-embedded-0088": {
+      "path": "assets/sprites/kung_fung_sheet.png",
+      "mime": "image/png",
+      "size": 43535,
+      "compressed": true
+    },
+    "comix-embedded-0089": {
+      "path": "assets/sprites/logo.png",
+      "mime": "image/png",
+      "size": 219945,
+      "compressed": true
+    },
+    "comix-embedded-0090": {
+      "path": "assets/sprites/manual_profile.png",
+      "mime": "image/png",
+      "size": 362493,
+      "compressed": false
+    },
+    "comix-embedded-0091": {
+      "path": "assets/sprites/mongoria_sheet.png",
+      "mime": "image/png",
+      "size": 105004,
+      "compressed": true
+    },
+    "comix-embedded-0092": {
+      "path": "assets/sprites/mortus_sheet.png",
+      "mime": "image/png",
+      "size": 164424,
+      "compressed": true
+    },
+    "comix-embedded-0093": {
+      "path": "assets/sprites/roadkill_walk.gif",
+      "mime": "image/gif",
+      "size": 1279,
+      "compressed": true
+    },
+    "comix-embedded-0094": {
+      "path": "assets/sprites/roadkill.gif",
+      "mime": "image/gif",
+      "size": 1592,
+      "compressed": true
+    },
+    "comix-embedded-0095": {
+      "path": "assets/sprites/sketch_calm.gif",
+      "mime": "image/gif",
+      "size": 3718,
+      "compressed": true
+    },
+    "comix-embedded-0096": {
+      "path": "assets/sprites/sketch_extended.gif",
+      "mime": "image/gif",
+      "size": 31411,
+      "compressed": true
+    },
+    "comix-embedded-0097": {
+      "path": "assets/sprites/sketch_hanging.gif",
+      "mime": "image/gif",
+      "size": 5496,
+      "compressed": true
+    },
+    "comix-embedded-0098": {
+      "path": "assets/sprites/sketch_idle.gif",
+      "mime": "image/gif",
+      "size": 3588,
+      "compressed": true
+    },
+    "comix-embedded-0099": {
+      "path": "assets/sprites/sketch_kick.gif",
+      "mime": "image/gif",
+      "size": 21419,
+      "compressed": true
+    },
+    "comix-embedded-0100": {
+      "path": "assets/sprites/sketch_punch.gif",
+      "mime": "image/gif",
+      "size": 5123,
+      "compressed": true
+    },
+    "comix-embedded-0101": {
+      "path": "assets/sprites/sketch_roll.gif",
+      "mime": "image/gif",
+      "size": 4047,
+      "compressed": true
+    },
+    "comix-embedded-0102": {
+      "path": "assets/sprites/sketch_running.gif",
+      "mime": "image/gif",
+      "size": 8447,
+      "compressed": true
+    },
+    "comix-embedded-0103": {
+      "path": "assets/sprites/sketch_sheet.gif",
+      "mime": "image/gif",
+      "size": 231406,
+      "compressed": false
+    },
+    "comix-embedded-0104": {
+      "path": "assets/sprites/sketch_switch.gif",
+      "mime": "image/gif",
+      "size": 3683,
+      "compressed": true
+    },
+    "comix-embedded-0105": {
+      "path": "assets/sprites/sketch_uppercut.gif",
+      "mime": "image/gif",
+      "size": 3758,
+      "compressed": true
+    },
+    "comix-embedded-0106": {
+      "path": "assets/sprites/snake_sheet.png",
+      "mime": "image/png",
+      "size": 7150,
+      "compressed": false
+    },
+    "comix-embedded-0107": {
+      "path": "assets/sprites/spawn_sheet.png",
+      "mime": "image/png",
+      "size": 43259,
+      "compressed": true
+    },
+    "comix-embedded-0108": {
+      "path": "assets/sprites/strigil_sheet.png",
+      "mime": "image/png",
+      "size": 144593,
+      "compressed": true
+    },
+    "comix-embedded-0109": {
+      "path": "assets/sprites/styx_sheet.png",
+      "mime": "image/png",
+      "size": 66843,
+      "compressed": true
+    },
+    "comix-embedded-0110": {
+      "path": "assets/sprites/title_sheet.png",
+      "mime": "image/png",
+      "size": 26037,
+      "compressed": true
+    }
+  }
+}

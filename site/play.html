@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151e">
+  <meta name="robots" content="noindex">
+  <title>Open a companion · Retro Atlas</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/player.css">
+</head>
+<body>
+  <header id="player-bar">
+    <a class="home" href="./" aria-label="Back to Retro Atlas library">RA<span>Library</span></a>
+    <div class="now"><span class="eyebrow">YOUR PLAY-ALONG COMPANION</span><h1 id="guide-title">Opening your guide…</h1></div>
+    <div class="player-tools">
+      <button id="backup" disabled>Save progress backup</button>
+      <label class="button" for="restore" id="restore-label">Restore backup<input id="restore" type="file" accept="application/json,.json" hidden disabled></label>
+      <a id="offline" class="button" hidden download>Offline edition</a>
+      <button id="fullscreen" aria-label="Toggle fullscreen">Fullscreen</button>
+      <button id="hide-toolbar" aria-label="Hide library toolbar">Hide bar</button>
+    </div>
+  </header>
+  <button id="show-toolbar" hidden>Show library toolbar</button>
+  <div id="player-status" role="status" aria-live="polite">Loading the companion. Artwork and music load as you explore.</div>
+  <main id="stage">
+    <div id="loading"><div class="loading-emblem" aria-hidden="true">✦</div><h2>Your adventure is opening.</h2><p id="loading-message">Preparing the guide and your saved progress.</p><label class="button" id="preview-picker" hidden>Select the guide’s HTML file<input id="preview-file" type="file" accept=".html,.htm,text/html" hidden></label><a href="./">Back to the library</a></div>
+    <iframe id="guide-frame" title="Interactive game guide" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" allow="autoplay; fullscreen" hidden></iframe>
+  </main>
+  <dialog id="restore-dialog"><form method="dialog"><h2>Replace this guide’s saved progress?</h2><p>This restores the selected backup in this browser. Save a backup of your current progress first if you want to keep it.</p><div><button value="cancel">Keep current progress</button><button id="confirm-restore" value="restore">Restore this backup</button></div></form></dialog>
+  <dialog id="source-dialog"><form method="dialog"><h2>Open a guide reference</h2><p id="source-domain"></p><div><a id="source-link" class="button" target="_blank" rel="noopener noreferrer">Open reference website</a><button value="close">Return to guide</button></div></form></dialog>
+  <script src="assets/asset-adapters.js" defer></script>
+  <script src="assets/player.js" defer></script>
+</body>
+</html>
