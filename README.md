@@ -15,21 +15,21 @@
 | Comix Zone | Mega Drive / Genesis |
 | Earthworm Jim | SNES · Music Edition |
 
-The browser guides load their maps, artwork and music as needed. Every guide also has a complete self-contained HTML download inside a ZIP. Extract the ZIP and open the HTML in a modern browser. Start audio using the guide’s visible music control; music and effects have independent controls.
+The browser guides load their maps, artwork and music as needed. Every guide also has a complete self-contained HTML download inside a ZIP, served from an owner-controlled GitHub Release. Extract the ZIP and open the HTML in a modern browser. Start audio using the guide’s visible music control; music and effects have independent controls.
 
 ## Community upload and approval
 
-Anyone with a GitHub account can use the [submission form](https://github.com/copperfieldmedia/Retro-Atlas/issues/new?template=submit-guide.yml). The website prepares the details, then hands off to GitHub for the actual file upload.
+Anyone with a GitHub account can use the [submission form](https://github.com/copperfieldmedia/Retro-Atlas/issues/new?template=submit-guide.yml). The website prepares the details, then hands off to GitHub for the review request. Attach ZIPs up to 25 MB directly to the issue, or share a published GitHub Release ZIP link for larger guides.
 
-1. The contributor enters the game, platform, author credit and description, uploads a ZIP, and confirms permission to share its contents.
+1. The contributor enters the game, platform, author credit and description, shares one ZIP through an attachment or public GitHub Release link, and confirms permission to share its contents.
 2. GitHub Actions checks the package and posts a review fingerprint. It never executes the submitted HTML.
 3. The owner reviews accuracy, presentation and permissions, and can test the HTML through the [local isolated preview](https://copperfieldmedia.github.io/Retro-Atlas/play.html?preview=1).
 4. **Only `copperfieldmedia`** can approve it by posting the report’s `/approve <fingerprint>` command. `/changes-requested` asks for a revision; `/decline` closes it without publication.
-5. Approval adds the exact reviewed guide to the catalogue and starts deployment. The Actions result confirms when the site is live.
+5. Approval copies the exact reviewed ZIP into a Retro Atlas GitHub Release, records its checksum in the catalogue and starts deployment. The build verifies that package and publishes its HTML through the isolated reader. The Actions result confirms when the site is live.
 
 Changing the ZIP or catalogue details invalidates the earlier approval fingerprint. Pending submissions and attachments are **public on GitHub**, but are not included in the published catalogue.
 
-The normal upload accepts **25 MB compressed**, with one self-contained HTML file up to **96 MiB**, plus an optional cover and credits. See [contributor instructions](CONTRIBUTING.md) and the [curator handbook](docs/MODERATION.md).
+Submissions accept **250 MB compressed**, with one self-contained HTML file up to **384 MiB** and all expanded files up to **400 MiB**, plus an optional cover and credits. GitHub’s direct issue attachment route remains limited to **25 MB**; larger ZIPs use a direct, version-specific asset link from a published Release in the contributor’s own public repository. See [contributor instructions](CONTRIBUTING.md) and the [curator handbook](docs/MODERATION.md).
 
 ## Use your own AI to create a guide
 
@@ -57,23 +57,26 @@ The isolated player and archive checks reduce risk; they do not replace editoria
 | --- | --- |
 | `site/` | Library, contribution pages, player and catalogue |
 | `site/data/guides.json` | Published catalogue and author credits |
-| `site/guides/community/` | Approved community entries, stored as text |
+| `site/guides/community/` | Optional community covers and earlier local entries |
 | `content/` | Verified archive parts for the six original companions |
 | `offline-templates/` | Small original HTML templates and asset manifests |
-| `scripts/build_site.py` | Builds `dist/`, reconstructs offline ZIPs and validates output |
+| `scripts/build_site.py` | Builds `dist/`, verifies approved Release archives and validates output |
+| `scripts/release_assets.py` | Stores verified offline ZIPs in owner-controlled GitHub Releases |
 | `scripts/submissions.py` | Package validation and owner approval |
 | `.github/workflows/` | Review and publication workflows |
 
-The original companions are packed into numbered archive parts to avoid storing duplicate offline binaries. `content/manifest.json` records every part and extracted file with its size and SHA-256. The build verifies them. Community guides remain separate files.
+The original companions are packed into numbered archive parts to avoid storing duplicate offline binaries. `content/manifest.json` records every part and extracted file with its size and SHA-256. The build verifies them. New community entries record their owner-controlled Release archive, archive checksum and HTML checksum in the catalogue. The build verifies those bytes before generating the inert `guide.txt` entry; large ZIPs and HTML are not committed as oversized Git files.
 
 Build with Python 3.11 or later; no third-party Python packages are required:
 
 ```bash
-python3 -m unittest discover -s scripts -p 'test_submissions*.py' -v
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
 python3 scripts/build_site.py
 ```
 
-Serve `dist/` with a static web server. The build regenerates self-contained offline ZIPs, checks archive integrity and catalogue links, and refuses publication beyond its 950 MB size guard. The initial collection plus downloads is approximately 668 MB; review hosting capacity as the collection grows.
+The Pages workflow runs the build with `--publish-downloads` to upload or verify the original offline Release assets before linking them. A normal local build produces the same Release links without publishing. Add `--local-downloads` when you want the original ZIPs included in a local preview.
+
+Serve `dist/` with a static web server. Offline ZIPs are served from GitHub Releases, keeping their duplicate bytes outside GitHub Pages. The initial browser collection and website are approximately 344 MB. The build verifies archive integrity and catalogue links, and refuses publication beyond its 950 MB size guard. Approval uses a conservative 350 MB allowance for the original collection and stops before a proposed guide would exceed available hosting capacity. See the [curator handbook](docs/MODERATION.md) for the checks and release workflow.
 
 The six unpacked original guide folders are generated and ignored by Git. To update an original, materialise its assets, make and verify the changes, update its offline template/manifest, then run `python3 scripts/prepare_content.py` and rebuild. Do not edit archive parts by hand.
 

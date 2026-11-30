@@ -31,6 +31,19 @@
     if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || /(?:^|\/)\.\.(?:\/|$)/.test(decodeURIComponent(path))) throw new Error('The guide file is outside this library.');
     return url;
   }
+  function releaseZIPURL(value, ownerOnly = false) {
+    if (typeof value !== 'string' || !value.startsWith('https://github.com/')) return null;
+    const match = /^https:\/\/github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9][A-Za-z0-9._-]{0,99})\/releases\/download\/([A-Za-z0-9][A-Za-z0-9._-]{0,119})\/([A-Za-z0-9][A-Za-z0-9._-]{0,160}\.zip)$/i.exec(value);
+    if (!match || match.slice(1).some(segment => segment.includes('..')) || match[3].toLowerCase() === 'latest') return null;
+    if (ownerOnly && (match[1] !== 'copperfieldmedia' || match[2] !== 'Retro-Atlas')) return null;
+    return value;
+  }
+
+  function offlineURL(value) {
+    const release = releaseZIPURL(value, true);
+    return release ? new URL(release) : siteURL(value);
+  }
+
   function bridgeSource() {
     // This script runs inside the sandbox. It cannot read the parent document.
     return `(${function bridge(channel, initial, quota) {
@@ -211,7 +224,7 @@
         $('preview-file').addEventListener('change', async (event) => {
           const file = event.target.files[0];
           if (!file) return;
-          if (!/\.html?$/i.test(file.name) || file.size > 96 * 1024 * 1024) { report('Choose a self-contained HTML file no larger than 96 MiB.'); return; }
+          if (!/\.html?$/i.test(file.name) || file.size > 384 * 1024 * 1024) { report('Choose a self-contained HTML file no larger than 384 MiB.'); return; }
           activeGuide = {id:'local-preview',title:file.name,community:true};
           progress = Object.create(null);
           guideBase = new URL('guides/local-preview/', location.href);
@@ -238,7 +251,7 @@
       $('guide-title').textContent = activeGuide.title;
       frame.title = `${activeGuide.title} interactive companion`;
       $('loading-message').textContent = `Opening ${activeGuide.title}. Your music and sound controls are inside the guide.`;
-      if (activeGuide.download) { $('offline').href = siteURL(activeGuide.download); $('offline').hidden = false; }
+      if (activeGuide.download) { $('offline').href = offlineURL(activeGuide.download); $('offline').hidden = false; }
       const guideResponse = await fetch(entry, {credentials:'omit',redirect:'error'});
       if (!guideResponse.ok) throw new Error('The guide file could not be loaded. Please try again shortly.');
       const source = await guideResponse.text();

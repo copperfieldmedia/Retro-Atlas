@@ -24,7 +24,9 @@ Official capability references checked 2026-11-30:
 
 The 12 sections above are the original creation brief. Apply the following additional requirements when preparing a contribution for the public Retro Atlas library.
 
-- Package one complete self-contained UTF-8 HTML guide at the root of a standard ZIP. The ZIP must be no larger than 25 MB (25,000,000 bytes); the HTML must be no larger than 96 MiB. The expanded package must remain under 100 MiB.
+- Package one complete self-contained UTF-8 HTML guide at the root of a standard ZIP. The ZIP must be no larger than 250 MB (250,000,000 bytes); the HTML must be no larger than 384 MiB. All expanded files together must remain within 400 MiB.
+- ZIPs up to 25 MB can be attached directly to the GitHub submission issue. For larger ZIPs, upload the ZIP as an asset on a published Release in your own public GitHub repository, then provide its direct version-specific link in Large guide ZIP link. Use a simple tag such as v1.0 and filename such as guide.zip; no spaces, encoded characters, double dots or latest tag. Example: https://github.com/your-name/game-guide/releases/download/v1.0/guide.zip. Submit one ZIP source only. The website checks a selected file locally; it does not upload the file for you.
+- After approval, Retro Atlas copies the exact reviewed ZIP to its own GitHub Release. The catalogue and offline download use that verified copy. Replacing a source ZIP or changing its link requires a fresh approval fingerprint.
 - Embed all required code, styles, fonts, artwork, maps and audio in the HTML. Do not depend on external CDNs, remote runtime services, API keys, an account, credentials or an installation step. Research/source links may point to external websites.
 - You may also include one cover.png, cover.jpg, cover.jpeg or cover.webp up to 5 MiB (5,242,880 bytes), and up to two README/credits text files of at most 100 KB (100,000 bytes) each. Keep everything at the ZIP root with simple filenames. Do not include game ROMs, installers, executable downloads, tracking or private information.
 - Include only assets you have permission to distribute. Verify this for artwork, maps, fonts, recordings and other media; a citation or fan-made label does not supply permission. Where permission is unavailable, use permitted alternatives and accurately explain their provenance. This publishing requirement is separate from the unchanged original wording above.
@@ -74,11 +76,24 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname) || url.username || url.password) throw new Error('Invalid reference file path.');
     return url;
   }
+  function releaseZIPURL(value, ownerOnly = false) {
+    if (typeof value !== 'string' || !value.startsWith('https://github.com/')) return null;
+    const match = /^https:\/\/github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9][A-Za-z0-9._-]{0,99})\/releases\/download\/([A-Za-z0-9][A-Za-z0-9._-]{0,119})\/([A-Za-z0-9][A-Za-z0-9._-]{0,160}\.zip)$/i.exec(value);
+    if (!match || match.slice(1).some(segment => segment.includes('..')) || match[3].toLowerCase() === 'latest') return null;
+    if (ownerOnly && (match[1] !== 'copperfieldmedia' || match[2] !== 'Retro-Atlas')) return null;
+    return value;
+  }
+
+  function referenceDownloadURL(value) {
+    const release = releaseZIPURL(value, true);
+    return release ? new URL(release) : localURL(value);
+  }
+
   function fields() {
     const chosen = references.find((guide) => guide.id === $('brief-reference').value);
     return {
       game: $('brief-game').value, platform: $('brief-platform').value, details: $('brief-details').value,
-      reference: chosen ? `Attach the actual HTML or ZIP for "${chosen.title}" (${chosen.platform}${chosen.edition ? '; ' + chosen.edition : ''}). Reference ZIP: ${localURL(chosen.download).href}. This link does not attach the file; download it and attach it to this conversation.` : ''
+      reference: chosen ? `Attach the actual HTML or ZIP for "${chosen.title}" (${chosen.platform}${chosen.edition ? '; ' + chosen.edition : ''}). Reference ZIP: ${referenceDownloadURL(chosen.download).href}. This link does not attach the file; download it and attach it to this conversation.` : ''
     };
   }
   function refresh() {
@@ -123,7 +138,7 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
       if (!response.ok) throw new Error('Reference catalogue is unavailable.');
       const catalogue = await response.json();
       references = catalogue.guides.filter((guide) => guide.download && guide.title && guide.id && !guide.community);
-      for (const guide of references) { localURL(guide.download); const option = document.createElement('option'); option.value = guide.id; option.textContent = `${guide.title} · ${guide.platform}`; $('brief-reference').append(option); }
+      for (const guide of references) { referenceDownloadURL(guide.download); const option = document.createElement('option'); option.value = guide.id; option.textContent = `${guide.title} · ${guide.platform}`; $('brief-reference').append(option); }
     } catch { $('brief-reference').options[0].textContent = 'Attach your own reference, or browse the library'; }
   }
   $('brief-reference').addEventListener('change', () => {
@@ -132,7 +147,7 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     if (chosen) {
       $('reference-title').textContent = chosen.title;
       $('reference-description').textContent = `${chosen.platform}${chosen.edition ? ' · ' + chosen.edition : ''}${chosen.sizeBytes ? ' · ' + (chosen.sizeBytes/1_000_000).toFixed(1) + ' MB' : ''}`;
-      $('reference-download').href = localURL(chosen.download).href;
+      $('reference-download').href = referenceDownloadURL(chosen.download).href;
       $('reference-cover').src = localURL(chosen.cover).href;
     }
     refresh();

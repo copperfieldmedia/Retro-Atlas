@@ -67,6 +67,18 @@
     return null;
   }
 
+  function releaseZIPURL(value, ownerOnly = false) {
+    if (typeof value !== 'string' || !value.startsWith('https://github.com/')) return null;
+    const match = /^https:\/\/github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9][A-Za-z0-9._-]{0,99})\/releases\/download\/([A-Za-z0-9][A-Za-z0-9._-]{0,119})\/([A-Za-z0-9][A-Za-z0-9._-]{0,160}\.zip)$/i.exec(value);
+    if (!match || match.slice(1).some(segment => segment.includes('..')) || match[3].toLowerCase() === 'latest') return null;
+    if (ownerOnly && (match[1] !== 'copperfieldmedia' || match[2] !== 'Retro-Atlas')) return null;
+    return value;
+  }
+
+  function offlineURL(value) {
+    return releaseZIPURL(value, true) || assetURL(value);
+  }
+
   function playerURL(id) {
     const url = new URL('./play.html', document.baseURI);
     url.searchParams.set('guide', id);
@@ -84,7 +96,7 @@
 
   function formatSize(bytes) {
     const number = Number(bytes);
-    return Number.isFinite(number) && number > 0 ? `${Math.round(number / 1024 / 1024)} MB` : 'ZIP';
+    return Number.isFinite(number) && number > 0 ? `${(number / 1_000_000).toLocaleString('en-GB', {minimumFractionDigits:1, maximumFractionDigits:1})} MB` : 'ZIP';
   }
 
   function setupLibrary() {
@@ -167,7 +179,7 @@
       open.prepend(icon('book'));
       open.addEventListener('click', () => recordOpened(guide.id));
       footer.append(open);
-      const downloadURL = assetURL(guide.download, true);
+      const downloadURL = offlineURL(guide.download);
       if (downloadURL) {
         const download = element('a', 'download-guide');
         download.href = downloadURL;
@@ -322,20 +334,33 @@
     const form = $('#submission-form');
     const fileInput = $('#guide-file');
     const fileStatus = $('#file-status');
-    let fileValid = true;
-    const maxFileSize = 25_000_000;
+    const releaseInput = $('#release-url');
+    let fileValid = true, fileCheckPending = false, validationId = 0;
+    const maxFileSize = 250_000_000;
+    const attachmentLimit = 25_000_000;
 
+    function validateReleaseLink() {
+      const value = releaseInput.value.trim();
+      releaseInput.setCustomValidity(value && !releaseZIPURL(value)
+        ? 'Use a direct, version-specific GitHub Release ZIP link, such as https://github.com/your-name/game-guide/releases/download/v1.0/guide.zip. Use simple names without spaces, encoded characters or a latest tag.'
+        : '');
+    }
+    releaseInput.addEventListener('input', validateReleaseLink);
     fileInput.addEventListener('change', async () => {
-      fileValid = true;
+      const checkId = ++validationId;
       const file = fileInput.files?.[0];
+      fileValid = !file; fileCheckPending = !!file;
+      releaseInput.required = !!file && file.size > attachmentLimit;
+      $('#release-link-requirement').textContent = releaseInput.required ? 'Required for this ZIP' : 'For the large-guide route';
       if (!file) {
-        fileStatus.textContent = 'This only checks the file on your device. You’ll attach it on GitHub next.';
+        fileStatus.textContent = 'This checks the file on your device. Upload it on GitHub using the route below.';
         fileStatus.style.color = '';
         return;
       }
+      fileStatus.textContent = 'Checking the ZIP header and size…';
       let problem = '';
       if (!/\.zip$/i.test(file.name)) problem = 'Please choose a ZIP archive.';
-      else if (file.size > maxFileSize) problem = 'This ZIP is over 25 MB. Reduce its size before uploading to GitHub.';
+      else if (file.size > maxFileSize) problem = 'This ZIP is over 250 MB. Discuss packaging with the curator before submitting it.';
       else if (!file.size) problem = 'This file is empty. Choose a complete ZIP archive.';
       else {
         try {
@@ -343,21 +368,27 @@
           if (signature[0] !== 0x50 || signature[1] !== 0x4b || ![3, 5, 7].includes(signature[2])) problem = 'This file does not look like a ZIP archive. Please check the file.';
         } catch (_) { problem = 'This file could not be read. Please select it again.'; }
       }
-      fileValid = !problem;
-      fileStatus.textContent = problem || `${file.name} · ${formatSize(file.size)} · Ready to attach on GitHub. No file has been uploaded.`;
+      if (checkId !== validationId) return;
+      fileCheckPending = false; fileValid = !problem;
+      const route = file.size > attachmentLimit
+        ? 'Use a public GitHub Release and paste its ZIP link below. No file has been uploaded.'
+        : 'Ready to attach to the GitHub issue. You can also use a Release link. No file has been uploaded.';
+      fileStatus.textContent = problem || `${file.name} · ${formatSize(file.size)} · ${route}`;
       fileStatus.style.color = problem ? 'var(--danger)' : 'var(--mint)';
+      if (!problem && file.size > attachmentLimit) $('#large-guide-help').open = true;
     });
 
     form.addEventListener('submit', event => {
       event.preventDefault();
       const error = $('#submit-error');
       error.hidden = true;
-      if (!fileValid) {
-        error.textContent = 'Please fix the ZIP file issue above, or clear the optional file selection and choose your ZIP on GitHub.';
+      if (fileCheckPending || !fileValid) {
+        error.textContent = fileCheckPending ? 'Please wait for the local ZIP check to finish.' : 'Please fix the ZIP file issue above, or clear the optional file selection before continuing.';
         error.hidden = false;
         fileInput.focus();
         return;
       }
+      validateReleaseLink();
       if (!form.reportValidity()) return;
       if (!$('#game-title').value.trim() || !$('#author').value.trim() || $('#description').value.trim().length < 20) {
         error.textContent = 'Please add a game title, your display name and a description with at least 20 characters of useful detail.';
@@ -368,12 +399,12 @@
       const url = new URL(`${REPO_URL}/issues/new`);
       url.searchParams.set('template', 'submit-guide.yml');
       url.searchParams.set('title', `[Guide] ${$('#game-title').value.trim()}`);
-      for (const id of ['game-title', 'platform', 'author', 'description', 'genre', 'edition']) {
+      for (const id of ['game-title', 'platform', 'author', 'description', 'genre', 'edition', 'release-url']) {
         const value = $(`#${id}`).value.trim();
         if (value) url.searchParams.set(id, value);
       }
-      // Files cannot be carried in a URL. The next page provides GitHub’s real
-      // authenticated upload control and final submission action.
+      // Only metadata and a public download link travel to the issue form.
+      // Contributors attach small ZIPs or supply a published Release ZIP link.
       location.assign(url.href);
     });
   }

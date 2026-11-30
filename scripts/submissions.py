@@ -27,18 +27,29 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+from release_assets import ReleaseAPI, ReleaseError, stage_archive, publish_release
+
 REPOSITORY = "copperfieldmedia/Retro-Atlas"
 OWNER = "copperfieldmedia"
-MAX_ZIP = 25_000_000
-MAX_HTML = 96 * 1024 * 1024
-MAX_TOTAL = 100 * 1024 * 1024
+MAX_ZIP = 250_000_000
+MAX_HTML = 384 * 1024 * 1024
+MAX_TOTAL = 400 * 1024 * 1024
 MAX_COVER = 5 * 1024 * 1024
 MAX_RATIO = 250
-# Conservative allowance for the six original companions, their offline ZIPs,
-# and the library UI. Reassess this when replacing/adding original content.
+# Entries without archive metadata predate release-backed community downloads.
+LEGACY_MAX_HTML = 96 * 1024 * 1024
+LEGACY_MAX_ZIP = 25_000_000
+# Conservative allowance for the six original browser companions and library
+# UI. Offline ZIPs are served from owned Releases, outside the Pages build.
+# Reassess this when replacing/adding original content.
 # Keep 5 MB below build_site.py's 950 MB guard for catalogue/metadata growth.
-BASE_COLLECTION_BYTES = 670_000_000
+BASE_COLLECTION_BYTES = 350_000_000
 MAX_APPROVAL_SITE_BYTES = 945_000_000
+RELEASE_PATH = re.compile(
+    r"/[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9][A-Za-z0-9._-]{0,99}"
+    r"/releases/download/[A-Za-z0-9][A-Za-z0-9._-]{0,119}"
+    r"/[A-Za-z0-9][A-Za-z0-9._-]{0,160}\.zip", re.IGNORECASE,
+)
 REPORT_MARKER = "<!-- retro-atlas-submission-review:v1 -->"
 STATE_LABELS = {"pending", "approved", "rejected", "changes-requested"}
 LABELS = {
@@ -57,6 +68,7 @@ HEADINGS = {
     "Edition": "edition",
     "Guide ZIP": "upload",
     "Attachment fallback": "fallback",
+    "Large guide ZIP link": "release",
     "Content and permissions": "confirmations",
 }
 PLATFORMS = {
@@ -131,35 +143,48 @@ def parse_submission(body: str) -> Submission:
     for statement in CONFIRMATIONS:
         if not re.search(r"^\s*- \[[xX]\] " + re.escape(statement) + r"\s*$", confirmations, re.MULTILINE):
             raise SubmissionError("Please tick all three content and permissions confirmations.")
-    attachment_text = sections.get("upload", "") + "\n" + sections.get("fallback", "")
+    attachment_text = "\n".join(sections.get(field, "") for field in ("upload", "fallback", "release"))
     urls = re.findall(r"https://[^\s<>\]\)\"']+", attachment_text)
     urls = list(dict.fromkeys(urls))
     if len(urls) != 1:
-        raise SubmissionError("Attach exactly one ZIP to the Guide ZIP field or Attachment fallback.")
+        raise SubmissionError("Provide exactly one ZIP: an issue attachment or a direct GitHub Release ZIP link.")
     validate_attachment_url(urls[0])
     return Submission(metadata, urls[0])
 
 
 def validate_attachment_url(url: str) -> None:
-    parsed = urllib.parse.urlsplit(url)
+    """Accept an issue upload or a concrete public GitHub Release ZIP asset."""
+    try:
+        parsed = urllib.parse.urlsplit(url)
+    except ValueError as exc:
+        raise SubmissionError("The ZIP link is not a valid GitHub URL.") from exc
     if (parsed.scheme != "https" or parsed.netloc != "github.com" or
             parsed.query or parsed.fragment or parsed.username or parsed.password):
-        raise SubmissionError("Upload the ZIP to this GitHub issue; external download links are not accepted.")
-    if not re.fullmatch(r"/user-attachments/files/[0-9]+/[A-Za-z0-9][A-Za-z0-9._-]{0,160}\.zip", parsed.path, re.IGNORECASE):
-        raise SubmissionError("The ZIP must be a GitHub issue attachment with a .zip filename.")
+        raise SubmissionError("Use a GitHub issue attachment or a direct HTTPS GitHub Release ZIP link, without query strings or fragments.")
+    if re.fullmatch(r"/user-attachments/files/[0-9]+/[A-Za-z0-9][A-Za-z0-9._-]{0,160}\.zip", parsed.path, re.IGNORECASE):
+        return
+    if (RELEASE_PATH.fullmatch(parsed.path) and
+            all(".." not in part for part in parsed.path.split("/")) and
+            parsed.path.split("/")[5].lower() != "latest"):
+        return
+    raise SubmissionError("The ZIP must be a GitHub issue attachment or a versioned Release asset such as https://github.com/your-name/your-guide/releases/download/v1.0/guide.zip. Use simple names without spaces, encoded characters or '..'; latest-release links are not accepted.")
 
 
 def validate_download_destination(url: str) -> None:
-    parsed = urllib.parse.urlsplit(url)
-    if parsed.scheme != "https" or parsed.username or parsed.password or parsed.port not in {None, 443}:
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        port = parsed.port
+    except ValueError as exc:
+        raise SubmissionError("The ZIP redirected to an unsupported destination.") from exc
+    if parsed.scheme != "https" or parsed.username or parsed.password or parsed.fragment or port not in {None, 443}:
         raise SubmissionError("The attachment redirected to an unsupported destination.")
     host = parsed.hostname or ""
-    allowed = host in {"github.com", "objects.githubusercontent.com", "user-images.githubusercontent.com"}
-    allowed = allowed or bool(re.fullmatch(r"github-production-(?:repository-file|user-asset)-[a-z0-9]+\.s3\.amazonaws\.com", host))
+    allowed = host in {"github.com", "objects.githubusercontent.com", "user-images.githubusercontent.com", "release-assets.githubusercontent.com"}
+    allowed = allowed or bool(re.fullmatch(r"github-production-(?:repository-file|user-asset|release-asset)-[a-z0-9]+\.s3\.amazonaws\.com", host))
     if not allowed:
         raise SubmissionError("The attachment redirected outside GitHub's file storage.")
-    if host == "github.com" and not parsed.path.startswith("/user-attachments/"):
-        raise SubmissionError("The attachment redirected to an unsupported GitHub path.")
+    if host == "github.com":
+        validate_attachment_url(url)
 
 
 class AttachmentRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -178,11 +203,11 @@ def download_attachment(url: str) -> bytes:
     # No GitHub API token is ever sent to an attachment or redirect target.
     started = time.monotonic()
     try:
-        with opener.open(request, timeout=20) as response:
+        with opener.open(request, timeout=30) as response:
             validate_download_destination(response.url)
             length = response.headers.get("Content-Length")
             if length and int(length) > MAX_ZIP:
-                raise SubmissionError("The compressed ZIP is larger than 25 MB.")
+                raise SubmissionError("The compressed ZIP is larger than 250 MB.")
             chunks, size = [], 0
             while True:
                 chunk = response.read(min(128 * 1024, MAX_ZIP + 1 - size))
@@ -191,14 +216,14 @@ def download_attachment(url: str) -> bytes:
                 chunks.append(chunk)
                 size += len(chunk)
                 if size > MAX_ZIP:
-                    raise SubmissionError("The compressed ZIP is larger than 25 MB.")
-                if time.monotonic() - started > 90:
+                    raise SubmissionError("The compressed ZIP is larger than 250 MB.")
+                if time.monotonic() - started > 300:
                     raise SubmissionError("The ZIP download timed out. Please try again later.")
             return b"".join(chunks)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         if isinstance(exc, SubmissionError):
             raise
-        raise SubmissionError("GitHub could not download the ZIP. Check the attachment and resubmit.") from exc
+        raise SubmissionError("GitHub could not download the ZIP. Check that its attachment or Release asset is public and resubmit.") from exc
 
 
 def validate_cover(data: bytes, suffix: str) -> None:
@@ -222,7 +247,7 @@ def validate_cover(data: bytes, suffix: str) -> None:
 
 def inspect_zip(archive: bytes) -> Package:
     if not archive or len(archive) > MAX_ZIP:
-        raise SubmissionError("Upload a non-empty ZIP no larger than 25 MB.")
+        raise SubmissionError("Provide a non-empty ZIP no larger than 250 MB.")
     try:
         with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
             entries = zipped.infolist()
@@ -248,7 +273,7 @@ def inspect_zip(archive: bytes) -> Package:
                     raise SubmissionError("Use a standard ZIP with store or deflate compression.")
                 total += entry.file_size
                 if total > MAX_TOTAL or entry.file_size > MAX_HTML:
-                    raise SubmissionError("The expanded ZIP is too large: HTML limit 96 MiB, total limit 100 MiB.")
+                    raise SubmissionError("The expanded ZIP is too large: HTML limit 384 MiB, total limit 400 MiB.")
                 if entry.file_size > max(1, entry.compress_size) * MAX_RATIO:
                     raise SubmissionError("The ZIP's compression ratio is unusually high.")
                 suffix = Path(name).suffix.casefold()
@@ -271,7 +296,7 @@ def inspect_zip(archive: bytes) -> Package:
                     cover = zipped.read(entry)
                     cover_suffix = suffix
                     validate_cover(cover, suffix)
-                elif key in {"readme.md", "readme.txt", "credits.txt", "credits.md"}:
+                elif key in {"readme.md", "readme.txt", "read_me.md", "read_me.txt", "credits.txt", "credits.md"}:
                     text_files += 1
                     if text_files > 2:
                         raise SubmissionError("Include at most two README/credits text files.")
@@ -326,30 +351,14 @@ def authorize_comment(event: dict, current_comment: dict) -> tuple[str, str | No
     raise SubmissionError("Use the exact approval command shown in the review report, /decline, or /changes-requested.")
 
 
-class GitHub:
-    def __init__(self, token: str):
-        if not token:
-            raise SubmissionError("The workflow's GitHub token is unavailable.")
-        self.token = token
-
+class GitHub(ReleaseAPI):
     def request(self, method: str, suffix: str, data=None, missing_ok=False):
-        if not suffix.startswith("/") or ".." in suffix:
-            raise SubmissionError("Invalid GitHub API path.")
-        url = "https://api.github.com/repos/" + REPOSITORY + suffix
-        payload = None if data is None else json.dumps(data, ensure_ascii=False).encode("utf-8")
-        request = urllib.request.Request(url, data=payload, method=method, headers={
-            "Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json",
-            "User-Agent": "RetroAtlasSubmissionReview/1.0",
-        })
+        # Preserve the submission workflow's user-readable error path while
+        # sharing the authenticated repository/release client.
         try:
-            with urllib.request.urlopen(request, timeout=90) as response:
-                body = response.read()
-                return json.loads(body) if body else None
-        except urllib.error.HTTPError as exc:
-            if missing_ok and exc.code == 404:
-                return None
-            raise SubmissionError(f"GitHub API operation failed ({exc.code}). Check workflow permissions and retry.") from exc
+            return super().request(method, suffix, data, missing_ok=missing_ok)
+        except ReleaseError as exc:
+            raise SubmissionError(str(exc)) from exc
 
     def ensure_labels(self):
         for name, (colour, description) in LABELS.items():
@@ -405,7 +414,7 @@ def load_catalogue(api: GitHub, head: str) -> dict:
     return catalogue
 
 
-def catalogue_entry(number: int, submission: Submission, package: Package) -> dict:
+def catalogue_entry(number: int, submission: Submission, package: Package, archive: dict) -> dict:
     return {
         "id": f"community-{number}",
         "title": submission.metadata["title"],
@@ -416,7 +425,9 @@ def catalogue_entry(number: int, submission: Submission, package: Package) -> di
         "author": submission.metadata["author"],
         "cover": (f"guides/community/{number}/cover{package.cover_suffix}" if package.cover else "assets/community-cover.svg"),
         "entry": f"guides/community/{number}/guide.txt",
-        "download": f"downloads/community/{number}.zip",
+        "download": archive["url"],
+        "archive": dict(archive),
+        "htmlSha256": hashlib.sha256(package.html).hexdigest(),
         "edition": submission.metadata["edition"],
         "features": ["Interactive guide", "Offline download"],
         "sizeBytes": len(package.archive),
@@ -442,11 +453,24 @@ def check_publication_capacity(catalogue: dict, package: Package) -> int:
             continue
         # Older community entries may predate these explicit accounting fields.
         # Reserve the full permitted size rather than assuming missing means 0.
-        projected += recorded_size(guide, "hostedBytes", MAX_HTML)
-        projected += recorded_size(guide, "sizeBytes", MAX_ZIP)
+        archived = guide.get("archive")
+        if archived is not None:
+            if (not isinstance(archived, dict) or archived.get("url") != guide.get("download") or
+                    not isinstance(archived.get("url"), str) or
+                    not archived["url"].startswith(f"https://github.com/{REPOSITORY}/releases/download/") or
+                    not isinstance(archived.get("sha256"), str) or
+                    not re.fullmatch(r"[a-f0-9]{64}", archived["sha256"]) or
+                    type(archived.get("sizeBytes")) is not int or archived["sizeBytes"] <= 0):
+                raise SubmissionError("An existing guide has invalid archive metadata. Correct the catalogue before publishing another submission.")
+            validate_attachment_url(archived["url"])
+            projected += recorded_size(guide, "hostedBytes", MAX_HTML)
+        else:
+            # Legacy community editions kept their ZIP inside the Pages site.
+            projected += recorded_size(guide, "hostedBytes", LEGACY_MAX_HTML)
+            projected += recorded_size(guide, "sizeBytes", LEGACY_MAX_ZIP)
         default_cover = 0 if guide.get("cover") == "assets/community-cover.svg" else MAX_COVER
         projected += recorded_size(guide, "coverBytes", default_cover)
-    projected += len(package.html) + len(package.archive) + (len(package.cover) if package.cover else 0)
+    projected += len(package.html) + (len(package.cover) if package.cover else 0)
     if projected > MAX_APPROVAL_SITE_BYTES:
         raise SubmissionError(
             f"This package would exceed the library's hosting capacity (conservative estimate {projected / 1_000_000:.1f} MB; "
@@ -474,10 +498,20 @@ def publish(api: GitHub, number: int, submission: Submission, package: Package, 
     if any(guide.get("id") == f"community-{number}" for guide in catalogue["guides"]):
         raise SubmissionError("This submission is already published. Submit a new issue for a revised edition.")
     check_publication_capacity(catalogue, package)
-    catalogue["guides"].append(catalogue_entry(number, submission, package))
+    # Releases hold exact, immutable-by-convention packages outside Git's file
+    # size limit. The builder verifies this archive and emits its inert HTML.
+    # A changed issue can leave a staged draft but cannot enter the catalogue.
+    try:
+        staged = stage_archive(
+            api, tag=f"community-{number}-{expected}", name="guide.zip",
+            data=package.archive, title=f"Community guide #{number}: {submission.metadata['title']}",
+            body=f"Owner-approved Retro Atlas submission #{number}.\n\nReview fingerprint: `{expected}`.\n",
+        )
+    except ReleaseError as exc:
+        raise SubmissionError(str(exc)) from exc
+    require_current_submission(api, number, submission)
+    catalogue["guides"].append(catalogue_entry(number, submission, package, staged["archive"]))
     files = {
-        f"site/guides/community/{number}/guide.txt": package.html,
-        f"site/downloads/community/{number}.zip": package.archive,
         "site/data/guides.json": (json.dumps(catalogue, indent=2, ensure_ascii=False) + "\n").encode("utf-8"),
     }
     if package.cover:
@@ -491,9 +525,15 @@ def publish(api: GitHub, number: int, submission: Submission, package: Package, 
         "message": f"Publish owner-approved community guide #{number}\n\nReview fingerprint: {expected}",
         "tree": tree["sha"], "parents": [head],
     })
-    # Large HTML/blob uploads can take minutes. Revalidate after those uploads,
-    # immediately before making the new commit visible on the publishing branch.
-    # Unreferenced Git objects from a cancelled approval do not reach Pages.
+    # Revalidate after staging and metadata writes, before exposing the release.
+    # Unreferenced Git objects and an unpublished draft never reach Pages.
+    require_current_submission(api, number, submission)
+    try:
+        publish_release(api, staged["release_id"])
+    except ReleaseError as exc:
+        raise SubmissionError(str(exc)) from exc
+    # A source issue can change while GitHub publishes the release. It may then
+    # retain a mirror of already-public reviewed bytes, but no catalogue entry.
     require_current_submission(api, number, submission)
     # force=false rejects a concurrent branch advance; no existing work is lost.
     api.request("PATCH", "/git/refs/heads/main", {"sha": new_commit["sha"], "force": False})
@@ -593,7 +633,7 @@ def main():
             number = event.get("issue", {}).get("number")
             if isinstance(number, int) and event.get("comment", {}).get("user", {}).get("login") == OWNER:
                 try:
-                    api.comment(number, "The moderation action was not completed: " + str(exc) + "\n\nNothing new has been published by this attempt.")
+                    api.comment(number, "The moderation action was not completed: " + str(exc) + "\n\nNo new guide was confirmed added to the website catalogue by this attempt.")
                 except SubmissionError:
                     pass
         raise
@@ -602,6 +642,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (SubmissionError, KeyError, json.JSONDecodeError) as error:
+    except (SubmissionError, ReleaseError, KeyError, json.JSONDecodeError) as error:
         print("Submission workflow stopped: " + str(error), file=sys.stderr)
         sys.exit(1)

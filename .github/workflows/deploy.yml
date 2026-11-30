@@ -28,16 +28,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.ref || 'main' }}
           persist-credentials: false
-      - name: Check submission boundaries
-        run: python3 -m unittest discover -s scripts -p 'test_submissions*.py' -v
+      - name: Check submission and archive boundaries
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Build catalogue, companions and offline editions
-        run: python3 scripts/build_site.py
+        run: python3 scripts/build_site.py --publish-downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload the complete site

@@ -2,17 +2,31 @@
 """Offline regression tests for security boundaries in community publishing."""
 import base64
 import copy
+import hashlib
 import io
 import json
 import stat
 import struct
 import unittest
+from unittest import mock
 import zipfile
 
 import submissions as s
 
 HTML = b'<!doctype html><html lang="en"><head><title>Example</title></head><body><h1>A complete guide</h1></body></html>'
 URL = "https://github.com/user-attachments/files/1234567/example-guide.zip"
+RELEASE_URL = "https://github.com/contributor/example-guide/releases/download/v1.0/example-guide.zip"
+
+
+def archive_record(data, tag="community-8-v1", name="guide.zip"):
+    return {
+        "url": f"https://github.com/{s.REPOSITORY}/releases/download/{tag}/{name}",
+        "sha256": hashlib.sha256(data).hexdigest(), "sizeBytes": len(data),
+    }
+
+
+def fake_stage_archive(api, *, tag, name, data, title, body=""):
+    return {"release_id": 123, "draft": True, "archive": archive_record(data, tag, name)}
 
 
 def body(**updates):
@@ -49,6 +63,29 @@ def approval_event(command=None):
     }
 
 
+class PublicationAPI:
+    """A small repository fake for publication ordering and race regressions."""
+    def __init__(self):
+        self.calls = []
+        self.changed = False
+
+    def request(self, method, path, data=None, **kwargs):
+        self.calls.append((method, path, data))
+        if path == "/issues/8":
+            return {"state": "open", "body": body(**{"Game title": "Changed edition"}) if self.changed else body()}
+        if path == "/git/ref/heads/main":
+            return {"object": {"sha": "parent"}}
+        if path == "/git/commits/parent":
+            return {"tree": {"sha": "base-tree"}}
+        if path.startswith("/contents/"):
+            return {"encoding": "base64", "content": base64.b64encode(b'{"version":1,"guides":[]}').decode()}
+        if path in {"/git/blobs", "/git/trees", "/git/commits"}:
+            return {"sha": "new-object"}
+        if path == "/git/refs/heads/main":
+            return {"object": {"sha": data["sha"]}}
+        raise AssertionError(path)
+
+
 class FormTests(unittest.TestCase):
     def test_valid_upload_and_fallback(self):
         parsed = s.parse_submission(body())
@@ -56,6 +93,12 @@ class FormTests(unittest.TestCase):
         self.assertEqual(parsed.url, URL)
         fallback = body(**{"Guide ZIP": "_No response_", "Attachment fallback": URL})
         self.assertEqual(s.parse_submission(fallback).url, URL)
+
+    def test_large_release_link_and_one_source_rule(self):
+        release_body = body(**{"Guide ZIP": "_No response_", "Large guide ZIP link": RELEASE_URL})
+        self.assertEqual(s.parse_submission(release_body).url, RELEASE_URL)
+        with self.assertRaisesRegex(s.SubmissionError, "exactly one"):
+            s.parse_submission(body(**{"Large guide ZIP link": RELEASE_URL}))
 
     def test_api_submission_cannot_skip_confirmations(self):
         with self.assertRaisesRegex(s.SubmissionError, "tick all three"):
@@ -75,41 +118,78 @@ class FormTests(unittest.TestCase):
     def test_no_url_or_shell_interpretation_in_metadata(self):
         malicious = '$(echo nope) `code` <img onerror="bad()">'
         parsed = s.parse_submission(body(**{"Game title": malicious}))
-        result = s.catalogue_entry(8, parsed, s.inspect_zip(zipped()))
+        package = s.inspect_zip(zipped())
+        result = s.catalogue_entry(8, parsed, package, archive_record(package.archive))
         self.assertEqual(json.loads(json.dumps(result))["title"], malicious)
         self.assertEqual(result["entry"], "guides/community/8/guide.txt")
 
 
 class DownloadTests(unittest.TestCase):
-    def test_only_exact_github_attachments_are_initial_urls(self):
+    def test_only_exact_github_attachments_or_versioned_releases_are_initial_urls(self):
         s.validate_attachment_url(URL)
+        s.validate_attachment_url(RELEASE_URL)
+        s.validate_attachment_url(RELEASE_URL.replace("example-guide.zip", "Example_Guide.ZIP"))
         invalid = [
             "http://github.com/user-attachments/files/1/x.zip", "https://evil.com/x.zip",
+            "https://[broken",
             "https://github.com.evil.com/user-attachments/files/1/x.zip",
             "https://github.com@evil.com/user-attachments/files/1/x.zip",
             "https://github.com:443/user-attachments/files/1/x.zip",
             "https://github.com/user-attachments/files/1/../../x.zip",
             "https://github.com/user-attachments/files/1/%2e%2e.zip",
             URL + "?redirect=http://127.0.0.1", URL + "#fragment",
-            "https://github.com/owner/repo/releases/download/v1/x.zip",
+            "https://github.com/owner/repo/releases/latest/download/x.zip",
+            "https://github.com/owner/repo/releases/download/latest/x.zip",
+            "https://github.com/owner/repo/releases/download/../x.zip",
+            "https://github.com/owner/repo/releases/download/v1%2Fstable/x.zip",
+            "https://github.com/owner/repo/releases/download/v1/a%20guide.zip",
+            "https://github.com/owner/repo/releases/download/v1/a.zip/more.zip",
+            "https://github.com/owner/repo/releases/download/v1/setup.exe",
+            RELEASE_URL + "?download=1", RELEASE_URL + "#asset",
         ]
         for url in invalid:
             with self.subTest(url=url), self.assertRaises(s.SubmissionError):
                 s.validate_attachment_url(url)
 
     def test_redirect_allowlist(self):
-        for url in [URL, "https://objects.githubusercontent.com/github-production-repository-file-abc/asset?sig=x", "https://github-production-repository-file-5c1aeb.s3.amazonaws.com/path?signature=x"]:
+        for url in [URL, RELEASE_URL, "https://objects.githubusercontent.com/github-production-repository-file-abc/asset?sig=x", "https://github-production-repository-file-5c1aeb.s3.amazonaws.com/path?signature=x", "https://release-assets.githubusercontent.com/github-production-release-asset/asset?signature=x", "https://github-production-release-asset-2e65be.s3.amazonaws.com/path?signature=x"]:
             s.validate_download_destination(url)
         invalid = [
             "http://objects.githubusercontent.com/a", "https://127.0.0.1/a",
+            "https://[broken",
             "https://169.254.169.254/latest/meta-data", "https://objects.githubusercontent.com.evil.com/a",
             "https://github-production-repository-file-abc.s3.amazonaws.com.evil.com/a",
             "https://random-bucket.s3.amazonaws.com/a", "https://github.com/login",
             "https://token@objects.githubusercontent.com/a", "https://objects.githubusercontent.com:444/a",
+            "https://release-assets.githubusercontent.com.evil.com/a",
+            "https://raw.githubusercontent.com/owner/repo/main/guide.zip",
+            "https://objects.githubusercontent.com:invalid/a",
         ]
         for url in invalid:
             with self.subTest(url=url), self.assertRaises(s.SubmissionError):
                 s.validate_download_destination(url)
+
+    def test_download_limits_streamed_and_declared_bytes_without_sending_credentials(self):
+        class Response(io.BytesIO):
+            url = "https://release-assets.githubusercontent.com/asset?signature=x"
+            def __init__(self, data, headers):
+                super().__init__(data)
+                self.headers = headers
+
+        with mock.patch.object(s, "MAX_ZIP", 5):
+            for data, headers, accepted in [(b"abcde", {"Content-Length": "5"}, True),
+                                            (b"abcdef", {}, False),
+                                            (b"x", {"Content-Length": "6"}, False)]:
+                opener = mock.Mock()
+                opener.open.return_value = Response(data, headers)
+                with mock.patch.object(s.urllib.request, "build_opener", return_value=opener):
+                    if accepted:
+                        self.assertEqual(s.download_attachment(RELEASE_URL), data)
+                    else:
+                        with self.assertRaisesRegex(s.SubmissionError, "250 MB"):
+                            s.download_attachment(RELEASE_URL)
+                request = opener.open.call_args.args[0]
+                self.assertIsNone(request.get_header("Authorization"))
 
 
 class ArchiveTests(unittest.TestCase):
@@ -118,6 +198,7 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(package.html, HTML)
         self.assertEqual(package.html_name, "example.html")
         self.assertIsNone(package.cover)
+        self.assertEqual(s.inspect_zip(zipped([("example.html", HTML), ("READ_ME.txt", b"Credits")])).html, HTML)
 
     def test_paths_and_malformed_names(self):
         for name in ["../index.html", "/index.html", "folder/index.html", "folder\\index.html", ".index.html", "index..html", "index.html.", "C:index.html", "index.html\x00.exe"]:
@@ -146,8 +227,24 @@ class ArchiveTests(unittest.TestCase):
     def test_compression_bomb_and_limit(self):
         with self.assertRaisesRegex(s.SubmissionError, "compression ratio"):
             s.inspect_zip(zipped([("index.html", HTML + b"A" * 1_000_000)]))
-        with self.assertRaises(s.SubmissionError):
-            s.inspect_zip(b"x" * (s.MAX_ZIP + 1))
+        with mock.patch.object(s, "MAX_ZIP", 1024), self.assertRaises(s.SubmissionError):
+            s.inspect_zip(b"x" * 1025)
+
+    def test_archive_over_previous_25mb_limit_is_accepted(self):
+        content = HTML + b" " * (26_000_000 - len(HTML))
+        archive = zipped([("large-guide.html", content)], zipfile.ZIP_STORED)
+        self.assertGreater(len(archive), 25_000_000)
+        self.assertEqual(s.inspect_zip(archive).html, content)
+
+    def test_compressed_html_and_expanded_boundaries_are_inclusive(self):
+        archive = zipped()
+        self.assertEqual((s.MAX_ZIP, s.MAX_HTML, s.MAX_TOTAL),
+                         (250_000_000, 384 * 1024 * 1024, 400 * 1024 * 1024))
+        for field, limit in [("MAX_ZIP", len(archive)), ("MAX_HTML", len(HTML)), ("MAX_TOTAL", len(HTML))]:
+            with self.subTest(field=field), mock.patch.object(s, field, limit):
+                self.assertEqual(s.inspect_zip(archive).html, HTML)
+            with self.subTest(field=field), mock.patch.object(s, field, limit - 1), self.assertRaises(s.SubmissionError):
+                s.inspect_zip(archive)
 
     def test_corruption_and_encoding(self):
         for data in [b"Not a ZIP", zipped([("index.html", b"\xff\xfe<html>bad</html>")]), zipped([("index.html", b"no html")])]:
@@ -263,10 +360,14 @@ class ApprovalTests(unittest.TestCase):
                     return {"object": {"sha": data["sha"]}}
                 raise AssertionError(path)
 
-        self.assertEqual(s.publish(FakeGitHub(), 8, submission, package, s.fingerprint(submission, package.archive)), "published-commit")
+        with mock.patch.object(s, "stage_archive", side_effect=fake_stage_archive) as stage, mock.patch.object(s, "publish_release") as publish_release:
+            self.assertEqual(s.publish(FakeGitHub(), 8, submission, package, s.fingerprint(submission, package.archive)), "published-commit")
+        self.assertEqual(stage.call_args.kwargs["tag"], "community-8-" + s.fingerprint(submission, package.archive))
+        self.assertEqual(stage.call_args.kwargs["data"], package.archive)
+        publish_release.assert_called_once()
         tree = next(data for method, path, data in calls if path == "/git/trees")
         paths = [item["path"] for item in tree["tree"]]
-        self.assertIn("site/guides/community/8/guide.txt", paths)
+        self.assertEqual(paths, ["site/data/guides.json"])
         self.assertFalse(any(path.endswith(".html") for path in paths))
         blobs = [base64.b64decode(data["content"]) for method, path, data in calls if path == "/git/blobs"]
         catalogue = json.loads(blobs[-1])
@@ -274,6 +375,11 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(catalogue["guides"][1]["id"], "community-8")
         self.assertEqual(catalogue["guides"][1]["hostedBytes"], len(package.html))
         self.assertEqual(catalogue["guides"][1]["coverBytes"], 0)
+        self.assertEqual(catalogue["guides"][1]["entry"], "guides/community/8/guide.txt")
+        self.assertEqual(catalogue["guides"][1]["archive"]["sha256"], hashlib.sha256(package.archive).hexdigest())
+        self.assertEqual(catalogue["guides"][1]["archive"]["sizeBytes"], len(package.archive))
+        self.assertEqual(catalogue["guides"][1]["download"], catalogue["guides"][1]["archive"]["url"])
+        self.assertEqual(catalogue["guides"][1]["htmlSha256"], hashlib.sha256(package.html).hexdigest())
         patch = next(data for method, path, data in calls if path == "/git/refs/heads/main")
         self.assertFalse(patch["force"])
 
@@ -297,17 +403,51 @@ class ApprovalTests(unittest.TestCase):
                     return {"sha": "new-object"}
                 raise AssertionError("The publishing ref must never be updated after the issue changed")
 
-        with self.assertRaisesRegex(s.SubmissionError, "changed or closed"):
-            s.publish(EditedDuringUpload(), 8, submission, package, s.fingerprint(submission, package.archive))
-        self.assertEqual(calls.count(("GET", "/issues/8")), 2)
+        with mock.patch.object(s, "stage_archive", side_effect=fake_stage_archive), mock.patch.object(s, "publish_release") as publish_release:
+            with self.assertRaisesRegex(s.SubmissionError, "changed or closed"):
+                s.publish(EditedDuringUpload(), 8, submission, package, s.fingerprint(submission, package.archive))
+        self.assertEqual(calls.count(("GET", "/issues/8")), 3)
+        publish_release.assert_not_called()
         self.assertNotIn(("PATCH", "/git/refs/heads/main"), calls)
+
+    def test_issue_edit_during_archive_staging_leaves_draft_unpublished(self):
+        submission, package = s.parse_submission(body()), s.inspect_zip(zipped())
+        api = PublicationAPI()
+        def edit_during_staging(*args, **kwargs):
+            api.changed = True
+            return fake_stage_archive(*args, **kwargs)
+        with mock.patch.object(s, "stage_archive", side_effect=edit_during_staging), mock.patch.object(s, "publish_release") as publish_release:
+            with self.assertRaisesRegex(s.SubmissionError, "changed or closed"):
+                s.publish(api, 8, submission, package, s.fingerprint(submission, package.archive))
+        publish_release.assert_not_called()
+        self.assertTrue(all(method == "GET" for method, _, _ in api.calls))
+
+    def test_issue_edit_during_release_publication_prevents_catalogue_update(self):
+        submission, package = s.parse_submission(body()), s.inspect_zip(zipped())
+        api = PublicationAPI()
+        def edit_during_publication(*args):
+            api.changed = True
+        with mock.patch.object(s, "stage_archive", side_effect=fake_stage_archive), mock.patch.object(s, "publish_release", side_effect=edit_during_publication):
+            with self.assertRaisesRegex(s.SubmissionError, "changed or closed"):
+                s.publish(api, 8, submission, package, s.fingerprint(submission, package.archive))
+        self.assertFalse(any(path == "/git/refs/heads/main" for _, path, _ in api.calls))
+
+    def test_release_errors_are_readable_and_do_not_advance_main(self):
+        submission, package = s.parse_submission(body()), s.inspect_zip(zipped())
+        for failing_helper in ("stage_archive", "publish_release"):
+            api = PublicationAPI()
+            with self.subTest(helper=failing_helper), mock.patch.object(s, "stage_archive", side_effect=fake_stage_archive), mock.patch.object(s, "publish_release"):
+                with mock.patch.object(s, failing_helper, side_effect=s.ReleaseError("Archive verification failed")):
+                    with self.assertRaisesRegex(s.SubmissionError, "Archive verification failed"):
+                        s.publish(api, 8, submission, package, s.fingerprint(submission, package.archive))
+            self.assertFalse(any(path == "/git/refs/heads/main" for _, path, _ in api.calls))
 
     def test_hosting_capacity_is_checked_before_any_blob_or_commit_write(self):
         submission, package = s.parse_submission(body()), s.inspect_zip(zipped())
         calls = []
-        # Three old entries without size metadata use conservative maximums.
+        # Old entries without size metadata use their original permitted maxima.
         remote_catalogue = {"version": 1, "guides": [
-            {"id": f"community-{number}", "community": True} for number in [1, 2, 3]
+            {"id": f"community-{number}", "community": True} for number in [1, 2, 3, 4, 5]
         ]}
 
         class FullGitHub:
@@ -325,17 +465,37 @@ class ApprovalTests(unittest.TestCase):
                     return {"encoding": "base64", "content": base64.b64encode(json.dumps(remote_catalogue).encode()).decode()}
                 raise AssertionError(path)
 
-        with self.assertRaisesRegex(s.SubmissionError, "hosting capacity"):
-            s.publish(FullGitHub(), 8, submission, package, s.fingerprint(submission, package.archive))
+        with mock.patch.object(s, "stage_archive") as stage:
+            with self.assertRaisesRegex(s.SubmissionError, "hosting capacity"):
+                s.publish(FullGitHub(), 8, submission, package, s.fingerprint(submission, package.archive))
+        stage.assert_not_called()
         self.assertEqual(len(calls), 4)
         self.assertTrue(all(method == "GET" for method, _ in calls))
 
     def test_capacity_uses_recorded_sizes_and_conservative_legacy_defaults(self):
         package = s.inspect_zip(zipped())
         recorded = {"version": 1, "guides": [{"id": "community-1", "community": True, "hostedBytes": 100, "sizeBytes": 50, "coverBytes": 25}]}
-        self.assertEqual(s.check_publication_capacity(recorded, package), s.BASE_COLLECTION_BYTES + 175 + len(package.html) + len(package.archive))
+        self.assertEqual(s.check_publication_capacity(recorded, package), s.BASE_COLLECTION_BYTES + 175 + len(package.html))
         legacy = {"version": 1, "guides": [{"id": "community-1", "community": True}]}
-        self.assertEqual(s.check_publication_capacity(legacy, package), s.BASE_COLLECTION_BYTES + s.MAX_HTML + s.MAX_ZIP + s.MAX_COVER + len(package.html) + len(package.archive))
+        self.assertEqual(s.check_publication_capacity(legacy, package), s.BASE_COLLECTION_BYTES + s.LEGACY_MAX_HTML + s.LEGACY_MAX_ZIP + s.MAX_COVER + len(package.html))
+
+    def test_release_downloads_do_not_count_against_pages_capacity(self):
+        package = s.inspect_zip(zipped())
+        archive = archive_record(b"x" * 50, "community-1-v1")
+        catalogue = {"version": 1, "guides": [{
+            "id": "community-1", "community": True, "hostedBytes": 100,
+            "sizeBytes": 50, "coverBytes": 25, "download": archive["url"], "archive": archive,
+        }]}
+        self.assertEqual(s.check_publication_capacity(catalogue, package), s.BASE_COLLECTION_BYTES + 125 + len(package.html))
+
+    def test_invalid_release_metadata_cannot_hide_hosted_bytes(self):
+        package = s.inspect_zip(zipped())
+        archive = archive_record(b"archive")
+        for field, value in [("url", "https://evil.com/guide.zip"), ("sha256", "not-a-hash"), ("sizeBytes", False)]:
+            broken = {**archive, field: value}
+            catalogue = {"version": 1, "guides": [{"id": "community-1", "community": True, "download": broken["url"], "archive": broken}]}
+            with self.subTest(field=field), self.assertRaisesRegex(s.SubmissionError, "invalid archive metadata"):
+                s.check_publication_capacity(catalogue, package)
 
     def test_invalid_capacity_metadata_cannot_reduce_the_estimate(self):
         package = s.inspect_zip(zipped())

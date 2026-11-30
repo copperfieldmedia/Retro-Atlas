@@ -21,13 +21,31 @@ Expect research, implementation and review passes, potentially across several se
 1. Test your exported HTML offline and in the [local guide preview](https://copperfieldmedia.github.io/Retro-Atlas/play.html?preview=1). Select the HTML extracted from your final ZIP; the preview stays on your device.
 2. Open the website's **Submit a guide** page and enter the game, platform, author credit and description.
 3. Continue to GitHub and sign in to your GitHub account. Your details will be prefilled.
-4. Attach your ZIP in **Guide ZIP**, or drag it into **Attachment fallback** if the upload control is unavailable. Wait for the upload to finish.
+4. Share **one ZIP source**: attach a ZIP up to **25 MB** in **Guide ZIP** (or **Attachment fallback**), or provide a direct GitHub Release ZIP link in **Large guide ZIP link** for a package up to **250 MB**. If you supply a Release link, leave the attachment fields empty. The large-file steps are below.
 5. Read and tick the three confirmations, then submit the issue.
 6. Follow the review in that issue. A bot checks the package structure; the owner reviews its content and decides whether to publish it or request changes.
 
 You can also go straight to [the guide submission form](https://github.com/copperfieldmedia/Retro-Atlas/issues/new?template=submit-guide.yml).
 
-**Submissions, author names and uploaded files are public.** Pending guides do not appear in the published guide catalogue, but their issue attachments can be downloaded by others. Do not include an email address, private information or credentials.
+**Submissions, author names and shared files are public.** Pending guides do not appear in the published guide catalogue, but their issue attachments or public Release assets can be downloaded by others. Do not include an email address, private information or credentials.
+
+### Share a ZIP larger than 25 MB
+
+GitHub caps ordinary issue attachments at **25 MB**. Retro Atlas accepts a larger package through a public GitHub Release; a free GitHub account is sufficient, and you do not need write access to this repository.
+
+1. Create a **public repository** in your own GitHub account, or use one you already own. Add a README when creating a new repository so it has a branch to release.
+2. Open that repository’s **Releases** section, choose **Create a new release**, and create a simple version tag such as `v1.0`.
+3. Attach the complete ZIP under the release’s assets and publish the release. Give the asset a simple filename such as `guide.zip`.
+4. Under **Assets**, right-click the ZIP and copy its link address. It should look like `https://github.com/your-name/game-guide/releases/download/v1.0/guide.zip`.
+5. Paste that exact link into **Large guide ZIP link** on the Retro Atlas submission form. Leave **Guide ZIP** and **Attachment fallback** empty.
+
+Use a concrete version tag and filename made from letters, digits, hyphens, underscores or single dots. Spaces, encoded characters, double dots, slash-containing tags and a `latest` tag are not accepted. The ZIP must be publicly downloadable from a published release, not a draft. Ordinary repository pages, generated source-code archives, private assets and other file-hosting services are not accepted.
+
+The website’s optional file picker checks only your local ZIP’s header and size. It does not upload it, attach it to the issue, or verify that it matches the Release link. Upload the same final ZIP yourself before submitting. A smaller ZIP can also use the Release route.
+
+After your guide is approved, Retro Atlas copies the exact reviewed ZIP into its own GitHub Release. The catalogue and offline download use this verified copy, so later changes to your repository cannot silently change the published guide.
+
+See GitHub’s [attachment limits](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) and [release creation instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
 
 ## Package format
 
@@ -37,9 +55,11 @@ Upload a normal `.zip` containing one complete, self-contained UTF-8 HTML guide 
 | --- | --- |
 | `index.html` or another simple `.html`/`.htm` filename | Required; exactly one HTML document |
 | `cover.png`, `cover.jpg`, `cover.jpeg` or `cover.webp` | Optional; one image, up to 5 MiB (5,242,880 bytes) |
-| `README.md`, `README.txt`, `credits.md` or `credits.txt` | Optional; up to two text files, under 100 KB each |
+| `README.md`, `README.txt`, `READ_ME.md`, `READ_ME.txt`, `credits.md` or `credits.txt` | Optional; up to two text files, under 100 KB each |
 
-Keep the archive under **25 MB compressed**. The HTML can expand to **96 MiB**, and all expanded files together must stay under **100 MiB**. Do not use folders, symbolic links, password protection or unusually high compression. A large guide that exceeds these limits needs a separately agreed packaging approach; posting an external file-hosting link will not bypass the limits.
+The maximum archive size is **250 MB compressed (250,000,000 bytes)**. The HTML can expand to **384 MiB (402,653,184 bytes)**, and all expanded files together may be up to **400 MiB (419,430,400 bytes)**. GitHub issue attachments remain limited to **25 MB**; use the Release route above for larger packages. Do not use folders, symbolic links, password protection or unusually high compression.
+
+If a guide exceeds the 250 MB package limit, discuss its packaging with the curator before submitting. Keep its useful maps, audio and content intact while agreeing a suitable approach.
 
 The whole library also has a hosting-capacity limit. If there is not enough room for a valid package, approval pauses before publication so the curator can arrange space without removing useful content from your guide.
 
@@ -59,7 +79,7 @@ Do not include game ROMs, installers, executable downloads, advertisements, trac
 
 The automated report is a package check, not an editorial endorsement or a guarantee of script safety. It does not run the guide. The owner also checks accuracy, usefulness, presentation and permissions.
 
-If changes are requested, edit the original issue and replace its ZIP attachment. The report updates automatically. A new package or changed catalogue detail creates a new review fingerprint, so an older approval cannot publish a changed submission.
+If changes are requested, edit the original issue and replace its ZIP attachment or Release link. For a Release update, publish a new version tag and link to that ZIP. Saving the issue triggers another check. A new package, link or changed catalogue detail creates a new review fingerprint, so an older approval cannot publish a changed submission.
 
 Published guides retain the supplied author credit. A revised edition should be submitted as a new issue, with its relationship to the earlier edition explained in the description. Submission commands do not silently replace a previously accepted guide.
 

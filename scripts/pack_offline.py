@@ -42,7 +42,12 @@ def pack_guide(site, templates, out, slug):
                 "and import it here when changing copies, websites or browsers. Research links require internet access.\n\n"
                 "Unofficial fan-made guide. Original game assets belong to their respective rights holders. "
                 "See Sources/Credits inside the guide.\n")
-        z.writestr('READ_ME.txt',readme)
+        # Fixed metadata makes identical guide contents produce identical ZIPs,
+        # allowing verified Release assets to be reused on later deployments.
+        info=zipfile.ZipInfo('READ_ME.txt',date_time=(1980,1,1,0,0,0))
+        info.compress_type=zipfile.ZIP_DEFLATED
+        info.external_attr=0o100644 << 16
+        z.writestr(info,readme,compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)
     with zipfile.ZipFile(archive) as z:
         bad=z.testzip()
         if bad:raise ValueError('Corrupt ZIP member: '+bad)

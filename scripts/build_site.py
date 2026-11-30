@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import re
 import shutil
 import tarfile
 import tempfile
@@ -10,9 +12,89 @@ from pathlib import Path, PurePosixPath
 
 from pack_offline import pack_all
 from prepare_content import ORIGINALS
+from release_assets import ReleaseAPI, archive_details, archive_url, owned_archive_url, stage_archive, publish_release
 
 ROOT=Path(__file__).resolve().parent.parent
 MAX_SITE=950_000_000
+
+def materialise_community(destination, catalogue):
+    """Rebuild inert reader files only from owner-held, checksum-pinned ZIPs."""
+    from submissions import MAX_ZIP, download_attachment, inspect_zip
+    for guide in catalogue['guides']:
+        archive=guide.get('archive')
+        if archive is None:
+            continue  # Existing local community entries remain supported.
+        match=re.fullmatch(r'community-([1-9][0-9]*)',str(guide.get('id','')))
+        if not match or guide.get('community') is not True or not isinstance(archive,dict):
+            raise ValueError('Invalid approved community archive metadata')
+        number=match.group(1)
+        url=archive.get('url')
+        if not owned_archive_url(url) or guide.get('download')!=url:
+            raise ValueError('Approved archives must use this repository\'s Releases')
+        if (type(archive.get('sizeBytes')) is not int or not 0<archive['sizeBytes']<=MAX_ZIP or
+                not re.fullmatch(r'[a-f0-9]{64}',str(archive.get('sha256','')))):
+            raise ValueError('Invalid approved archive checksum or size')
+        if guide.get('entry')!=f'guides/community/{number}/guide.txt':
+            raise ValueError('Invalid community reader path')
+        raw=download_attachment(url)
+        if len(raw)!=archive['sizeBytes'] or hashlib.sha256(raw).hexdigest()!=archive['sha256']:
+            raise ValueError('The approved archive checksum or size changed')
+        package=inspect_zip(raw)
+        if (len(package.html)!=guide.get('hostedBytes') or
+                hashlib.sha256(package.html).hexdigest()!=guide.get('htmlSha256')):
+            raise ValueError('The approved HTML checksum or size changed')
+        cover_path=f'guides/community/{number}/cover{package.cover_suffix}' if package.cover else 'assets/community-cover.svg'
+        if guide.get('cover')!=cover_path or guide.get('coverBytes')!=(len(package.cover) if package.cover else 0):
+            raise ValueError('The approved cover metadata changed')
+        target=destination/guide['entry']
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(package.html)
+        if package.cover:
+            (destination/cover_path).write_bytes(package.cover)
+
+def prepare_original_downloads(destination, catalogue, output, publish=False, local=False, cache=None):
+    if cache:
+        output.mkdir(parents=True,exist_ok=True)
+        for slug in ORIGINALS:
+            shutil.copy2(cache/(slug+'.zip'),output/(slug+'.zip'))
+        reports=[{'id':slug,'sizeBytes':(output/(slug+'.zip')).stat().st_size} for slug in sorted(ORIGINALS)]
+    else:
+        reports=pack_all(destination,ROOT/'offline-templates',output)
+    records={}
+    for report in reports:
+        slug=report['id']
+        size,digest=archive_details(output/(slug+'.zip'))
+        records[slug]={'sizeBytes':size,'sha256':digest}
+    collection_hash=hashlib.sha256(json.dumps(records,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    tag='original-companions-'+collection_hash[:24]
+    api=None
+    staged=[]
+    if publish:
+        if os.environ.get('GITHUB_REPOSITORY')!='copperfieldmedia/Retro-Atlas':
+            raise ValueError('Offline publication requires the trusted repository workflow')
+        api=ReleaseAPI(os.environ.get('GITHUB_TOKEN',''))
+    for guide in catalogue['guides']:
+        slug=guide['id']
+        if slug not in records:
+            continue
+        name=slug+'.zip'
+        record=records[slug]
+        guide['sizeBytes']=record['sizeBytes']
+        guide['downloadSha256']=record['sha256']
+        guide['download']='downloads/'+name if local else archive_url(tag,name)
+        if local:
+            shutil.copy2(output/name,destination/'downloads'/name)
+        if api:
+            staged.append(stage_archive(api,tag=tag,name=name,data=output/name,
+                title='Original interactive companions · offline collection',
+                body='Complete self-contained offline editions for the six original Retro Atlas companions. '
+                     'Extract a ZIP and open its HTML file. Artwork, maps, fonts and music are included. '
+                     'The website checks archive SHA-256 digests before linking these downloads.'))
+            print(f'Offline archive verified: {slug} ({record["sizeBytes"]:,} bytes)',flush=True)
+    if api:
+        for release_id in sorted({item['release_id'] for item in staged}):
+            publish_release(api,release_id)
+    return records
 
 def safe_path(value):
     path=PurePosixPath(value)
@@ -64,10 +146,19 @@ def validate_site(destination):
     for guide in catalog['guides']:
         if guide['id'] in ids: raise ValueError('Duplicate guide ID')
         ids.add(guide['id'])
-        for field in ('entry','cover','download'):
+        for field in ('entry','cover'):
             path=safe_path(guide[field])
             if not (destination/path).is_file():
                 raise ValueError(f"Missing {field} for {guide['id']}: {path}")
+        download=guide.get('download','')
+        if owned_archive_url(download):
+            digest=guide.get('downloadSha256') or guide.get('archive',{}).get('sha256')
+            if not re.fullmatch(r'[a-f0-9]{64}',str(digest or '')):
+                raise ValueError('Release downloads require a SHA-256 checksum')
+        else:
+            path=safe_path(download)
+            if not (destination/path).is_file():
+                raise ValueError(f"Missing download for {guide['id']}: {path}")
         if not guide['entry'].endswith('.txt'):
             raise ValueError('All browser guides must have inert .txt entry files')
     for path in (destination/'guides').rglob('*'):
@@ -82,7 +173,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview',action='store_true')
     parser.add_argument('--offline-cache',type=Path)
+    parser.add_argument('--publish-downloads',action='store_true',help='Verify/upload original offline editions to GitHub Releases')
+    parser.add_argument('--local-downloads',action='store_true',help='Include original ZIPs in the local site instead of Release links')
     args=parser.parse_args()
+    if args.publish_downloads and args.local_downloads:
+        parser.error('Choose Release publication or local offline downloads, not both')
     destination=ROOT/'dist'
     if destination.exists():shutil.rmtree(destination)
     # The unpacked originals are a local editing convenience, not tracked source.
@@ -92,16 +187,14 @@ def main():
     unpack_content(destination)
     downloads=destination/'downloads'
     downloads.mkdir(exist_ok=True)
-    if args.preview and args.offline_cache:
-        for slug in ORIGINALS:shutil.copy2(args.offline_cache/(slug+'.zip'),downloads/(slug+'.zip'))
-    else:
-        reports=pack_all(destination,ROOT/'offline-templates',downloads)
-        sizes={entry['id']:entry['sizeBytes'] for entry in reports}
-        path=destination/'data/guides.json'
-        catalogue=json.loads(path.read_text())
-        for guide in catalogue['guides']:
-            if guide['id'] in sizes:guide['sizeBytes']=sizes[guide['id']]
-        path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
+    path=destination/'data/guides.json'
+    catalogue=json.loads(path.read_text())
+    materialise_community(destination,catalogue)
+    with tempfile.TemporaryDirectory(prefix='retro-atlas-offline-') as temporary:
+        prepare_original_downloads(destination,catalogue,Path(temporary),
+            publish=args.publish_downloads,local=args.local_downloads,
+            cache=args.offline_cache if args.preview else None)
+    path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
     (destination/'.nojekyll').touch()
     print(json.dumps(validate_site(destination)))
 

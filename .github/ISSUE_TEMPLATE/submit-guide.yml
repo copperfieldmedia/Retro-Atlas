@@ -1,5 +1,5 @@
 name: Submit an interactive game guide
-description: Upload a complete HTML guide for the Retro Atlas owner to review.
+description: Share a complete HTML guide, up to 250 MB zipped, for the Retro Atlas owner to review.
 title: "[Guide] "
 labels: [guide-submission, pending]
 body:
@@ -8,7 +8,9 @@ body:
       value: |
         Thanks for sharing your knowledge of a classic game.
 
-        Upload a ZIP containing **one self-contained HTML guide** at its root. You may also include `cover.png`, `cover.jpg` or `cover.webp`, and README/credits text. Keep all other artwork, fonts, audio and code embedded in the HTML. The ZIP may be up to **25 MB**; the HTML may expand to **96 MiB**.
+        Upload a ZIP containing **one self-contained HTML guide** at its root. You may also include `cover.png`, `cover.jpg` or `cover.webp`, and README/credits text. Keep all other artwork, fonts, audio and code embedded in the HTML. The ZIP may be up to **250 MB**; the HTML may expand to **384 MiB**, with all expanded files together up to **400 MiB**.
+
+        **Choose one ZIP source:** attach a ZIP up to **25 MB** below, or paste the direct asset link from a published Release in your own public GitHub repository into **Large guide ZIP link**. Larger ZIPs must use the Release route. When using a Release link, leave both attachment fields empty. [How to create a release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
 
         Your submission and attachment are public. They enter the library only when **copperfieldmedia** approves the exact reviewed package. Do not include personal information, credentials, game ROMs, installers or content you cannot share.
   - type: input
@@ -68,7 +70,7 @@ body:
     id: guide-zip
     attributes:
       label: Guide ZIP
-      description: Drop your .zip file here (up to 25 MB). If this upload control is unavailable, use Attachment fallback below.
+      description: For ZIPs up to 25 MB, drop the file here. Use Attachment fallback if this control is unavailable. Leave empty when supplying Large guide ZIP link.
     validations:
       required: false
       accept: ".zip"
@@ -76,8 +78,16 @@ body:
     id: attachment-fallback
     attributes:
       label: Attachment fallback
-      description: Use only if the upload field above does not work. Drag the same ZIP into this text box, wait for the upload to finish, and leave GitHub's attachment link here. Attach one ZIP in total.
+      description: For ZIPs up to 25 MB only. Drag the ZIP here, wait for the upload to finish, and leave GitHub's attachment link. Leave empty if Guide ZIP or Large guide ZIP link is filled.
       placeholder: Drop a ZIP here, or leave empty when Guide ZIP is filled.
+  - type: input
+    id: release-url
+    attributes:
+      label: Large guide ZIP link
+      description: For ZIPs up to 250 MB. Paste a direct ZIP asset URL from a published, public GitHub Release. Use a simple version tag such as v1.0 and filename such as guide.zip; no spaces, encoded characters, double dots or latest tag. Leave both attachment fields empty.
+      placeholder: https://github.com/your-name/game-guide/releases/download/v1.0/guide.zip
+    validations:
+      required: false
   - type: checkboxes
     id: confirmations
     attributes:
