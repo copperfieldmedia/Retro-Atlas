@@ -1,8 +1,8 @@
-/* The source brief stays unchanged. This page only fills its opening fields
-   and appends separate AI readiness and Retro Atlas publishing guidance. */
+/* Preserve the original 12 sections and the new ROM asset workflow in the
+   source brief; personalise the opening fields and add publishing guidance. */
 (() => {
   'use strict';
-  const SOURCE = 'downloads/retro-atlas-ai-guide-brief.txt';
+  const SOURCE = 'downloads/retro-atlas-ai-guide-brief.txt?v=20261201-rom';
   const AI_NOTES = `## Retro Atlas AI readiness — additional working guidance
 
 Retro Atlas recommends the strongest reasoning/coding model available to the contributor, with high or extended thinking where offered, for the initial architecture and full companion. Fast or mini modes can help with small, clearly scoped fixes. This is a practical recommendation, not a universal minimum model or subscription requirement.
@@ -22,14 +22,14 @@ Official capability references checked 2026-11-30:
 `;
   const APPENDIX = `## Retro Atlas submission packaging — additional publishing requirements
 
-The 12 sections above are the original creation brief. Apply the following additional requirements when preparing a contribution for the public Retro Atlas library.
+The 13 sections above are the complete creation brief, including the ROM asset workflow. Apply the following additional requirements when preparing a contribution for the public Retro Atlas library.
 
 - Package one complete self-contained UTF-8 HTML guide at the root of a standard ZIP. The ZIP must be no larger than 250 MB (250,000,000 bytes); the HTML must be no larger than 384 MiB. All expanded files together must remain within 400 MiB.
 - ZIPs up to 25 MB can be attached directly to the GitHub submission issue. For larger ZIPs, upload the ZIP as an asset on a published Release in your own public GitHub repository, then provide its direct version-specific link in Large guide ZIP link. Use a simple tag such as v1.0 and filename such as guide.zip; no spaces, encoded characters, double dots or latest tag. Example: https://github.com/your-name/game-guide/releases/download/v1.0/guide.zip. Submit one ZIP source only. The website checks a selected file locally; it does not upload the file for you.
 - After approval, Retro Atlas copies the exact reviewed ZIP to its own GitHub Release. The catalogue and offline download use that verified copy. Replacing a source ZIP or changing its link requires a fresh approval fingerprint.
 - Embed all required code, styles, fonts, artwork, maps and audio in the HTML. Do not depend on external CDNs, remote runtime services, API keys, an account, credentials or an installation step. Research/source links may point to external websites.
 - You may also include one cover.png, cover.jpg, cover.jpeg or cover.webp up to 5 MiB (5,242,880 bytes), and up to two README/credits text files of at most 100 KB (100,000 bytes) each. Keep everything at the ZIP root with simple filenames. Do not include game ROMs, installers, executable downloads, tracking or private information.
-- Include only assets you have permission to distribute. Verify this for artwork, maps, fonts, recordings and other media; a citation or fan-made label does not supply permission. Where permission is unavailable, use permitted alternatives and accurately explain their provenance. This publishing requirement is separate from the unchanged original wording above.
+- Include only assets you have permission to distribute. Verify this for artwork, maps, fonts, recordings and other media; a citation or fan-made label does not supply permission. Where permission is unavailable, use permitted alternatives and accurately explain their provenance. This publishing requirement is separate from the creation standard above.
 - Test the complete guide inside Retro Atlas's isolated browser reader as well as in the actual offline HTML. Open https://copperfieldmedia.github.io/Retro-Atlas/play.html?preview=1 and select the HTML extracted from the final ZIP; this preview stays on the contributor's device. Community code runs without access to the library page or its origin. Use ordinary localStorage calls for progress so the player can bridge them into the guide's own storage namespace. Do not require parent-document access, cookies, service workers, external network requests, or unsandboxed navigation to work.
 - Keep the independent music/SFX controls, progress backups, accurate maps and full verified content. If you cannot meet the size limit without damaging the guide, preserve its quality and discuss packaging with the curator in a GitHub issue or a pull request. Do not silently remove useful content or claim an oversized file has been uploaded.
 - Verify the exported HTML and ZIP, disclose specific remaining limitations, and leave publication to the curator's approval. AI generation alone is not editorial approval.
@@ -40,7 +40,7 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
 
   function parseBrief(text) {
     const matches = [...text.matchAll(/^## (\d+)\. ([^\r\n]+)\r?$/gm)];
-    if (matches.length !== 12 || matches.some((match, index) => Number(match[1]) !== index + 1)) throw new Error('The complete 12-section brief could not be verified. Please use the original download.');
+    if (matches.length !== 13 || matches.some((match, index) => Number(match[1]) !== index + 1)) throw new Error('The complete 13-section brief could not be verified. Please use the complete download.');
     return {
       introduction: text.slice(0, matches[0].index),
       sections: matches.map((match, index) => ({number:Number(match[1]), title:match[2], body:text.slice(match.index + match[0].length, matches[index + 1]?.index ?? text.length).trim()}))
@@ -122,13 +122,14 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     prose($('spec-introduction'), introduction);
     for (const section of parsed.sections) {
       const details = document.createElement('details'); details.className = 'spec-section'; details.dataset.section = String(section.number);
+      if (section.number === 13) { details.id = 'rom-extraction-workflow'; details.open = location.hash === '#rom-extraction-workflow'; }
       const summary = document.createElement('summary'), number = document.createElement('span'), title = document.createElement('span');
       number.className = 'spec-number'; number.textContent = String(section.number).padStart(2,'0'); title.textContent = section.title;
       summary.append(number,title); const content = document.createElement('div'); content.className = 'spec-body'; prose(content,section.body);
       details.append(summary,content); $('spec-sections').append(details);
     }
     const words = source.trim().split(/\s+/).length;
-    $('spec-count').textContent = `${parsed.sections.length} complete sections · ${words.toLocaleString('en-GB')} words in the original brief`;
+    $('spec-count').textContent = `${parsed.sections.length} complete sections · ${words.toLocaleString('en-GB')} words in the complete brief`;
     $('expand-spec').disabled = false; $('collapse-spec').disabled = false;
   }
 
@@ -160,7 +161,7 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText($('brief-preview').value);
-      setStatus('Copied all 12 sections, your game details, AI readiness notes and publishing appendix. Paste it into your AI conversation, then attach your reference file.');
+      setStatus('Copied all 13 sections, including the ROM asset workflow, your game details, AI readiness notes and publishing appendix. Paste it into your AI conversation, then attach your reference file.');
     } catch {
       document.querySelector('.generated-preview').open = true;
       $('brief-preview').focus(); $('brief-preview').select();
@@ -181,11 +182,12 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
   async function boot() {
     try {
       const response = await fetch(SOURCE, {credentials:'omit'});
-      if (!response.ok) throw new Error('The creation brief could not be loaded. Use the original download link or reload this page.');
+      if (!response.ok) throw new Error('The creation brief could not be loaded. Use the complete download link or reload this page.');
       original = await response.text(); showSpecification(original); refresh();
       $('copy-brief').disabled = false; $('download-brief').disabled = false;
       setStatus('The complete brief is ready. Enter your game and its exact platform to copy or download it.');
     } catch (error) { original = ''; setStatus(error.message,true); }
   }
+  addEventListener('hashchange', () => { if (location.hash === '#rom-extraction-workflow') { const section = $('rom-extraction-workflow'); if (section) { section.open = true; section.scrollIntoView({block:'start'}); } } });
   void boot(); void loadReferences();
 })();
