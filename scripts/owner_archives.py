@@ -122,6 +122,21 @@ def split_embedded(html, root, kind):
             raise ValueError('Unknown embedded compression: '+name)
         if len(data)!=rec['bytes'] or ('sha256' in rec and hashlib.sha256(data).hexdigest()!=rec['sha256']):
             raise ValueError('Embedded asset checksum or length mismatch: '+name)
+        # The Ocarina 3D atlas was designed to decode its original PNGs from
+        # embedded blocks. Externalizing each of them makes a world load
+        # depend on hundreds of HTTP requests; a single rejected request
+        # aborts the texture pass. Keep every terrain and backdrop PNG (and
+        # all aliases for that block) in the exact original loader format.
+        # They were length/codec checked above. Do NOT add their paths to
+        # the hosted resolver: the original loader must return Blob URLs.
+        if (kind == 'oot-3d' and rec['mime'] == 'image/png' and
+                all(item['path'].startswith(('assets/maps/rom/textures/',
+                                             'assets/maps/rom/backdrops/'))
+                    for item in group)):
+            if not data.startswith(b'\x89PNG\r\n\x1a\n'):
+                raise ValueError('Invalid original atlas PNG: '+name)
+            continue
+
         # Never publish active HTML, JS or SVG as same-origin files. Asset bytes
         # are pinned by the whole source HTML hash, not by an editable manifest.
         for item in group:

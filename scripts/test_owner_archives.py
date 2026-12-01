@@ -64,6 +64,45 @@ class OwnerArchivesTests(unittest.TestCase):
             self.assertIn(b'paths.has(p)?p:get(p)',output)
             self.assertFalse(list(root.rglob('*.html')))
 
+    def test_oot_preserves_original_atlas_images_and_externalizes_other_media(self):
+        # A tiny original-format PNG block plus an alias; the original
+        # resolver must own both. Non-atlas media should remain external.
+        png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf2sAAAAASUVORK5CYII=')
+        audio=b'example audio'
+        texture='assets/maps/rom/textures/example.png'
+        alias='assets/maps/rom/textures/alias.png'
+        backdrop='assets/maps/rom/backdrops/example.png'
+        music='assets/music/test.mp3'
+        def block(id,data):
+            return (b'<script type="application/octet-stream" id="'+id.encode()+b'">'
+                    +base64.b64encode(data)+b'</script>')
+        image_block=block('oot-embedded-0001',png)
+        backdrop_block=block('oot-embedded-0002',png)
+        audio_block=block('oot-embedded-0003',audio)
+        entries=','.join(f'"{path}":{{id:"{id}",m:"{mime}",n:{len(data)},z:0}}'
+                         for path,id,mime,data in [
+                             (texture,'oot-embedded-0001','image/png',png),
+                             (alias,'oot-embedded-0001','image/png',png),
+                             (backdrop,'oot-embedded-0002','image/png',png),
+                             (music,'oot-embedded-0003','audio/mpeg',audio)])
+        html=(b'<!doctype html><html><body>'+image_block+backdrop_block+audio_block
+              +b'<script id="oot-offline-loader">const k={'+entries.encode()
+              +b'};globalThis.__OOT_ASSETS__=new Proxy({},{get:(t,p)=>p});</script></body></html>')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            count,total,reader=o.split_embedded(html,root,'oot-3d')
+            self.assertEqual((count,total),(1,len(audio)))
+            output=(root/'guide.txt').read_bytes()
+            self.assertEqual(reader,len(output))
+            self.assertIn(image_block,output)
+            self.assertIn(backdrop_block,output)
+            self.assertNotIn(audio_block,output)
+            self.assertIn(b'const paths=new Set(["assets/music/test.mp3"])',output)
+            self.assertEqual((root/music).read_bytes(),audio)
+            self.assertFalse((root/texture).exists())
+            self.assertFalse((root/alias).exists())
+            self.assertFalse((root/backdrop).exists())
+
     def test_reject_unsafe_media_path(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError,'Unsafe'):
