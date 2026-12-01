@@ -117,12 +117,21 @@
         && record.updatedAt <= Date.now() + 60_000;
     }
 
+    function guideDownloadURLs(guide) {
+      return [...new Set([guide?.download, ...(Array.isArray(guide?.previousDownloads) ? guide.previousDownloads : [])]
+        .map(value => releaseZIPURL(value, true)).filter(Boolean))];
+    }
+
     function paintDownloadCount(node) {
-      const record = downloadCounts.get(node.dataset.downloadCount);
+      const guide = guides.find(item => item.id === node.dataset.downloadCount);
+      const urls = guideDownloadURLs(guide);
+      const records = urls.map(url => downloadCounts.get(url));
+      const record = records.length && records.every(validDownloadCount)
+        ? { count: records.reduce((sum,item) => sum + item.count,0), updatedAt: Math.min(...records.map(item => item.updatedAt)) } : null;
       if (validDownloadCount(record)) {
         node.textContent = `${record.count.toLocaleString('en-GB')} ${record.count === 1 ? 'download' : 'downloads'}`;
         const updated = new Date(record.updatedAt).toLocaleString('en-GB');
-        node.title = `GitHub-reported downloads of this offline edition. Last checked ${updated}.`;
+        node.title = `GitHub-reported downloads of the ${urls.length > 1 ? 'current and previous offline editions' : 'current offline edition'}. Last checked ${updated}.`;
       } else {
         node.textContent = downloadsLoading ? 'Checking downloads…' : 'Downloads unavailable';
         node.title = 'Download counts are temporarily unavailable. You can still open and download this guide.';
@@ -134,7 +143,7 @@
     }
 
     async function loadDownloadCounts() {
-      const urls = new Set(guides.map(guide => releaseZIPURL(guide.download, true)).filter(Boolean));
+      const urls = new Set(guides.flatMap(guideDownloadURLs));
       const cached = readStorage(DOWNLOAD_CACHE_KEY, null);
       for (const url of urls) {
         const record = cached?.counts?.[url];
@@ -262,7 +271,7 @@
       body.append(author);
       const countRow = element('p', 'card-download-count');
       const count = element('span');
-      count.dataset.downloadCount = guide.download || '';
+      count.dataset.downloadCount = guide.id;
       paintDownloadCount(count);
       countRow.append(icon('download'), count);
       body.append(countRow);

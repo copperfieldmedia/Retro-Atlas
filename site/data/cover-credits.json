@@ -40,5 +40,11 @@
     "cover": "assets/covers/pitfall-the-mayan-adventure.jpg",
     "sourceAsset": "https://snescentral.com/0/5/5/0550/SNS-APAE-USA-box-front.jpg",
     "note": "Original Activision packaging; scan preserved by SNES Central. Cover extracted unchanged from the supplied Expedition Journal. Provenance and credits remain inside the guide."
+  },
+  {
+    "guide": "perfect-dark",
+    "cover": "guides/perfect-dark/assets/art/hero-banner.jpg",
+    "sourceAsset": "assets/art/hero-banner.jpg",
+    "note": "Existing artwork embedded in the owner-supplied Perfect Dark Original 3D Atlas Edition v3.0. See the guide’s source notices and artwork credits; original game art belongs to the respective rights holders."
   }
 ]

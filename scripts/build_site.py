@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 from pack_offline import pack_all
+from owner_archives import materialise_owner
 from prepare_content import INITIAL_COLLECTION, ORIGINALS
 from release_assets import ReleaseAPI, archive_details, archive_url, owned_archive_url, stage_archive, publish_release
 
@@ -83,8 +84,8 @@ def prepare_original_downloads(destination, catalogue, output, publish=False, lo
         api=ReleaseAPI(os.environ.get('GITHUB_TOKEN',''))
     for guide in catalogue['guides']:
         slug=guide['id']
-        if slug not in records:
-            continue
+        if slug not in records or guide.get('ownerArchive') is not None:
+            continue  # Keep original release identity; a reviewed owner ZIP supersedes this entry.
         name=slug+'.zip'
         record=records[slug]
         tag=tags[slug]
@@ -222,6 +223,7 @@ def main():
             publish=args.publish_downloads,local=args.local_downloads,
             cache=args.offline_cache if args.preview else None)
     remove_reconstruction_assets(destination)
+    materialise_owner(destination,catalogue)
     path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
     (destination/'.nojekyll').touch()
     print(json.dumps(validate_site(destination)))

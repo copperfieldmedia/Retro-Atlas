@@ -8,21 +8,36 @@
       "platform": "Nintendo 64",
       "year": 1998,
       "genre": "Action adventure",
-      "description": "Follow the original N64 quest with a living Hyrule atlas, secrets, lore and saved collectible checklists.",
+      "description": "Explore the original N64 quest with an assembled 3D Hyrule world, textured room maps, a persistent journey journal and the original-sound ocarina songbook.",
       "features": [
-        "Interactive atlas",
+        "3D Hyrule world atlas",
+        "Original room geometry",
         "Saved progress",
-        "Secrets & lore",
-        "Music & sound"
+        "Music & ocarina"
       ],
-      "edition": "Original N64 · Music Edition",
+      "edition": "Original N64 · 3D World Atlas Edition",
       "author": "Copperfield Media",
       "cover": "assets/covers/ocarina-of-time.webp",
       "entry": "guides/ocarina-of-time/guide.txt",
-      "download": "downloads/ocarina-of-time.zip",
-      "sizeBytes": 150757848,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-01/Ocarina_of_Time_3D_World_Atlas_Edition.zip",
+      "sizeBytes": 174024726,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadSha256": "0d953543849f675472dd0444050dfaa8aa2bac3e40bcda9dcb64d4cfd607a84f",
+      "hostedBytes": 180000000,
+      "updated": "2026-12-01",
+      "previousDownloads": [
+        "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-companions-a6f5c35a861a4486cfce12f3/ocarina-of-time.zip"
+      ],
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-01/Ocarina_of_Time_3D_World_Atlas_Edition.zip",
+        "sizeBytes": 174024726,
+        "sha256": "0d953543849f675472dd0444050dfaa8aa2bac3e40bcda9dcb64d4cfd607a84f",
+        "htmlName": "Ocarina_of_Time_3D_World_Atlas_Edition.html",
+        "htmlBytes": 235938418,
+        "htmlSha256": "34e9fe3f9ecddf57dc973ff728b58ea82676be13721aefaac423150138112fc0",
+        "format": "oot-3d"
+      }
     },
     {
       "id": "majoras-mask",
@@ -161,6 +176,40 @@
       "sizeBytes": 22354244,
       "community": false,
       "added": "2026-11-30"
+    },
+    {
+      "id": "perfect-dark",
+      "title": "Perfect Dark",
+      "subtitle": "The Carrington Institute Field Dossier",
+      "platform": "Nintendo 64",
+      "year": 2000,
+      "genre": "First-person shooter",
+      "description": "Plan every assignment in Rare’s N64 classic with original textured 3D mission geometry, difficulty-specific objectives, mission dossiers, secrets and the original recorded music.",
+      "features": [
+        "Original textured 3D atlas",
+        "Mission objectives",
+        "Field dossier",
+        "Music & sound"
+      ],
+      "edition": "Original N64 · Original 3D Atlas Edition v3.0",
+      "author": "Copperfield Media",
+      "cover": "guides/perfect-dark/assets/art/hero-banner.jpg",
+      "entry": "guides/perfect-dark/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-01/Perfect_Dark_N64_Original_3D_Atlas_Edition_v3_0.zip",
+      "sizeBytes": 40860342,
+      "downloadSha256": "1cfccfc5edc930fcb5d7e92bd097a993f36c7b8a2847360c201ac94e55f5be1a",
+      "hostedBytes": 45000000,
+      "community": false,
+      "added": "2026-12-01",
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-01/Perfect_Dark_N64_Original_3D_Atlas_Edition_v3_0.zip",
+        "sizeBytes": 40860342,
+        "sha256": "1cfccfc5edc930fcb5d7e92bd097a993f36c7b8a2847360c201ac94e55f5be1a",
+        "htmlName": "Perfect_Dark_N64_Original_3D_Atlas_Edition_v3_0.html",
+        "htmlBytes": 57090032,
+        "htmlSha256": "0b9f046bff941d6902281a74215c674fc6fe873f89c65e9c369c608cda22691f",
+        "format": "pd-3d"
+      }
     }
   ]
 }

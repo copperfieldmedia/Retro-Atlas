@@ -449,6 +449,11 @@ def check_publication_capacity(catalogue: dict, package: Package) -> int:
 
     projected = BASE_COLLECTION_BYTES
     for guide in catalogue["guides"]:
+        # Owner Release editions add hosted media; reserve their full declared
+        # budget. The baseline still includes the old Ocarina, conservatively.
+        if guide.get("ownerArchive") is not None and guide.get("community") is False:
+            projected += recorded_size(guide, "hostedBytes", MAX_HTML)
+            continue
         if not guide.get("community") and not str(guide.get("id", "")).startswith("community-"):
             continue
         # Older community entries may predate these explicit accounting fields.

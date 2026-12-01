@@ -1,0 +1,180 @@
+"""Build reviewed owner editions from checksum-pinned GitHub Release ZIPs."""
+import base64
+import hashlib
+import io
+import json
+import re
+import shutil
+import stat
+import zipfile
+import zlib
+from pathlib import PurePosixPath
+
+MAX_ZIP = 250_000_000
+MAX_HTML = 384 * 1024 * 1024
+MAX_TOTAL = 400 * 1024 * 1024
+MAX_ASSET = 16 * 1024 * 1024
+NOTES = {'start_here.txt', 'source_notices.txt', 'third_party_notices.txt',
+         'world_assembly_notes.md', 'atlas_objective_ledger.md', 'atlas_validation.json',
+         'read_me.txt', 'readme.txt', 'credits.txt'}
+BLOCK = re.compile(rb'<script type="application/octet-stream" id="([\w-]+)">\s*([A-Za-z0-9+/=]+)\s*</script>')
+OOT_ENTRY = re.compile(rb'"([^"\r\n]+)":\{id:"(oot-embedded-\d+)",m:"([^"\r\n]+)",n:(\d+),z:([01])\}')
+MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
+        '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.gz': 'application/octet-stream'}
+
+
+def checked_html(raw, meta):
+    if len(raw) != meta['sizeBytes'] or hashlib.sha256(raw).hexdigest() != meta['sha256']:
+        raise ValueError('Owner ZIP checksum or size changed')
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        entries = z.infolist()
+        if not 1 <= len(entries) <= 12:
+            raise ValueError('Owner ZIP has an unexpected file count')
+        names, total, html = set(), 0, None
+        for item in entries:
+            name = item.filename
+            if (item.is_dir() or item.orig_filename != name or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._ -]{0,159}', name)
+                    or '..' in name or name.endswith(('.', ' ')) or name.casefold() in names
+                    or stat.S_IFMT(item.external_attr >> 16) not in (0, stat.S_IFREG)
+                    or item.flag_bits & 1 or item.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)):
+                raise ValueError('Owner ZIP contains an unsafe entry')
+            names.add(name.casefold())
+            total += item.file_size
+            if total > MAX_TOTAL or item.file_size > MAX_HTML or item.file_size > max(1, item.compress_size)*250:
+                raise ValueError('Owner ZIP exceeds expansion limits')
+            if name == meta['htmlName']:
+                html = z.read(item)
+            elif name.casefold() in NOTES and item.file_size <= 2_000_000:
+                z.read(item).decode('utf-8-sig')
+            else:
+                raise ValueError('Unexpected owner ZIP entry: '+name)
+        if (html is None or len(html) != meta['htmlBytes'] or hashlib.sha256(html).hexdigest() != meta['htmlSha256']):
+            raise ValueError('Owner HTML does not match the verified edition')
+        if not re.match(rb'\s*<!doctype html>',html,re.I) or b'\x00' in html:
+            raise ValueError('Owner HTML is not a complete document')
+        html.decode('utf-8-sig')
+        return html
+
+
+def script(source, id):
+    tag = re.compile(rb'<script id="'+id.encode()+rb'"(?: type="application/json")?>(.*?)</script>', re.S)
+    matches = list(tag.finditer(source))
+    if len(matches)!=1:
+        raise ValueError('Unexpected owner loader: '+id)
+    return matches[0]
+
+
+def split_embedded(html, root, kind):
+    """Externalize only data/media. Keep SVG and fonts in the isolated HTML."""
+    if kind == 'oot-3d':
+        loader_id = 'oot-offline-loader'
+        loader = script(html,loader_id)
+        records = [{'path':m[1].decode(),'id':m[2].decode(),'mime':m[3].decode(),
+                    'bytes':int(m[4]),'codec':'deflate' if m[5]==b'1' else 'raw'}
+                   for m in OOT_ENTRY.finditer(loader[1])]
+    elif kind == 'pd-3d':
+        loader_id = 'pd-asset-loader'
+        records = json.loads(script(html,'pd-asset-manifest')[1])
+    else:
+        raise ValueError('Unknown owner atlas format')
+    if not records or len(records)>5000:
+        raise ValueError('Unexpected owner asset manifest')
+    entries = {}
+    for rec in records:
+        entries.setdefault(rec['id'], []).append(rec)
+    if len({r['path'] for r in records})!=len(records):
+        raise ValueError('Duplicate owner asset')
+    seen, paths, output, pos, total = set(), [], [], 0, 0
+    for m in BLOCK.finditer(html):
+        key=m[1].decode()
+        if key not in entries:
+            # This exact Ocarina edition has two unreferenced replaced blocks.
+            if kind=='oot-3d' and key in {'oot-embedded-0745','oot-embedded-0165'}:
+                output.extend((html[pos:m.start()],b'\n')); pos=m.end(); continue
+            raise ValueError('Unexpected owner embedded asset')
+        if key in seen:
+            raise ValueError('Duplicate owner embedded asset')
+        seen.add(key)
+        group=entries[key]; rec=group[0]; name=rec['path']; path=PurePosixPath(name)
+        if any({k:v for k,v in item.items() if k!='path'}!={k:v for k,v in rec.items() if k!='path'} for item in group):
+            raise ValueError('Inconsistent owner asset aliases')
+        if (not re.fullmatch(r'assets/[A-Za-z0-9_./-]+',name) or any(p in ('.','..') or p.startswith('.') for p in path.parts)
+                or str(path)!=name or not 0<rec['bytes']<=MAX_ASSET):
+            raise ValueError('Unsafe or oversized owner asset: '+name)
+        if path.suffix not in MIME:
+            if path.suffix not in {'.svg','.txt','.ttf'}:
+                raise ValueError('Unknown embedded asset type: '+name)
+            continue
+        expected=MIME[path.suffix]
+        if rec['mime']!=expected and not (path.suffix=='.gz' and rec['mime']=='application/gzip'):
+            raise ValueError('Unexpected media type: '+name)
+        packed=base64.b64decode(m[2],validate=True)
+        if rec.get('packedBytes',len(packed))!=len(packed):
+            raise ValueError('Embedded packed size mismatch: '+name)
+        if rec['codec']=='raw':
+            data=packed
+        elif rec['codec'] in ('deflate','zlib'):
+            d=zlib.decompressobj(-15 if rec['codec']=='deflate' else 15)
+            data=d.decompress(packed,rec['bytes']+1)
+            if not d.eof or d.unused_data or d.unconsumed_tail:
+                raise ValueError('Invalid embedded compression: '+name)
+        else:
+            raise ValueError('Unknown embedded compression: '+name)
+        if len(data)!=rec['bytes'] or ('sha256' in rec and hashlib.sha256(data).hexdigest()!=rec['sha256']):
+            raise ValueError('Embedded asset checksum or length mismatch: '+name)
+        # Never publish active HTML, JS or SVG as same-origin files. Asset bytes
+        # are pinned by the whole source HTML hash, not by an editable manifest.
+        for item in group:
+            alias=item['path']; ap=PurePosixPath(alias)
+            if (not re.fullmatch(r'assets/[A-Za-z0-9_./-]+',alias) or any(p in ('.','..') or p.startswith('.') for p in ap.parts)
+                    or str(ap)!=alias or ap.suffix!=path.suffix):
+                raise ValueError('Unsafe owner asset alias: '+alias)
+            total+=len(data)
+            if total>MAX_TOTAL:
+                raise ValueError('Expanded owner media exceeds limit')
+            target=root/ap
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            paths.append(alias)
+        output.extend((html[pos:m.start()],b'\n'))
+        pos=m.end()
+    if seen!=set(entries):
+        raise ValueError('Owner asset manifest is incomplete')
+    output.append(html[pos:]); source=b''.join(output)
+    loader=script(source,loader_id)
+    keys=json.dumps(paths,separators=(',',':')).encode()
+    if kind=='oot-3d':
+        hook=b'(()=>{const paths=new Set('+keys+b'),old=globalThis.__OOT_ASSETS__;globalThis.__OOT_ASSETS__=new Proxy(old,{get(t,p,r){if(typeof p==="string"){const key=p.replace(/^\\.\\//,"").replace(/^\\//,"").split(/[?#]/)[0];if(paths.has(key))return key}return Reflect.get(t,p,r)}})})();'
+    else:
+        hook=b'(()=>{const paths=new Set('+keys+b'),api=window.__PD_ASSETS__,get=api.get.bind(api);api.get=p=>paths.has(p)?p:get(p)})();'
+    source=source[:loader.end()]+b'\n<script>'+hook+b'</script>\n'+source[loader.end():]
+    (root/'guide.txt').write_bytes(source)
+    return len(paths),total,len(source)
+
+
+def materialise_owner(destination,catalogue):
+    from release_assets import owned_archive_url
+    from submissions import download_attachment
+    for guide in catalogue['guides']:
+        meta=guide.get('ownerArchive')
+        if meta is None:
+            continue
+        slug=guide['id']
+        if (guide.get('community') is not False or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,100}',slug)
+                or slug.startswith('community-') or guide['entry']!=f'guides/{slug}/guide.txt'
+                or not owned_archive_url(meta['url']) or guide['download']!=meta['url']
+                or guide['sizeBytes']!=meta['sizeBytes'] or guide['downloadSha256']!=meta['sha256']
+                or not re.fullmatch(r'[a-f0-9]{64}',meta['sha256']) or not re.fullmatch(r'[a-f0-9]{64}',meta['htmlSha256'])
+                or not 0<meta['sizeBytes']<=MAX_ZIP or not 0<meta['htmlBytes']<=MAX_HTML):
+            raise ValueError('Invalid owner archive metadata')
+        raw=download_attachment(meta['url'])
+        html=checked_html(raw,meta)
+        del raw
+        root=destination/'guides'/slug
+        if root.exists():
+            shutil.rmtree(root)
+        root.mkdir(parents=True)
+        count,total,reader=split_embedded(html,root,meta['format'])
+        if total+reader>guide['hostedBytes']:
+            raise ValueError('Owner guide exceeds its declared hosting budget')
+        print(f'Owner atlas verified: {slug}, {count} external assets, {total+reader:,} hosted bytes',flush=True)
