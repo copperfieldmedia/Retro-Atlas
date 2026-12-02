@@ -8,6 +8,7 @@ import shutil
 import stat
 import zipfile
 import zlib
+from oot_3d_patch import patch_oot_3d_for_site
 from pathlib import PurePosixPath
 
 MAX_ZIP = 250_000_000
@@ -184,6 +185,8 @@ def materialise_owner(destination,catalogue):
             raise ValueError('Invalid owner archive metadata')
         raw=download_attachment(meta['url'])
         html=checked_html(raw,meta)
+        if meta['format']=='oot-3d':
+            html=patch_oot_3d_for_site(html)
         del raw
         root=destination/'guides'/slug
         if root.exists():
