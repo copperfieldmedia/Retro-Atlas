@@ -113,7 +113,7 @@
     const origin = location.origin;
     const csp = `default-src 'none'; script-src 'unsafe-inline' blob: ${origin}; style-src 'unsafe-inline' ${origin}; img-src data: blob: ${origin}; media-src data: blob: ${origin}; font-src data: blob: ${origin}; connect-src data: blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri ${origin}`;
     const escapeAttribute = (str) => str.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-    const prefix = `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(csp)}"><base href="${escapeAttribute(guideBase.href)}"><script>${bridgeSource()};(${installGuideAssetAdapters.toString()})();<\/script>`;
+    const prefix = `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(csp)}"><base href="${escapeAttribute(guideBase.href)}"><script>${bridgeSource()};(${installGuideAssetAdapters.toString()})();(${installMobileMapScrolling.toString()})();<\/script>`;
     // A contributor cannot replace the effective base URL or redirect using a meta element.
     source = source.replace(/<base\b[^>]*>/gi, '').replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh\b[^>]*>/gi, '');
     // The trusted prefix MUST precede every byte of submitted markup. A regex
