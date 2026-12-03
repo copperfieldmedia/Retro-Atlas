@@ -3,11 +3,12 @@ function installMobileMapScrolling() {
   'use strict';
   if (!matchMedia('(pointer: coarse)').matches) return;
 
-  const surfaces = '.oot-map,.rom-viewport,.map-viewport,.map-stage,.a3d-viewport';
+  const surfaces = '.oot-map,.rom-view,.rom-viewport,.map-viewport,.map-stage,.a3d-viewport';
   const style = document.createElement('style');
   style.textContent = [
     '[data-ra-touch-map]:not([data-ra-map-active]),',
     '[data-ra-touch-map]:not([data-ra-map-active]) :where(*) {touch-action:pan-y pinch-zoom!important}',
+    '[data-ra-touch-map][data-ra-map-active]{touch-action:none!important}',
     'button[data-ra-map-control]{position:absolute;z-index:100;inset:.5rem .5rem auto auto;',
     'display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;',
     'padding:.45rem .75rem;border:1px solid #aab8cb;border-radius:.5rem;background:#111b29;color:#fff;',
@@ -20,7 +21,9 @@ function installMobileMapScrolling() {
     // The player's toolbar can leave less than that inside the iframe.
     '.welcome-shade{grid-template-rows:minmax(0,1fr)}',
     '.welcome-shade>.welcome[role="dialog"]{min-height:0!important;max-height:100%!important;',
-    'overflow-y:auto!important;overscroll-behavior-y:contain}'
+    'overflow-y:auto!important;overscroll-behavior-y:contain}',
+    // Zelda keeps the document fixed: the workspace must own vertical scrolling.
+    '#app > .shell > main.workspace#main-content{min-height:0;overflow-y:auto!important;}'
   ].join('');
   document.head.append(style);
 
