@@ -86,7 +86,8 @@
       "download": "downloads/super-mario-world.zip",
       "sizeBytes": 59875403,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadBaseline": 482
     },
     {
       "id": "pugsleys-scavenger-hunt",
