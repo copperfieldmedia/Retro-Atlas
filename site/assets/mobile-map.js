@@ -58,7 +58,8 @@ function installMobileMapScrolling() {
     start.type = 'button';
     start.dataset.raMapControl = 'start';
     start.textContent = 'Move map';
-    start.setAttribute('aria-label', 'Move map. Otherwise swipe to scroll the page.');
+    start.title = 'Drag sideways to move, or tap to drag in all directions.';
+    start.setAttribute('aria-label', 'Move map freely. You can also drag sideways or swipe vertically to scroll.');
     mounted.set(map,start);
     map.append(start);
     start.addEventListener('click', (event) => {
@@ -76,17 +77,13 @@ function installMobileMapScrolling() {
     if (node.matches(surfaces)) prepare(node);
     node.querySelectorAll(surfaces).forEach(prepare);
   }
-  // Prevent map pointer capture in reading mode, without cancelling normal
-  // browser scrolling or ordinary button and marker click events.
-  function allowPageSwipe(event) {
-    if (event.pointerType !== 'touch' || event.target.closest?.('[data-ra-map-control]')) return;
-    const map = mapFor(event.target);
-    if (map && map !== active) event.stopImmediatePropagation();
-    else if (event.type === 'pointerdown' && active && !map) stop();
-  }
-  for (const type of ['pointerdown','pointermove','pointerup']) {
-    document.addEventListener(type, allowPageSwipe, {capture:true, passive:true});
-  }
+  // In reading mode the browser owns vertical swipes via touch-action,
+  // while native map handlers still receive horizontal drags and taps.
+  // A touch outside an active map restores reading mode.
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && active &&
+        !event.target.closest?.('[data-ra-map-control]') && !mapFor(event.target)) stop();
+  }, {capture:true, passive:true});
   done.addEventListener('click', (event) => {
     event.stopPropagation();
     stop(!event.detail);

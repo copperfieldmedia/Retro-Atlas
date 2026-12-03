@@ -125,13 +125,20 @@
     function paintDownloadCount(node) {
       const guide = guides.find(item => item.id === node.dataset.downloadCount);
       const urls = guideDownloadURLs(guide);
-      const records = urls.map(url => downloadCounts.get(url));
-      const record = records.length && records.every(validDownloadCount)
-        ? { count: records.reduce((sum,item) => sum + item.count,0), updatedAt: Math.min(...records.map(item => item.updatedAt)) } : null;
-      if (validDownloadCount(record)) {
-        node.textContent = `${record.count.toLocaleString('en-GB')} ${record.count === 1 ? 'download' : 'downloads'}`;
-        const updated = new Date(record.updatedAt).toLocaleString('en-GB');
-        node.title = `GitHub-reported downloads of the ${urls.length > 1 ? 'current and previous offline editions' : 'current offline edition'}. Last checked ${updated}.`;
+      const baseline = Number.isSafeInteger(guide?.downloadBaseline) && guide.downloadBaseline > 0
+        ? guide.downloadBaseline : 0;
+      const records = urls.map(url => downloadCounts.get(url)).filter(validDownloadCount);
+      const total = records.reduce((sum, item) => sum + item.count, baseline);
+      const complete = records.length === urls.length && (urls.length > 0 || baseline > 0);
+      if (Number.isSafeInteger(total) && (complete || baseline > 0)) {
+        const number = total.toLocaleString('en-GB');
+        node.textContent = complete ? `${number} ${total === 1 ? 'download' : 'downloads'}` : `${number}+ downloads`;
+        if (records.length && complete) {
+          const updated = new Date(Math.min(...records.map(item => item.updatedAt))).toLocaleString('en-GB');
+          node.title = `Total offline downloads. Last checked ${updated}.`;
+        } else {
+          node.title = complete ? 'Total offline downloads.' : 'Known offline downloads. The complete total is temporarily unavailable.';
+        }
       } else {
         node.textContent = downloadsLoading ? 'Checking downloads…' : 'Downloads unavailable';
         node.title = 'Download counts are temporarily unavailable. You can still open and download this guide.';
@@ -344,8 +351,8 @@
       if ([...genres.options].some(option => option.value === previous)) genres.value = previous;
     }
 
-    function populateFeatured() {
-      const featured = guides.find(guide => /ocarina/i.test(guide.title)) || guides[0];
+    function populateFeatured(featuredId) {
+      const featured = guides.find(guide => guide.id === featuredId) || guides.find(guide => /ocarina/i.test(guide.title)) || guides[0];
       if (!featured) return;
       const imageURL = assetURL(featured.hero || featured.cover);
       if (imageURL) $('#featured-image').src = imageURL;
@@ -383,7 +390,7 @@
         guides = items.filter(guide => guide && typeof guide.id === 'string' && typeof guide.title === 'string');
         $('#total-count').textContent = String(guides.length);
         populateFilters();
-        populateFeatured();
+        populateFeatured(data.featuredGuideId);
         $('#surprise-me').disabled = guides.length === 0;
         loading = false;
         render();

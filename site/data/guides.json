@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "featuredGuideId": "perfect-dark",
   "guides": [
     {
       "id": "ocarina-of-time",
@@ -37,7 +38,8 @@
         "htmlBytes": 235938418,
         "htmlSha256": "34e9fe3f9ecddf57dc973ff728b58ea82676be13721aefaac423150138112fc0",
         "format": "oot-3d"
-      }
+      },
+      "downloadBaseline": 874
     },
     {
       "id": "majoras-mask",
@@ -60,7 +62,8 @@
       "download": "downloads/majoras-mask.zip",
       "sizeBytes": 55770483,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadBaseline": 756
     },
     {
       "id": "super-mario-world",
@@ -106,7 +109,8 @@
       "download": "downloads/pugsleys-scavenger-hunt.zip",
       "sizeBytes": 15029271,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadBaseline": 254
     },
     {
       "id": "comix-zone",
@@ -129,7 +133,8 @@
       "download": "downloads/comix-zone.zip",
       "sizeBytes": 17799419,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadBaseline": 96
     },
     {
       "id": "earthworm-jim",
@@ -152,7 +157,8 @@
       "download": "downloads/earthworm-jim.zip",
       "sizeBytes": 25083679,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadBaseline": 183
     },
     {
       "id": "pitfall-the-mayan-adventure",
@@ -175,7 +181,8 @@
       "download": "downloads/pitfall-the-mayan-adventure.zip",
       "sizeBytes": 22354244,
       "community": false,
-      "added": "2026-11-30"
+      "added": "2026-11-30",
+      "downloadBaseline": 58
     },
     {
       "id": "perfect-dark",
@@ -209,7 +216,8 @@
         "htmlBytes": 57090032,
         "htmlSha256": "0b9f046bff941d6902281a74215c674fc6fe873f89c65e9c369c608cda22691f",
         "format": "pd-3d"
-      }
+      },
+      "downloadBaseline": 912
     }
   ]
 }
