@@ -201,8 +201,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview',action='store_true')
     parser.add_argument('--offline-cache',type=Path)
-    parser.add_argument('--publish-downloads',action='store_true',help='Verify/upload original offline editions to GitHub Releases')
-    parser.add_argument('--local-downloads',action='store_true',help='Include original ZIPs in the local site instead of Release links')
+    parser.add_argument('--publish-downloads',action='store_true',help='Verify/upload offline editions to GitHub Releases')
+    parser.add_argument('--local-downloads',action='store_true',help='Include generated ZIPs in the local site instead of Release links')
     args=parser.parse_args()
     if args.publish_downloads and args.local_downloads:
         parser.error('Choose Release publication or local offline downloads, not both')
@@ -223,7 +223,7 @@ def main():
             publish=args.publish_downloads,local=args.local_downloads,
             cache=args.offline_cache if args.preview else None)
     remove_reconstruction_assets(destination)
-    materialise_owner(destination,catalogue)
+    materialise_owner(destination,catalogue,publish=args.publish_downloads,local=args.local_downloads)
     path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
     (destination/'.nojekyll').touch()
     print(json.dumps(validate_site(destination)))

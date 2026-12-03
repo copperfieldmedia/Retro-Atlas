@@ -6,10 +6,16 @@ import json
 import re
 import shutil
 import stat
+import tempfile
 import zipfile
 import zlib
 from oot_3d_patch import patch_oot_3d_for_site
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
+
+# Only the December 1 source release needs the compatibility patch. An
+# independently updated owner archive must not receive this old patch again.
+OOT_PATCH_SOURCE = '34e9fe3f9ecddf57dc973ff728b58ea82676be13721aefaac423150138112fc0'
+OOT_FIXED_ZIP = 'Ocarina_of_Time_3D_World_Atlas_Edition_Fixes.zip'
 
 MAX_ZIP = 250_000_000
 MAX_HTML = 384 * 1024 * 1024
@@ -168,7 +174,46 @@ def split_embedded(html, root, kind):
     return len(paths),total,len(source)
 
 
-def materialise_owner(destination,catalogue):
+def pack_patched_owner(raw, source_meta, html, target):
+    """Keep the verified self-contained HTML and any original text notes."""
+    with zipfile.ZipFile(io.BytesIO(raw)) as source, zipfile.ZipFile(target, 'w') as package:
+        for item in source.infolist():
+            data = html if item.filename == source_meta['htmlName'] else source.read(item)
+            package.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+
+
+def update_oot_download(destination, guide, source_meta, raw, html, *, publish, local):
+    import os
+    from release_assets import ReleaseAPI, REPOSITORY, archive_details, archive_url, stage_archive, publish_release
+
+    with tempfile.TemporaryDirectory(prefix='retro-atlas-oot-') as temporary:
+        target = Path(temporary) / OOT_FIXED_ZIP
+        pack_patched_owner(raw, source_meta, html, target)
+        size, digest = archive_details(target)
+        if not 0 < size <= MAX_ZIP or len(html) > MAX_HTML:
+            raise ValueError('Updated Ocarina archive exceeds the owner archive limits')
+        tag = 'ocarina-of-time-fixes-' + digest[:24]
+        url = archive_url(tag, target.name)
+        if publish:
+            if os.environ.get('GITHUB_REPOSITORY') != REPOSITORY:
+                raise ValueError('Offline publication requires the trusted repository workflow')
+            api = ReleaseAPI(os.environ.get('GITHUB_TOKEN', ''))
+            staged = stage_archive(api, tag=tag, name=target.name, data=target,
+                title='Ocarina of Time: 3D World Atlas fixes',
+                body='Updated self-contained offline edition. Includes the Hyrule 3D atlas waypoint filters and corrected walkthrough ordering. Extract the ZIP and open the HTML file.')
+            publish_release(api, staged['release_id'])
+        if local:
+            downloads = destination / 'downloads'
+            downloads.mkdir(exist_ok=True)
+            shutil.copy2(target, downloads / target.name)
+        guide['previousDownloads'] = list(dict.fromkeys([guide['download'], *guide.get('previousDownloads', [])]))
+        guide.update(download=('downloads/' + target.name if local else url), sizeBytes=size, downloadSha256=digest)
+        guide['ownerArchive'] = {**source_meta, 'url': url, 'sizeBytes':size, 'sha256':digest,
+                                 'htmlBytes':len(html), 'htmlSha256':hashlib.sha256(html).hexdigest()}
+        print(f'Updated Ocarina offline archive verified: {size:,} bytes', flush=True)
+
+
+def materialise_owner(destination,catalogue, *, publish=False, local=False):
     from release_assets import owned_archive_url
     from submissions import download_attachment
     for guide in catalogue['guides']:
@@ -185,8 +230,9 @@ def materialise_owner(destination,catalogue):
             raise ValueError('Invalid owner archive metadata')
         raw=download_attachment(meta['url'])
         html=checked_html(raw,meta)
-        if meta['format']=='oot-3d':
+        if slug=='ocarina-of-time' and meta['format']=='oot-3d' and meta['htmlSha256']==OOT_PATCH_SOURCE:
             html=patch_oot_3d_for_site(html)
+            update_oot_download(destination, guide, meta, raw, html, publish=publish, local=local)
         del raw
         root=destination/'guides'/slug
         if root.exists():
