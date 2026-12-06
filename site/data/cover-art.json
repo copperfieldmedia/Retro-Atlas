@@ -399,16 +399,18 @@
     {
       "guideId": "super-james-pond-snes",
       "character": "James Pond",
-      "path": "assets/covers/super-james-pond-snes-character.png",
+      "path": "assets/covers/super-james-pond-snes-character-v1_1.png",
       "width": 190,
       "height": 171,
       "rendering": "pixelated",
-      "sha256": "816850a54abc976a8be22ebe550653e230214e63758c988e7be8fd9f6d791932",
+      "sha256": "245bcf866c7bcd9c80dbf7cb9c3b90b2f4a10753390df5367317681dd19ee0bd",
       "provenance": {
         "class": "supplied-ROM-native-title-tile-extraction",
         "credit": "Original Super James Pond artwork © Millennium / Vectordean, 1993.",
         "romSha256": "3f8efb19eae68f24feb42c018b7dc7a819bfd8d993ab36899681caa7ee94b06e",
-        "method": "Original SNES title-screen BG1 tilemap and RGB555 palette; character isolated with a documented palette and outline alpha mask. Every retained RGBA pixel matches the decoded title."
+        "method": "Native title RGB retained on an explicit character mask. Original black suit and leg pixels are opaque; the exterior gaps between limbs remain transparent. The black RGB is verified against the original title-screen composition.",
+        "nativeRgbUnchanged": true,
+        "opaqueBlackPixelsRestored": 4369
       },
       "sourceDimensions": [
         256,
@@ -420,7 +422,7 @@
         210,
         199
       ],
-      "transformation": "Original circle, wordmark and copyright removed through a documented alpha mask; retained native pixels unchanged, with no resizing, recolouring or redraw."
+      "transformation": "Native title RGB retained on an explicit character mask. Original black suit and leg pixels are opaque; the exterior gaps between limbs remain transparent. The black RGB is verified against the original title-screen composition."
     }
   ]
 }
