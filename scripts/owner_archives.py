@@ -36,6 +36,21 @@ MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
 PUGSLEY_MEDIA = {'image/png': '.png', 'image/webp': '.webp', 'audio/mpeg': '.mp3'}
 
 
+def cartridge_asset_length(token):
+    """Read esbuild's integer lengths (for example 24e3) without floats."""
+    parts = token.split(b'e')
+    # A valid media length cannot need more than eight decimal digits or a
+    # positive exponent above seven. Bound both before integer arithmetic.
+    if (len(parts) > 2 or not 1 <= len(parts[0]) <= 8 or not parts[0].isdigit()
+            or (len(parts) == 2 and (len(parts[1]) != 1 or not parts[1].isdigit()
+                                    or parts[1] > b'7'))):
+        raise ValueError('Invalid or oversized cartridge asset length')
+    size = int(parts[0]) * (10 ** int(parts[1]) if len(parts) == 2 else 1)
+    if not 0 < size <= MAX_ASSET:
+        raise ValueError('Invalid or oversized cartridge asset length')
+    return size
+
+
 def checked_html(raw, meta):
     if len(raw) != meta['sizeBytes'] or hashlib.sha256(raw).hexdigest() != meta['sha256']:
         raise ValueError('Owner ZIP checksum or size changed')
@@ -154,9 +169,9 @@ def split_embedded(html, root, kind):
         prefix, proxy_name = CARTRIDGE_FORMATS[kind]
         loader_id = prefix + '-offline-loader'
         loader = script(html, loader_id)
-        entry = re.compile(rb'"([^"\r\n]+)":\{id:"(' + prefix.encode() + rb'-embedded-\d+)",m:"([^"\r\n]+)",n:(\d+),z:([01])\}')
+        entry = re.compile(rb'"([^"\r\n]+)":\{id:"(' + prefix.encode() + rb'-embedded-\d+)",m:"([^"\r\n]+)",n:(\d+(?:e\d+)?),z:([01])\}')
         records = [{'path':m[1].decode(),'id':m[2].decode(),'mime':m[3].decode(),
-                    'bytes':int(m[4]),'codec':'deflate' if m[5]==b'1' else 'raw'}
+                    'bytes':cartridge_asset_length(m[4]),'codec':'deflate' if m[5]==b'1' else 'raw'}
                    for m in entry.finditer(loader[1])]
         if ('globalThis.' + proxy_name + '=new Proxy').encode() not in loader[1]:
             raise ValueError('Unexpected cartridge asset resolver')

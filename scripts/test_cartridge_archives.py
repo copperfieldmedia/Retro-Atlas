@@ -100,6 +100,26 @@ class CartridgeArchives(unittest.TestCase):
             with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
                 split_embedded(candidate, Path(directory), 'smw-cartridge')
 
+    def test_cartridge_accepts_minified_integer_lengths_without_relaxing_limits(self):
+        data = b'native pixels' * 1846 + b'xx'
+        self.assertEqual(len(data), 24000)
+        source, _ = native_document('ewj', [('assets/rom/room-20-scene.png', 'image/png', data, True)])
+        minified = source.replace(b'n:24000,', b'n:24e3,')
+        self.assertNotEqual(source, minified)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            count, total, _ = split_embedded(minified, root, 'ewj-cartridge')
+            self.assertEqual((count, total), (1, 24000))
+            self.assertEqual((root / 'assets/rom/room-20-scene.png').read_bytes(), data)
+        with tempfile.TemporaryDirectory() as directory, patch('owner_archives.MAX_ASSET', 23999):
+            with self.assertRaises(ValueError):
+                split_embedded(minified, Path(directory), 'ewj-cartridge')
+            self.assertFalse(list(Path(directory).rglob('*')))
+        for length in (b'24e2', b'24e4', b'1e999999999', b'2.4e4', b'-24e3', b'NaN', b'Infinity', b'0x5dc0'):
+            with self.subTest(length=length), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaises((ValueError, zlib.error)):
+                    split_embedded(source.replace(b'n:24000,', b'n:' + length + b','), Path(directory), 'ewj-cartridge')
+
     def test_pugsley_preserves_aliases_deduplicates_and_changes_only_json(self):
         image = b'native PNG pixels'
         music = b'original MPEG recording'
