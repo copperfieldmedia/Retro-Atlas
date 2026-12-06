@@ -465,6 +465,48 @@
       "previousDownloads": [
         "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-james-pond-rom-research-2026-12-06/Super_James_Pond_ROM_Research_Edition.zip"
       ]
+    },
+    {
+      "id": "the-blues-brothers-snes",
+      "title": "The Blues Brothers",
+      "subtitle": "On a Mission from the Jukebox",
+      "platform": "SNES",
+      "year": 1993,
+      "genre": "Platformer",
+      "description": "Explore all 34 native stages with original backgrounds and sprite markers, a separate 24-stage co-op route, hidden code research, 29 native animations and the SNES jukebox.",
+      "features": [
+        "34 native maps · 24 co-op stages",
+        "Secrets, glitches & editor remnants",
+        "29 native sprite animations",
+        "Saved routes & original music"
+      ],
+      "edition": "ROM Research Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/the-blues-brothers-snes-characters.png",
+      "entry": "guides/the-blues-brothers-snes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-blues-brothers-rom-research-2026-12-06/The_Blues_Brothers_ROM_Research_Edition.zip",
+      "sizeBytes": 12480709,
+      "community": false,
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "downloadBaseline": 0,
+      "downloadSha256": "210ade72c80cd79226e794c0161d5cb1abae48d0edce0764ffc00b17872e5f04",
+      "archiveName": "The_Blues_Brothers_ROM_Research_Edition.zip",
+      "hostedBytes": 16343778,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-blues-brothers-rom-research-2026-12-06/The_Blues_Brothers_ROM_Research_Edition.zip",
+        "sizeBytes": 12480709,
+        "sha256": "210ade72c80cd79226e794c0161d5cb1abae48d0edce0764ffc00b17872e5f04",
+        "htmlName": "The_Blues_Brothers_ROM_Research_Edition.html",
+        "htmlBytes": 19104973,
+        "htmlSha256": "f72c57743025c0fc79358afd56961b2bb1ad6adac07a43efaa94679901968f71",
+        "format": "blues-cartridge"
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Jake and Elwood Blues",
+      "coverWidth": 214,
+      "coverHeight": 169
     }
   ]
 }

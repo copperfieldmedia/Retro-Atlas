@@ -277,5 +277,19 @@
       "nativeRgbUnchanged": true,
       "opaqueBlackPixelsRestored": 4369
     }
+  },
+  {
+    "guide": "the-blues-brothers-snes",
+    "cover": "assets/covers/the-blues-brothers-snes-characters.png",
+    "character": "Jake and Elwood Blues",
+    "sourceAsset": "guides/the-blues-brothers-snes/assets/art/brothers-intro.png",
+    "note": "Original The Blues Brothers SNES artwork © Titus / The Blues Brothers rights holders. Characters cropped from original intro layer, keeping original pixels and spacing; jukebox, wordmark and background are not part of the cover.",
+    "provenance": {
+      "class": "supplied-ROM-native-character-extraction",
+      "credit": "Original The Blues Brothers SNES artwork © Titus / The Blues Brothers rights holders.",
+      "romSha256": "99f40f06fa4dbeeea4fe67d2de5b4c1bf301bedac1958ba1c239dcaf39b0a998",
+      "method": "Original Mode 7 character tiles and palette, decoded and composited at native coordinates. All 11,539 retained character pixels match the original game frame; palette index zero retains native transparency.",
+      "nativeRgbUnchanged": true
+    }
   }
 ]

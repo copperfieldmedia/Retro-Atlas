@@ -55,7 +55,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -121,7 +121,7 @@ class CartridgeArchives(unittest.TestCase):
                     split_embedded(candidate, Path(directory), 'ewj-cartridge')
 
     def test_cartridge_retains_strict_manifest_identity(self):
-        for prefix in ('smw', 'comix', 'pitfall', 'pond'):
+        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues'):
             source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
             global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
             loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()

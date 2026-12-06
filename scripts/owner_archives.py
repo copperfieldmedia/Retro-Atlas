@@ -32,6 +32,7 @@ CARTRIDGE_FORMATS = {
     'comix-cartridge': ('comix', '__COMIX_ASSETS__'),
     'pitfall-cartridge': ('pitfall', '__PITFALL_ASSETS__'),
     'pond-cartridge': ('pond', '__POND_ASSETS__'),
+    'blues-cartridge': ('blues', '__BLUES_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
