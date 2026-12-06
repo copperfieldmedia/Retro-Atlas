@@ -18,7 +18,7 @@
       ],
       "edition": "Original GBA · Cartridge Research Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/pokemon-ruby.png",
+      "cover": "assets/covers/pokemon-ruby-character.png",
       "entry": "guides/pokemon-ruby/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/pokemon-ruby-2026-12-06/Pokemon_Ruby_Hoenn_Field_Guide_Cartridge_Edition.zip",
       "sizeBytes": 19766027,
@@ -36,7 +36,12 @@
         "htmlBytes": 33670856,
         "htmlSha256": "2f3e65fca7824037bbc1e16692839e428c761935933c1330e8be4d255fcc6c80",
         "format": "ruby-cartridge"
-      }
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Groudon",
+      "coverWidth": 64,
+      "coverHeight": 60
     },
     {
       "id": "ocarina-of-time",
@@ -54,7 +59,7 @@
       ],
       "edition": "Original N64 · 3D World Atlas Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/ocarina-of-time.webp",
+      "cover": "assets/covers/ocarina-of-time-character.webp",
       "entry": "guides/ocarina-of-time/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-01/Ocarina_of_Time_3D_World_Atlas_Edition.zip",
       "sizeBytes": 174024726,
@@ -75,7 +80,12 @@
         "htmlSha256": "34e9fe3f9ecddf57dc973ff728b58ea82676be13721aefaac423150138112fc0",
         "format": "oot-3d"
       },
-      "downloadBaseline": 874
+      "downloadBaseline": 874,
+      "coverStyle": "character",
+      "coverRendering": "smooth",
+      "coverCharacter": "Young Link",
+      "coverWidth": 561,
+      "coverHeight": 768
     },
     {
       "id": "majoras-mask",
@@ -93,14 +103,19 @@
       ],
       "edition": "Original N64 · Music Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/majoras-mask.webp",
+      "cover": "assets/covers/majoras-mask-character.webp",
       "entry": "guides/majoras-mask/guide.txt",
       "download": "downloads/majoras-mask.zip",
       "sizeBytes": 55770483,
       "community": false,
       "added": "2026-11-30",
       "downloadBaseline": 756,
-      "updated": "2026-11-30"
+      "updated": "2026-11-30",
+      "coverStyle": "character",
+      "coverRendering": "smooth",
+      "coverCharacter": "Link",
+      "coverWidth": 609,
+      "coverHeight": 768
     },
     {
       "id": "super-mario-world",
@@ -118,7 +133,7 @@
       ],
       "edition": "Original SNES · Cartridge Secrets Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/super-mario-world.webp",
+      "cover": "assets/covers/super-mario-world-character.png",
       "entry": "guides/super-mario-world/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Super_Mario_World_Cartridge_Secrets_Edition.zip",
       "sizeBytes": 59606878,
@@ -139,7 +154,12 @@
         "htmlBytes": 86301365,
         "htmlSha256": "600e11ad6fa3801b7ccd0468e3652e11cff56486e7de7ca7062a9acab2c1a312",
         "format": "smw-cartridge"
-      }
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Mario",
+      "coverWidth": 16,
+      "coverHeight": 27
     },
     {
       "id": "pugsleys-scavenger-hunt",
@@ -157,7 +177,7 @@
       ],
       "edition": "Original SNES · ROM Atlas Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/pugsleys-scavenger-hunt.webp",
+      "cover": "assets/covers/pugsleys-scavenger-hunt-character.png",
       "entry": "guides/pugsleys-scavenger-hunt/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Pugsley_ROM_Atlas_Edition.zip",
       "sizeBytes": 15070890,
@@ -178,7 +198,12 @@
         "htmlBytes": 24464546,
         "htmlSha256": "7804b0d3c25a7afd4a8c42483c295a50c3062e01403442bffe052095602d768c",
         "format": "pugsley-rom"
-      }
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Pugsley Addams",
+      "coverWidth": 18,
+      "coverHeight": 32
     },
     {
       "id": "comix-zone",
@@ -196,7 +221,7 @@
       ],
       "edition": "Original Mega Drive / Genesis · ROM Research Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/comix-zone.webp",
+      "cover": "assets/covers/comix-zone-character.png",
       "entry": "guides/comix-zone/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/comix-zone-rom-research-2026-12-06/Comix_Zone_ROM_Research_Edition.zip",
       "sizeBytes": 21392777,
@@ -217,7 +242,12 @@
         "htmlBytes": 30593490,
         "htmlSha256": "e3978d06d7044599bb85612f2388152f45af7fb2587f89cf8d87b76d4799b545",
         "format": "comix-cartridge"
-      }
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Sketch Turner",
+      "coverWidth": 53,
+      "coverHeight": 68
     },
     {
       "id": "earthworm-jim",
@@ -235,7 +265,7 @@
       ],
       "edition": "Original SNES · Cartridge Secrets Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/earthworm-jim.webp",
+      "cover": "assets/covers/earthworm-jim-character.png",
       "entry": "guides/earthworm-jim/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/earthworm-jim-backgrounds-2026-12-06/Earthworm_Jim_Cartridge_Secrets_Edition.zip",
       "sizeBytes": 44963048,
@@ -257,7 +287,12 @@
         "htmlBytes": 60619003,
         "htmlSha256": "4d200d416d3885d00a93795e5b00636e69272a2cd16566ed2ffe88f69f1c9249",
         "format": "ewj-cartridge"
-      }
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Earthworm Jim",
+      "coverWidth": 42,
+      "coverHeight": 58
     },
     {
       "id": "earthworm-jim-2",
@@ -275,7 +310,7 @@
       ],
       "edition": "Original SNES · Cartridge Secrets Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/earthworm-jim-2.png",
+      "cover": "assets/covers/earthworm-jim-2-character.png",
       "entry": "guides/earthworm-jim-2/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/earthworm-jim-2-2026-12-06/Earthworm_Jim_2_Cartridge_Secrets_Edition.zip",
       "sizeBytes": 28039958,
@@ -293,7 +328,12 @@
         "htmlBytes": 39200851,
         "htmlSha256": "8a7c8f9362589e4533fdda2e26e25e7a485aec07a340c993318c19c8b62b3953",
         "format": "ewj2-cartridge"
-      }
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Earthworm Jim",
+      "coverWidth": 31,
+      "coverHeight": 59
     },
     {
       "id": "pitfall-the-mayan-adventure",
@@ -302,23 +342,42 @@
       "platform": "SNES",
       "year": 1994,
       "genre": "Platformer",
-      "description": "Explore all 11 SNES stages with native terrain maps, secret routes, a next-move guide and an expedition journal, with music that follows the adventure.",
+      "description": "Explore 14 extracted maps with original backgrounds and sprite markers, nine illustrated cartridge discoveries, animated game art and a complete saved expedition journal.",
       "features": [
-        "Native terrain maps",
-        "Secrets & lore",
-        "Saved journal",
-        "Music & sound"
+        "14 extracted maps",
+        "Hidden controls & glitches",
+        "Animated sprite cabinet",
+        "Saved journal & SNES music"
       ],
-      "edition": "Expedition Journal · Music Edition v1.0",
+      "edition": "Cartridge Research Edition",
       "author": "Copperfield Media",
-      "cover": "assets/covers/pitfall-the-mayan-adventure.jpg",
+      "cover": "assets/covers/pitfall-the-mayan-adventure-character.png",
       "entry": "guides/pitfall-the-mayan-adventure/guide.txt",
-      "download": "downloads/pitfall-the-mayan-adventure.zip",
-      "sizeBytes": 22354244,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/pitfall-rom-research-2026-12-06/Pitfall_The_Mayan_Adventure_ROM_Research_Edition.zip",
+      "sizeBytes": 47698109,
       "community": false,
       "added": "2026-11-30",
       "downloadBaseline": 58,
-      "updated": "2026-11-30"
+      "updated": "2026-12-06",
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Harry Jr",
+      "coverWidth": 30,
+      "coverHeight": 56,
+      "downloadSha256": "762654edbb2ad74b1f332f12f5d0d2c182942d29791b22d7d92acc42731b2af5",
+      "archiveName": "Pitfall_The_Mayan_Adventure_ROM_Research_Edition.zip",
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/pitfall-rom-research-2026-12-06/Pitfall_The_Mayan_Adventure_ROM_Research_Edition.zip",
+        "sizeBytes": 47698109,
+        "sha256": "762654edbb2ad74b1f332f12f5d0d2c182942d29791b22d7d92acc42731b2af5",
+        "htmlName": "Pitfall_The_Mayan_Adventure_ROM_Research_Edition.html",
+        "htmlBytes": 65892846,
+        "htmlSha256": "4dd8bbabd2b33ddb2d2485b124ee006a7a0174953397bc33142abb3391733d1e",
+        "format": "pitfall-cartridge"
+      },
+      "previousDownloads": [
+        "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-pitfall-the-mayan-adventure-4dbf8c76ecfada552991cee3/pitfall-the-mayan-adventure.zip"
+      ]
     },
     {
       "id": "perfect-dark",
@@ -336,7 +395,7 @@
       ],
       "edition": "Original N64 · Original 3D Atlas Edition v3.0",
       "author": "Copperfield Media",
-      "cover": "guides/perfect-dark/assets/art/hero-banner.jpg",
+      "cover": "assets/covers/perfect-dark-character.png",
       "entry": "guides/perfect-dark/guide.txt",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-01/Perfect_Dark_N64_Original_3D_Atlas_Edition_v3_0.zip",
       "sizeBytes": 40860342,
@@ -354,7 +413,12 @@
         "format": "pd-3d"
       },
       "downloadBaseline": 912,
-      "updated": "2026-12-01"
+      "updated": "2026-12-01",
+      "coverStyle": "character",
+      "coverRendering": "smooth",
+      "coverCharacter": "Joanna Dark",
+      "coverWidth": 564,
+      "coverHeight": 768
     }
   ]
 }

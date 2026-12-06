@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "covers": [
+    {
+      "guideId": "pokemon-ruby",
+      "character": "Groudon",
+      "path": "assets/covers/pokemon-ruby-character.png",
+      "width": 64,
+      "height": 60,
+      "rendering": "pixelated",
+      "sha256": "f68910e7049135da939b91a093442b7aebb385e49157ad0023512df229194793",
+      "provenance": {
+        "class": "supplied-ROM-native-extraction",
+        "credit": "Original Pokémon Ruby sprite © Nintendo / Game Freak / Creatures."
+      },
+      "sourceDimensions": [
+        64,
+        64
+      ],
+      "alphaCropBounds": [
+        0,
+        3,
+        64,
+        63
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "ocarina-of-time",
+      "character": "Young Link",
+      "path": "assets/covers/ocarina-of-time-character.webp",
+      "width": 561,
+      "height": 768,
+      "rendering": "smooth",
+      "sha256": "49f68607f4e9a43ac25cffcaf52f42d2ded7223efce6e75fee1ead687ac24eff",
+      "provenance": {
+        "class": "credited-original-character-art",
+        "credit": "Original Nintendo Ocarina of Time character artwork; retained from the guide.",
+        "sourceUrl": "https://zelda-temple.net/the-legend-of-zelda-ocarina-of-time-official-artwork/"
+      },
+      "sourceDimensions": [
+        1095,
+        1500
+      ],
+      "alphaCropBounds": [
+        0,
+        0,
+        1095,
+        1500
+      ],
+      "transformation": "Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide."
+    },
+    {
+      "guideId": "majoras-mask",
+      "character": "Link",
+      "path": "assets/covers/majoras-mask-character.webp",
+      "width": 609,
+      "height": 768,
+      "rendering": "smooth",
+      "sha256": "67510ee829ea7212a7309dbad9e11877eec25407e227d2073aeaddf445caea65",
+      "provenance": {
+        "class": "credited-original-character-art",
+        "credit": "Original Nintendo Majora’s Mask character artwork; retained from the guide.",
+        "sourceUrl": "https://www.puissance-zelda.com/6-Majoras_Mask/images/artworks"
+      },
+      "sourceDimensions": [
+        720,
+        909
+      ],
+      "alphaCropBounds": [
+        30,
+        37,
+        699,
+        880
+      ],
+      "transformation": "Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide."
+    },
+    {
+      "guideId": "super-mario-world",
+      "character": "Mario",
+      "path": "assets/covers/super-mario-world-character.png",
+      "width": 16,
+      "height": 27,
+      "rendering": "pixelated",
+      "sha256": "78c6b201b1afe300ecc1aa5370fdbed859409d13d82f1cae14ca485e2a6903ef",
+      "provenance": {
+        "provenanceClass": "supplied-ROM-native-OAM-extraction",
+        "originalAsset": "guides/super-mario-world/assets/rom/sprites/mario-super-run.png",
+        "sourceSha256": "006b1a1f0ead631c33901a4c0ad0d552ad195030427b1a0b8b33959d4f9c5559",
+        "credit": "Original Super Mario World game artwork © Nintendo. Native OAM captures from the supplied cartridge.",
+        "provenance": "Native PAL E1 Mario OAM animation captured during original movement code; power-up state selected for research.",
+        "collectionAssetId": "super-mario-world/mario-super-run"
+      },
+      "sourceDimensions": [
+        24,
+        36
+      ],
+      "alphaCropBounds": [
+        4,
+        5,
+        20,
+        32
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "pugsleys-scavenger-hunt",
+      "character": "Pugsley Addams",
+      "path": "assets/covers/pugsleys-scavenger-hunt-character.png",
+      "width": 18,
+      "height": 32,
+      "rendering": "pixelated",
+      "sha256": "e4fd82b2bbb4a34a3bdc5cd5ed8269203483fdf19b29695b961ead482e1983d3",
+      "provenance": {
+        "provenanceClass": "supplied-ROM-native-extraction",
+        "originalAsset": "guides/pugsleys-scavenger-hunt/assets/rom-embedded/d27b64466235022937f13556eeceec32a94bc8e0c51ed381b851c8f7fa3a2e7c.png",
+        "sourceSha256": "d27b64466235022937f13556eeceec32a94bc8e0c51ed381b851c8f7fa3a2e7c",
+        "credit": "Original The Addams Family: Pugsley’s Scavenger Hunt game artwork © Ocean and its respective licensors. Native cartridge graphics and palettes.",
+        "collectionAssetId": "pugsleys-scavenger-hunt/pugsley-standing"
+      },
+      "sourceDimensions": [
+        32,
+        32
+      ],
+      "alphaCropBounds": [
+        9,
+        0,
+        27,
+        32
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "comix-zone",
+      "character": "Sketch Turner",
+      "path": "assets/covers/comix-zone-character.png",
+      "width": 53,
+      "height": 68,
+      "rendering": "pixelated",
+      "sha256": "be3c85231e4237255006b4e3e15bb9c81ba546019000b781d64f7889bc03afdc",
+      "provenance": {
+        "provenanceClass": "supplied-rom-native-dictionary-extraction",
+        "originalAsset": "assets/romsprites/animated/sketch-ready.webp",
+        "sourceSha256": "089a6eae4aea3714751ddffa8d3ada8d94b1fd9d077f3d2b3e7d770a5d8418ca",
+        "credit": "Original Comix Zone game artwork © SEGA; extracted from supplied USA ROM.",
+        "romSha1": "e8747eefdf61172be9da8787ba5be447ec73180f",
+        "romExtraction": {
+          "source": "Supplied Comix Zone (USA) ROM",
+          "romSha1": "e8747eefdf61172be9da8787ba5be447ec73180f",
+          "method": "Native ULTComp tile decoding and ROM sprite-piece composition",
+          "dictionaryOffset": "0x075D42",
+          "decoderOffset": "0x00279C",
+          "mappingTableOffset": "0x000CE6",
+          "frameIndices": [
+            178,
+            179,
+            180,
+            179
+          ],
+          "framePointers": [
+            "0x1B3E96",
+            "0x1B3F12",
+            "0x1B3F8E",
+            "0x1B3F12"
+          ],
+          "paletteContext": {
+            "page": 1,
+            "worldY": 176,
+            "enemyPalette": null,
+            "mdWords": [
+              0,
+              0,
+              1538,
+              1574,
+              2122,
+              2700,
+              1198,
+              110,
+              40,
+              4,
+              518,
+              3784,
+              3140,
+              3202,
+              3240,
+              3822,
+              0,
+              0,
+              1536,
+              2086,
+              2662,
+              3754,
+              1162,
+              1088,
+              2082,
+              1024,
+              96,
+              224,
+              2116,
+              576,
+              1152,
+              3822,
+              1124,
+              0,
+              38,
+              586,
+              1710,
+              64,
+              98,
+              708,
+              1092,
+              2150,
+              2632,
+              3788,
+              8,
+              14,
+              718,
+              3822,
+              3584,
+              0,
+              38,
+              586,
+              1676,
+              2254,
+              546,
+              1092,
+              2184,
+              2764,
+              8,
+              14,
+              238,
+              128,
+              224,
+              3822
+            ]
+          },
+          "transparency": "Native pixel index zero",
+          "colorExpansion": "Genesis Plus GX normal intensity, 3-bit channels multiplied by 34",
+          "scale": "Native pixel dimensions; no resampling",
+          "animation": {
+            "method": "Native animation loop and runtime confirmed",
+            "romOffset": "0x130E3C",
+            "runtimeTrace": "work/assets/traces/attack.json"
+          },
+          "compositeFrames": null
+        },
+        "collectionAssetId": "comix-zone/native/sketch-ready"
+      },
+      "sourceDimensions": [
+        56,
+        76
+      ],
+      "alphaCropBounds": [
+        0,
+        4,
+        53,
+        72
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "earthworm-jim",
+      "character": "Earthworm Jim",
+      "path": "assets/covers/earthworm-jim-character.png",
+      "width": 42,
+      "height": 58,
+      "rendering": "pixelated",
+      "sha256": "7551d1866825808fd49a19b0a9c09276b1a79eb110d1596253d11f21df1f7aa5",
+      "provenance": {
+        "provenanceClass": "supplied-ROM-native-OAM-extraction",
+        "originalAsset": "guides/earthworm-jim/assets/sprites/jim-intro-flex.png",
+        "sourceSha256": "391bd2eba3c7c551f6ef26fcb54709a008fb2684b8645c819d9505e68505617a",
+        "credit": "Original Earthworm Jim game artwork © Shiny Entertainment / Playmates and respective rights holders. Native OAM tiles, palettes and captured animation frames.",
+        "provenance": {
+          "method": "Native OAM decode",
+          "sequence": "Copyright-screen Jim introduction",
+          "frameAfterPowerOn": [
+            340,
+            444
+          ],
+          "sampleEveryFrames": 4,
+          "input": "No controller input"
+        },
+        "romSha256": "4579e437279f79eedd6b9cf648a814df2ab2c83d937a1bcec1578d28965fb9a0",
+        "collectionAssetId": "earthworm-jim/jim-intro-flex"
+      },
+      "sourceDimensions": [
+        67,
+        62
+      ],
+      "alphaCropBounds": [
+        13,
+        3,
+        55,
+        61
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "earthworm-jim-2",
+      "character": "Earthworm Jim",
+      "path": "assets/covers/earthworm-jim-2-character.png",
+      "width": 31,
+      "height": 59,
+      "rendering": "pixelated",
+      "sha256": "b42b5e135521146ebc47ab2fcf2ad2c60d2d21879329d7abba7f85d94c28f7cc",
+      "provenance": {
+        "provenanceClass": "supplied-ROM-native-OAM-extraction",
+        "originalAsset": "guides/earthworm-jim-2/assets/sprites/jim-idle.webp",
+        "sourceSha256": "8ed243d9c02ad6797bc9519ae3b39997f98a3b2b15a7134505c6ff3f6ea775f1",
+        "credit": "Original Earthworm Jim 2 game artwork © Shiny Entertainment / Playmates and respective rights holders. Native OAM tiles, palettes and captured animation frames.",
+        "provenance": {
+          "method": "Native 4bpp SNES OAM tiles and original CGRAM palette; action performed with original controls in Anything but Tangerines",
+          "sourceState": "work/maps/captures/fresh-b.state",
+          "captureScript": "toolkit/assets/capture_actions.py",
+          "inputSequence": "idle",
+          "emulatedFrameRange": [
+            3,
+            180
+          ],
+          "sampleIntervalFrames": 3,
+          "oamSelection": "Non-HUD, bank 0, palette 1, tile index below 64; hidden off-screen slots excluded",
+          "alignment": "Player anchor WRAM4514/4516 minus camera4470/4472 minus4096",
+          "cropBounds": [
+            112,
+            83,
+            144,
+            146
+          ],
+          "rgbaRoundTripVerified": true
+        },
+        "romSha256": "10eadaab168707829418702386e1bcedd2619d9bbefc37cf31c4118313bcf6de",
+        "collectionAssetId": "earthworm-jim-2/jim-idle"
+      },
+      "sourceDimensions": [
+        32,
+        63
+      ],
+      "alphaCropBounds": [
+        1,
+        3,
+        32,
+        62
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "pitfall-the-mayan-adventure",
+      "character": "Harry Jr",
+      "path": "assets/covers/pitfall-the-mayan-adventure-character.png",
+      "width": 30,
+      "height": 56,
+      "rendering": "pixelated",
+      "sha256": "2ea477d826b9e4464eb8f2a1d69355b37edbfba3c9597ef76c8c1341de54d583",
+      "provenance": {
+        "class": "supplied-ROM-native-OAM-extraction",
+        "credit": "Original Pitfall: The Mayan Adventure sprite © Activision / Redline Games.",
+        "romSha256": "e03d117d8b3093b0bbad5224638f85378b254b81eb304e506a732b4338802e0f",
+        "method": "Native SNES VRAM/CGRAM/OAM composite; palette index zero supplies transparency."
+      },
+      "sourceDimensions": [
+        30,
+        56
+      ],
+      "alphaCropBounds": [
+        0,
+        0,
+        30,
+        56
+      ],
+      "transformation": "Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw."
+    },
+    {
+      "guideId": "perfect-dark",
+      "character": "Joanna Dark",
+      "path": "assets/covers/perfect-dark-character.png",
+      "width": 564,
+      "height": 768,
+      "rendering": "smooth",
+      "sha256": "09a4f3a7f885df5d4f63cd6dfc01d7c0449ad182d31081abc645a6ac25a37588",
+      "provenance": {
+        "class": "existing-guide-illustrative-character-cutout",
+        "credit": "Original Perfect Dark imagery © Rare / Nintendo. Existing AI-assisted background removal from an original Nintendo N64 screenshot; illustrative cutout retained from the guide.",
+        "sourceUrl": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Perfect-Dark-269635.html"
+      },
+      "sourceDimensions": [
+        1086,
+        1448
+      ],
+      "alphaCropBounds": [
+        41,
+        21,
+        1072,
+        1424
+      ],
+      "transformation": "Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide."
+    }
+  ]
+}

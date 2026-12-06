@@ -240,6 +240,8 @@
     function card(guide) {
       const article = element('article', 'guide-card');
       article.dataset.guide = guide.id;
+      if (guide.coverStyle === 'character') article.dataset.coverStyle = 'character';
+      if (guide.coverRendering === 'pixelated') article.dataset.coverRendering = 'pixelated';
       const play = playerURL(guide.id);
       const art = element('a', 'card-art');
       art.href = play;
@@ -253,8 +255,8 @@
         image.alt = '';
         image.loading = 'lazy';
         image.decoding = 'async';
-        image.width = 720;
-        image.height = 400;
+        image.width = guide.coverWidth || 720;
+        image.height = guide.coverHeight || 400;
         image.addEventListener('error', () => image.replaceWith(element('span', 'art-placeholder', initials)), { once: true });
         art.append(image);
       } else art.append(element('span', 'art-placeholder', initials));

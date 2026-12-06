@@ -1,62 +1,266 @@
 [
   {
+    "guide": "pokemon-ruby",
+    "cover": "assets/covers/pokemon-ruby-character.png",
+    "character": "Groudon",
+    "sourceAsset": "guides/pokemon-ruby/assets/pokemon/383-groudon-front.png",
+    "note": "Original Pokémon Ruby sprite © Nintendo / Game Freak / Creatures. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "class": "supplied-ROM-native-extraction",
+      "credit": "Original Pokémon Ruby sprite © Nintendo / Game Freak / Creatures."
+    }
+  },
+  {
     "guide": "ocarina-of-time",
-    "cover": "assets/covers/ocarina-of-time.webp",
-    "sourceAsset": "guides/ocarina-of-time/assets/art/oot_link_and_epona_artwork_723.webp",
-    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+    "cover": "assets/covers/ocarina-of-time-character.webp",
+    "character": "Young Link",
+    "sourceAsset": "guides/ocarina-of-time/assets/art/young_link_727.webp",
+    "note": "Original Nintendo Ocarina of Time character artwork; retained from the guide. Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide.",
+    "provenance": {
+      "class": "credited-original-character-art",
+      "credit": "Original Nintendo Ocarina of Time character artwork; retained from the guide.",
+      "sourceUrl": "https://zelda-temple.net/the-legend-of-zelda-ocarina-of-time-official-artwork/"
+    }
   },
   {
     "guide": "majoras-mask",
-    "cover": "assets/covers/majoras-mask.webp",
-    "sourceAsset": "guides/majoras-mask/assets/art/art_020.webp",
-    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+    "cover": "assets/covers/majoras-mask-character.webp",
+    "character": "Link",
+    "sourceAsset": "guides/majoras-mask/assets/art/art_009.webp",
+    "note": "Original Nintendo Majora’s Mask character artwork; retained from the guide. Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide.",
+    "provenance": {
+      "class": "credited-original-character-art",
+      "credit": "Original Nintendo Majora’s Mask character artwork; retained from the guide.",
+      "sourceUrl": "https://www.puissance-zelda.com/6-Majoras_Mask/images/artworks"
+    }
   },
   {
     "guide": "super-mario-world",
-    "cover": "assets/covers/super-mario-world.webp",
-    "sourceAsset": "guides/super-mario-world/assets/art/dinosaur_land.png",
-    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+    "cover": "assets/covers/super-mario-world-character.png",
+    "character": "Mario",
+    "sourceAsset": "guides/super-mario-world/assets/rom/sprites/mario-super-run.png",
+    "note": "Original Super Mario World game artwork © Nintendo. Native OAM captures from the supplied cartridge. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "provenanceClass": "supplied-ROM-native-OAM-extraction",
+      "originalAsset": "guides/super-mario-world/assets/rom/sprites/mario-super-run.png",
+      "sourceSha256": "006b1a1f0ead631c33901a4c0ad0d552ad195030427b1a0b8b33959d4f9c5559",
+      "credit": "Original Super Mario World game artwork © Nintendo. Native OAM captures from the supplied cartridge.",
+      "provenance": "Native PAL E1 Mario OAM animation captured during original movement code; power-up state selected for research.",
+      "collectionAssetId": "super-mario-world/mario-super-run"
+    }
   },
   {
     "guide": "pugsleys-scavenger-hunt",
-    "cover": "assets/covers/pugsleys-scavenger-hunt.webp",
-    "sourceAsset": "guides/pugsleys-scavenger-hunt/assets/art/cover.jpg",
-    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+    "cover": "assets/covers/pugsleys-scavenger-hunt-character.png",
+    "character": "Pugsley Addams",
+    "sourceAsset": "guides/pugsleys-scavenger-hunt/assets/rom-embedded/d27b64466235022937f13556eeceec32a94bc8e0c51ed381b851c8f7fa3a2e7c.png",
+    "note": "Original The Addams Family: Pugsley’s Scavenger Hunt game artwork © Ocean and its respective licensors. Native cartridge graphics and palettes. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "provenanceClass": "supplied-ROM-native-extraction",
+      "originalAsset": "guides/pugsleys-scavenger-hunt/assets/rom-embedded/d27b64466235022937f13556eeceec32a94bc8e0c51ed381b851c8f7fa3a2e7c.png",
+      "sourceSha256": "d27b64466235022937f13556eeceec32a94bc8e0c51ed381b851c8f7fa3a2e7c",
+      "credit": "Original The Addams Family: Pugsley’s Scavenger Hunt game artwork © Ocean and its respective licensors. Native cartridge graphics and palettes.",
+      "collectionAssetId": "pugsleys-scavenger-hunt/pugsley-standing"
+    }
   },
   {
     "guide": "comix-zone",
-    "cover": "assets/covers/comix-zone.webp",
-    "sourceAsset": "guides/comix-zone/assets/sprites/cover_europe.jpg",
-    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
+    "cover": "assets/covers/comix-zone-character.png",
+    "character": "Sketch Turner",
+    "sourceAsset": "assets/romsprites/animated/sketch-ready.webp",
+    "note": "Original Comix Zone game artwork © SEGA; extracted from supplied USA ROM. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "provenanceClass": "supplied-rom-native-dictionary-extraction",
+      "originalAsset": "assets/romsprites/animated/sketch-ready.webp",
+      "sourceSha256": "089a6eae4aea3714751ddffa8d3ada8d94b1fd9d077f3d2b3e7d770a5d8418ca",
+      "credit": "Original Comix Zone game artwork © SEGA; extracted from supplied USA ROM.",
+      "romSha1": "e8747eefdf61172be9da8787ba5be447ec73180f",
+      "romExtraction": {
+        "source": "Supplied Comix Zone (USA) ROM",
+        "romSha1": "e8747eefdf61172be9da8787ba5be447ec73180f",
+        "method": "Native ULTComp tile decoding and ROM sprite-piece composition",
+        "dictionaryOffset": "0x075D42",
+        "decoderOffset": "0x00279C",
+        "mappingTableOffset": "0x000CE6",
+        "frameIndices": [
+          178,
+          179,
+          180,
+          179
+        ],
+        "framePointers": [
+          "0x1B3E96",
+          "0x1B3F12",
+          "0x1B3F8E",
+          "0x1B3F12"
+        ],
+        "paletteContext": {
+          "page": 1,
+          "worldY": 176,
+          "enemyPalette": null,
+          "mdWords": [
+            0,
+            0,
+            1538,
+            1574,
+            2122,
+            2700,
+            1198,
+            110,
+            40,
+            4,
+            518,
+            3784,
+            3140,
+            3202,
+            3240,
+            3822,
+            0,
+            0,
+            1536,
+            2086,
+            2662,
+            3754,
+            1162,
+            1088,
+            2082,
+            1024,
+            96,
+            224,
+            2116,
+            576,
+            1152,
+            3822,
+            1124,
+            0,
+            38,
+            586,
+            1710,
+            64,
+            98,
+            708,
+            1092,
+            2150,
+            2632,
+            3788,
+            8,
+            14,
+            718,
+            3822,
+            3584,
+            0,
+            38,
+            586,
+            1676,
+            2254,
+            546,
+            1092,
+            2184,
+            2764,
+            8,
+            14,
+            238,
+            128,
+            224,
+            3822
+          ]
+        },
+        "transparency": "Native pixel index zero",
+        "colorExpansion": "Genesis Plus GX normal intensity, 3-bit channels multiplied by 34",
+        "scale": "Native pixel dimensions; no resampling",
+        "animation": {
+          "method": "Native animation loop and runtime confirmed",
+          "romOffset": "0x130E3C",
+          "runtimeTrace": "work/assets/traces/attack.json"
+        },
+        "compositeFrames": null
+      },
+      "collectionAssetId": "comix-zone/native/sketch-ready"
+    }
   },
   {
     "guide": "earthworm-jim",
-    "cover": "assets/covers/earthworm-jim.webp",
-    "sourceAsset": "guides/earthworm-jim/assets/art/jim-cutout.png",
-    "note": "Thumbnail derived from the existing guide artwork. Original asset provenance and credits remain inside the guide; game art belongs to its respective rights holders."
-  },
-  {
-    "guide": "pitfall-the-mayan-adventure",
-    "cover": "assets/covers/pitfall-the-mayan-adventure.jpg",
-    "sourceAsset": "https://snescentral.com/0/5/5/0550/SNS-APAE-USA-box-front.jpg",
-    "note": "Original Activision packaging; scan preserved by SNES Central. Cover extracted unchanged from the supplied Expedition Journal. Provenance and credits remain inside the guide."
-  },
-  {
-    "guide": "perfect-dark",
-    "cover": "guides/perfect-dark/assets/art/hero-banner.jpg",
-    "sourceAsset": "assets/art/hero-banner.jpg",
-    "note": "Existing artwork embedded in the owner-supplied Perfect Dark Original 3D Atlas Edition v3.0. See the guide’s source notices and artwork credits; original game art belongs to the respective rights holders."
+    "cover": "assets/covers/earthworm-jim-character.png",
+    "character": "Earthworm Jim",
+    "sourceAsset": "guides/earthworm-jim/assets/sprites/jim-intro-flex.png",
+    "note": "Original Earthworm Jim game artwork © Shiny Entertainment / Playmates and respective rights holders. Native OAM tiles, palettes and captured animation frames. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "provenanceClass": "supplied-ROM-native-OAM-extraction",
+      "originalAsset": "guides/earthworm-jim/assets/sprites/jim-intro-flex.png",
+      "sourceSha256": "391bd2eba3c7c551f6ef26fcb54709a008fb2684b8645c819d9505e68505617a",
+      "credit": "Original Earthworm Jim game artwork © Shiny Entertainment / Playmates and respective rights holders. Native OAM tiles, palettes and captured animation frames.",
+      "provenance": {
+        "method": "Native OAM decode",
+        "sequence": "Copyright-screen Jim introduction",
+        "frameAfterPowerOn": [
+          340,
+          444
+        ],
+        "sampleEveryFrames": 4,
+        "input": "No controller input"
+      },
+      "romSha256": "4579e437279f79eedd6b9cf648a814df2ab2c83d937a1bcec1578d28965fb9a0",
+      "collectionAssetId": "earthworm-jim/jim-intro-flex"
+    }
   },
   {
     "guide": "earthworm-jim-2",
-    "cover": "assets/covers/earthworm-jim-2.png",
-    "sourceAsset": "guides/earthworm-jim-2/assets/art/title-jim2.png",
-    "note": "Original SNES Earthworm Jim 2 title emblem, decoded from mode-4 BG1 and its original palette in the supplied USA revision-0 cartridge. Existing native 112 × 205 cutout copied unchanged from the Cartridge Secrets Edition; extraction and original rights credits remain inside the guide."
+    "cover": "assets/covers/earthworm-jim-2-character.png",
+    "character": "Earthworm Jim",
+    "sourceAsset": "guides/earthworm-jim-2/assets/sprites/jim-idle.webp",
+    "note": "Original Earthworm Jim 2 game artwork © Shiny Entertainment / Playmates and respective rights holders. Native OAM tiles, palettes and captured animation frames. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "provenanceClass": "supplied-ROM-native-OAM-extraction",
+      "originalAsset": "guides/earthworm-jim-2/assets/sprites/jim-idle.webp",
+      "sourceSha256": "8ed243d9c02ad6797bc9519ae3b39997f98a3b2b15a7134505c6ff3f6ea775f1",
+      "credit": "Original Earthworm Jim 2 game artwork © Shiny Entertainment / Playmates and respective rights holders. Native OAM tiles, palettes and captured animation frames.",
+      "provenance": {
+        "method": "Native 4bpp SNES OAM tiles and original CGRAM palette; action performed with original controls in Anything but Tangerines",
+        "sourceState": "work/maps/captures/fresh-b.state",
+        "captureScript": "toolkit/assets/capture_actions.py",
+        "inputSequence": "idle",
+        "emulatedFrameRange": [
+          3,
+          180
+        ],
+        "sampleIntervalFrames": 3,
+        "oamSelection": "Non-HUD, bank 0, palette 1, tile index below 64; hidden off-screen slots excluded",
+        "alignment": "Player anchor WRAM4514/4516 minus camera4470/4472 minus4096",
+        "cropBounds": [
+          112,
+          83,
+          144,
+          146
+        ],
+        "rgbaRoundTripVerified": true
+      },
+      "romSha256": "10eadaab168707829418702386e1bcedd2619d9bbefc37cf31c4118313bcf6de",
+      "collectionAssetId": "earthworm-jim-2/jim-idle"
+    }
   },
   {
-    "guide": "pokemon-ruby",
-    "cover": "assets/covers/pokemon-ruby.png",
-    "sourceAsset": "guides/pokemon-ruby/assets/pokemon/383-groudon-front.png",
-    "note": "Original Groudon front sprite decoded from the supplied English Pokémon Ruby AXVE revision-0 cartridge. The native transparent image is copied unchanged; extraction evidence and original game-art credits remain in the guide."
+    "guide": "pitfall-the-mayan-adventure",
+    "cover": "assets/covers/pitfall-the-mayan-adventure-character.png",
+    "character": "Harry Jr",
+    "sourceAsset": "guides/pitfall-the-mayan-adventure/assets/sprites/harry-jr-standing/poster.png",
+    "note": "Original Pitfall: The Mayan Adventure sprite © Activision / Redline Games. Transparent outer padding trimmed to the alpha bounds; native visible pixels retained exactly, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "class": "supplied-ROM-native-OAM-extraction",
+      "credit": "Original Pitfall: The Mayan Adventure sprite © Activision / Redline Games.",
+      "romSha256": "e03d117d8b3093b0bbad5224638f85378b254b81eb304e506a732b4338802e0f",
+      "method": "Native SNES VRAM/CGRAM/OAM composite; palette index zero supplies transparency."
+    }
+  },
+  {
+    "guide": "perfect-dark",
+    "cover": "assets/covers/perfect-dark-character.png",
+    "character": "Joanna Dark",
+    "sourceAsset": "guides/perfect-dark/assets/art/hero-joanna.png",
+    "note": "Original Perfect Dark imagery © Rare / Nintendo. Existing AI-assisted background removal from an original Nintendo N64 screenshot; illustrative cutout retained from the guide. Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide.",
+    "provenance": {
+      "class": "existing-guide-illustrative-character-cutout",
+      "credit": "Original Perfect Dark imagery © Rare / Nintendo. Existing AI-assisted background removal from an original Nintendo N64 screenshot; illustrative cutout retained from the guide.",
+      "sourceUrl": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Perfect-Dark-269635.html"
+    }
   }
 ]

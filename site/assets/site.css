@@ -45,3 +45,20 @@
 /* Original Ruby cartridge sprite, shown with crisp native pixels. */
 .guide-card[data-guide="pokemon-ruby"] .card-art{background:radial-gradient(ellipse at 50% 50%,#9b413c77,#251e2b 80%)}
 .guide-card[data-guide="pokemon-ruby"] .card-art img{object-fit:contain;object-position:center;padding:18px;image-rendering:pixelated}
+
+/* Character shelf: transparent original sprites and credited character cutouts. */
+.guide-card[data-cover-style="character"] .card-art{isolation:isolate;background:radial-gradient(ellipse at 50% 44%,var(--cover-glow,#476a6559),var(--cover-ground,#142a2c) 82%)}
+.guide-card[data-cover-style="character"] .card-art::before{content:"";position:absolute;left:28%;right:28%;bottom:17px;height:15px;border-radius:50%;background:#030b1360;filter:blur(8px);z-index:-1}
+.guide-card[data-cover-style="character"] .card-art::after{background:none;pointer-events:none}
+.guide-card[data-cover-style="character"] .card-art img{display:block;object-fit:contain;object-position:center;padding:21px 42px 27px;filter:drop-shadow(0 4px 3px #0005)}
+.guide-card[data-cover-rendering="pixelated"] .card-art img{image-rendering:pixelated}
+.guide-card[data-guide="pokemon-ruby"]{--cover-glow:#a14e4977;--cover-ground:#2a1e2b}
+.guide-card[data-guide="ocarina-of-time"]{--cover-glow:#6d85525e;--cover-ground:#182e2b}
+.guide-card[data-guide="majoras-mask"]{--cover-glow:#72586b77;--cover-ground:#282132}
+.guide-card[data-guide="super-mario-world"]{--cover-glow:#3c828370;--cover-ground:#15303a}
+.guide-card[data-guide="pugsleys-scavenger-hunt"]{--cover-glow:#74634e70;--cover-ground:#282233}
+.guide-card[data-guide="comix-zone"]{--cover-glow:#a58a3f66;--cover-ground:#363039}
+.guide-card[data-guide="earthworm-jim"]{--cover-glow:#6a7b9266;--cover-ground:#202e42}
+.guide-card[data-guide="earthworm-jim-2"]{--cover-glow:#758b7a66;--cover-ground:#273c3d}
+.guide-card[data-guide="pitfall-the-mayan-adventure"]{--cover-glow:#75835266;--cover-ground:#24342a}
+.guide-card[data-guide="perfect-dark"]{--cover-glow:#52677c77;--cover-ground:#202a37}

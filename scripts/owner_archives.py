@@ -30,6 +30,7 @@ CARTRIDGE_FORMATS = {
     'ewj-cartridge': ('ewj', '__EWJ_ASSETS__'),
     'smw-cartridge': ('smw', '__SMW_ASSETS__'),
     'comix-cartridge': ('comix', '__COMIX_ASSETS__'),
+    'pitfall-cartridge': ('pitfall', '__PITFALL_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
