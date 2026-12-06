@@ -395,6 +395,32 @@
         1424
       ],
       "transformation": "Transparent outer padding trimmed; large character illustration resized proportionally to at most 768 pixels for the library card. Original full-resolution artwork remains in its guide."
+    },
+    {
+      "guideId": "super-james-pond-snes",
+      "character": "James Pond",
+      "path": "assets/covers/super-james-pond-snes-character.png",
+      "width": 190,
+      "height": 171,
+      "rendering": "pixelated",
+      "sha256": "816850a54abc976a8be22ebe550653e230214e63758c988e7be8fd9f6d791932",
+      "provenance": {
+        "class": "supplied-ROM-native-title-tile-extraction",
+        "credit": "Original Super James Pond artwork © Millennium / Vectordean, 1993.",
+        "romSha256": "3f8efb19eae68f24feb42c018b7dc7a819bfd8d993ab36899681caa7ee94b06e",
+        "method": "Original SNES title-screen BG1 tilemap and RGB555 palette; character isolated with a documented palette and outline alpha mask. Every retained RGBA pixel matches the decoded title."
+      },
+      "sourceDimensions": [
+        256,
+        256
+      ],
+      "alphaCropBounds": [
+        20,
+        28,
+        210,
+        199
+      ],
+      "transformation": "Original circle, wordmark and copyright removed through a documented alpha mask; retained native pixels unchanged, with no resizing, recolouring or redraw."
     }
   ]
 }

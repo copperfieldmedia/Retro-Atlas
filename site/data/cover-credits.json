@@ -262,5 +262,18 @@
       "credit": "Original Perfect Dark imagery © Rare / Nintendo. Existing AI-assisted background removal from an original Nintendo N64 screenshot; illustrative cutout retained from the guide.",
       "sourceUrl": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Perfect-Dark-269635.html"
     }
+  },
+  {
+    "guide": "super-james-pond-snes",
+    "cover": "assets/covers/super-james-pond-snes-character.png",
+    "character": "James Pond",
+    "sourceAsset": "guides/super-james-pond-snes/assets/art/title-james-character.png",
+    "note": "Original Super James Pond artwork © Millennium / Vectordean, 1993. Original circle, wordmark and copyright removed through a documented alpha mask; retained native pixels unchanged, with no resizing, recolouring or redraw.",
+    "provenance": {
+      "class": "supplied-ROM-native-title-tile-extraction",
+      "credit": "Original Super James Pond artwork © Millennium / Vectordean, 1993.",
+      "romSha256": "3f8efb19eae68f24feb42c018b7dc7a819bfd8d993ab36899681caa7ee94b06e",
+      "method": "Original SNES title-screen BG1 tilemap and RGB555 palette; character isolated with a documented palette and outline alpha mask. Every retained RGBA pixel matches the decoded title."
+    }
   }
 ]

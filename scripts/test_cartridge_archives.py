@@ -55,7 +55,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -75,6 +75,34 @@ class CartridgeArchives(unittest.TestCase):
                 self.assertFalse((root / 'assets/notices.txt').exists())
                 self.assertIn(('old=globalThis.__' + prefix.upper() + '_ASSETS__').encode(), hosted)
 
+    def test_pond_retains_sprite_json_inert_without_enabling_other_formats(self):
+        metadata = b'{"id":"james-running","frameCount":6}'
+        records = [
+            ('assets/sprites/james-running/poster.png', 'image/png', b'native pixels', False),
+            ('assets/sprites/james-running/metadata.json', 'application/json', metadata, True),
+        ]
+        source, loader = native_document('pond', records)
+        json_block = re.search(rb'<script type="application/octet-stream" id="pond-embedded-0001">.*?</script>', source).group(0)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            count, total, _ = split_embedded(source, root, 'pond-cartridge')
+            self.assertEqual((count, total), (1, len(b'native pixels')))
+            self.assertFalse((root / records[1][0]).exists())
+            hosted = (root / 'guide.txt').read_bytes()
+            self.assertIn(json_block, hosted)
+            self.assertIn(loader, hosted)
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall'):
+            legacy, _ = native_document(prefix, [records[1]])
+            with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
+                    split_embedded(legacy, Path(directory), prefix + '-cartridge')
+        for mime in ('text/html', 'application/javascript'):
+            changed, _ = native_document('pond', [(records[1][0], mime, metadata, True)])
+            with self.subTest(mime=mime), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
+                    split_embedded(changed, Path(directory), 'pond-cartridge')
+                self.assertFalse(list(Path(directory).rglob('*')))
+
     def test_cartridge_rejects_changed_lengths_truncated_streams_and_mime(self):
         source, _ = native_document('ewj', [('assets/a.png', 'image/png', b'P' * 80, True)])
         bad_sources = [
@@ -93,7 +121,7 @@ class CartridgeArchives(unittest.TestCase):
                     split_embedded(candidate, Path(directory), 'ewj-cartridge')
 
     def test_cartridge_retains_strict_manifest_identity(self):
-        for prefix in ('smw', 'comix', 'pitfall'):
+        for prefix in ('smw', 'comix', 'pitfall', 'pond'):
             source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
             global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
             loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()

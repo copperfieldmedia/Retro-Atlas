@@ -31,6 +31,7 @@ CARTRIDGE_FORMATS = {
     'smw-cartridge': ('smw', '__SMW_ASSETS__'),
     'comix-cartridge': ('comix', '__COMIX_ASSETS__'),
     'pitfall-cartridge': ('pitfall', '__PITFALL_ASSETS__'),
+    'pond-cartridge': ('pond', '__POND_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
@@ -380,6 +381,10 @@ def split_embedded(html, root, kind):
                 or str(path)!=name or not 0<rec['bytes']<=MAX_ASSET):
             raise ValueError('Unsafe or oversized owner asset: '+name)
         if path.suffix not in MIME:
+            # Pond's native sprite metadata stays inside the checksum-pinned
+            # inert HTML; only passive image/audio bytes become public files.
+            if kind == 'pond-cartridge' and path.suffix == '.json' and rec['mime'] == 'application/json':
+                continue
             if path.suffix not in {'.svg','.txt','.ttf'}:
                 raise ValueError('Unknown embedded asset type: '+name)
             continue

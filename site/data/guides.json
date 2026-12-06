@@ -420,6 +420,48 @@
       "coverCharacter": "Joanna Dark",
       "coverWidth": 564,
       "coverHeight": 768
+    },
+    {
+      "id": "super-james-pond-snes",
+      "title": "Super James Pond",
+      "subtitle": "Operation Toy Factory",
+      "platform": "SNES",
+      "year": 1993,
+      "genre": "Platformer",
+      "description": "Explore 81 original cartridge maps with level backgrounds and sprite markers, 12 researched secret files, 36 native animations and a saved mission through the toy factory.",
+      "features": [
+        "81 original cartridge maps",
+        "Hidden routes & pickup codes",
+        "36 native sprite animations",
+        "Saved mission & SNES music"
+      ],
+      "edition": "ROM Research Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/super-james-pond-snes-character.png",
+      "entry": "guides/super-james-pond-snes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-james-pond-rom-research-2026-12-06/Super_James_Pond_ROM_Research_Edition.zip",
+      "sizeBytes": 26538818,
+      "community": false,
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "downloadBaseline": 0,
+      "downloadSha256": "b5542f025311dd7b3b23cc54dcbd46c66b3debe7df997c036c96289937af2ad9",
+      "archiveName": "Super_James_Pond_ROM_Research_Edition.zip",
+      "hostedBytes": 42234197,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-james-pond-rom-research-2026-12-06/Super_James_Pond_ROM_Research_Edition.zip",
+        "sizeBytes": 26538818,
+        "sha256": "b5542f025311dd7b3b23cc54dcbd46c66b3debe7df997c036c96289937af2ad9",
+        "htmlName": "Super_James_Pond_ROM_Research_Edition.html",
+        "htmlBytes": 37483308,
+        "htmlSha256": "faafb6b93997047d188d802d2073a9dec88ad9c17ebfc9bb7f36ec5831ce6468",
+        "format": "pond-cartridge"
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "James Pond",
+      "coverWidth": 190,
+      "coverHeight": 171
     }
   ]
 }
