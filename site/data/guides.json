@@ -187,23 +187,37 @@
       "platform": "Mega Drive",
       "year": 1995,
       "genre": "Beat ’em up",
-      "description": "Read the panels, choose your route and keep Roadkill close. Six comic-page maps, hidden items and branching walkthroughs.",
+      "description": "Explore six maps rebuilt from the cartridge, 416 native placements and all twelve Roadkill secrets, with restored developer controls and an animated sprite cabinet.",
       "features": [
-        "Branching routes",
-        "Comic-page maps",
-        "Roadkill secrets",
-        "Music & sound"
+        "6 native comic-page maps",
+        "416 sprite placements",
+        "Hidden developer controls",
+        "Animated sprite cabinet"
       ],
-      "edition": "Original Mega Drive / Genesis",
+      "edition": "Original Mega Drive / Genesis · ROM Research Edition",
       "author": "Copperfield Media",
       "cover": "assets/covers/comix-zone.webp",
       "entry": "guides/comix-zone/guide.txt",
-      "download": "downloads/comix-zone.zip",
-      "sizeBytes": 17799419,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/comix-zone-rom-research-2026-12-06/Comix_Zone_ROM_Research_Edition.zip",
+      "sizeBytes": 21392777,
       "community": false,
       "added": "2026-11-30",
       "downloadBaseline": 96,
-      "updated": "2026-11-30"
+      "updated": "2026-12-06",
+      "downloadSha256": "401ea3cc4beb40c5ac755d418de3d82fa3f03e81524d634abbd359a77567cf55",
+      "hostedBytes": 24757012,
+      "previousDownloads": [
+        "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-companions-a6f5c35a861a4486cfce12f3/comix-zone.zip"
+      ],
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/comix-zone-rom-research-2026-12-06/Comix_Zone_ROM_Research_Edition.zip",
+        "sizeBytes": 21392777,
+        "sha256": "401ea3cc4beb40c5ac755d418de3d82fa3f03e81524d634abbd359a77567cf55",
+        "htmlName": "Comix_Zone_ROM_Research_Edition.html",
+        "htmlBytes": 30593490,
+        "htmlSha256": "e3978d06d7044599bb85612f2388152f45af7fb2587f89cf8d87b76d4799b545",
+        "format": "comix-cartridge"
+      }
     },
     {
       "id": "earthworm-jim",

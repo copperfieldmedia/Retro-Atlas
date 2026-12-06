@@ -1,4 +1,4 @@
-"""Check the three reviewed cartridge editions' passive-media adapters."""
+"""Check the reviewed cartridge editions' passive-media adapters."""
 import base64
 import hashlib
 import json
@@ -45,7 +45,7 @@ def pugsley_document(assets):
 
 
 class CartridgeArchives(unittest.TestCase):
-    def test_both_cartridges_preserve_native_bytes_aliases_and_embedded_active_types(self):
+    def test_cartridges_preserve_native_bytes_aliases_and_embedded_active_types(self):
         records = [
             (['assets/rom/map.png', 'assets/rom/map-copy.png'], 'image/png', b'PNG pixels' * 30, True),
             ('assets/rom/skip.gif', 'image/gif', b'GIF89a animation', False),
@@ -55,7 +55,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw'):
+        for prefix in ('ewj', 'smw', 'comix'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -93,12 +93,14 @@ class CartridgeArchives(unittest.TestCase):
                     split_embedded(candidate, Path(directory), 'ewj-cartridge')
 
     def test_cartridge_retains_strict_manifest_identity(self):
-        source, _ = native_document('smw', [('assets/a.png', 'image/png', b'pixels', False)])
-        for candidate in [source.replace(b'__SMW_ASSETS__', b'__OTHER_ASSETS__'),
-                          source.replace(b'<script id="smw-offline-loader">',
-                                         b'<script id="unexpected-loader">')]:
-            with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
-                split_embedded(candidate, Path(directory), 'smw-cartridge')
+        for prefix in ('smw', 'comix'):
+            source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
+            global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
+            loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()
+            for candidate in [source.replace(global_name, b'__OTHER_ASSETS__'),
+                              source.replace(loader_tag, b'<script id="unexpected-loader">')]:
+                with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
+                    split_embedded(candidate, Path(directory), prefix + '-cartridge')
 
     def test_cartridge_accepts_minified_integer_lengths_without_relaxing_limits(self):
         data = b'native pixels' * 1846 + b'xx'

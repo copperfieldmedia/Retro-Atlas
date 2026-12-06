@@ -12,12 +12,14 @@
 | Majora’s Mask | Nintendo 64 · Music Edition |
 | Super Mario World | SNES · Music Edition |
 | Pugsley’s Scavenger Hunt | SNES |
-| Comix Zone | Mega Drive / Genesis |
+| Comix Zone | Mega Drive / Genesis · ROM Research Edition |
 | Earthworm Jim | SNES · Music Edition |
 
 The browser guides load their maps, artwork and music as needed. Every guide also has a complete self-contained HTML download inside a ZIP, served from an owner-controlled GitHub Release. Extract the ZIP and open the HTML in a modern browser. Start audio using the guide’s visible music control; music and effects have independent controls.
 
 Earthworm Jim 2 joins the collection in its original SNES Cartridge Secrets Edition, with native level backgrounds, item and enemy sprite markers, 54 original animations and the complete play-along guide.
+
+Comix Zone's ROM Research Edition rebuilds all six comic-page maps from the original cartridge and adds 416 native object placements, exact locations for the twelve Roadkill pickups, restored developer controls and an animated sprite cabinet. It preserves the branching walkthrough, original music and saved route progress. The complete offline edition is available in the [Comix Zone release](https://github.com/copperfieldmedia/Retro-Atlas/releases/tag/comix-zone-rom-research-2026-12-06).
 
 Pokémon Ruby joins the collection in its Game Boy Advance Cartridge Research Edition, with a working handheld-style Pokédex for all 386 Pokémon, 396 original map views, 41 secret and code discovery files, Gym and League strategies, original sprites and cries, and an actual cartridge-powered Battle Lab. The Battle Lab runs a locally selected English Ruby AXVE revision-0 ROM using the included mGBA runtime. The cartridge stays on the visitor's device. Its complete research and extraction toolkit is available beside the offline guide in the [Ruby release](https://github.com/copperfieldmedia/Retro-Atlas/releases/tag/pokemon-ruby-2026-12-06).
 
