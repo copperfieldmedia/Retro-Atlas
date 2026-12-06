@@ -46,5 +46,11 @@
     "cover": "guides/perfect-dark/assets/art/hero-banner.jpg",
     "sourceAsset": "assets/art/hero-banner.jpg",
     "note": "Existing artwork embedded in the owner-supplied Perfect Dark Original 3D Atlas Edition v3.0. See the guide’s source notices and artwork credits; original game art belongs to the respective rights holders."
+  },
+  {
+    "guide": "earthworm-jim-2",
+    "cover": "assets/covers/earthworm-jim-2.png",
+    "sourceAsset": "guides/earthworm-jim-2/assets/art/title-jim2.png",
+    "note": "Original SNES Earthworm Jim 2 title emblem, decoded from mode-4 BG1 and its original palette in the supplied USA revision-0 cartridge. Existing native 112 × 205 cutout copied unchanged from the Cartridge Secrets Edition; extraction and original rights credits remain inside the guide."
   }
 ]

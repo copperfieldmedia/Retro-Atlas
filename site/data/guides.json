@@ -26,7 +26,7 @@
       "added": "2026-11-30",
       "downloadSha256": "0d953543849f675472dd0444050dfaa8aa2bac3e40bcda9dcb64d4cfd607a84f",
       "hostedBytes": 185000000,
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "previousDownloads": [
         "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-companions-a6f5c35a861a4486cfce12f3/ocarina-of-time.zip"
       ],
@@ -63,7 +63,8 @@
       "sizeBytes": 55770483,
       "community": false,
       "added": "2026-11-30",
-      "downloadBaseline": 756
+      "downloadBaseline": 756,
+      "updated": "2026-11-30"
     },
     {
       "id": "super-mario-world",
@@ -165,7 +166,8 @@
       "sizeBytes": 17799419,
       "community": false,
       "added": "2026-11-30",
-      "downloadBaseline": 96
+      "downloadBaseline": 96,
+      "updated": "2026-11-30"
     },
     {
       "id": "earthworm-jim",
@@ -208,6 +210,42 @@
       }
     },
     {
+      "id": "earthworm-jim-2",
+      "title": "Earthworm Jim 2",
+      "subtitle": "The Groovy Expedition",
+      "platform": "SNES",
+      "year": 1995,
+      "genre": "Platformer",
+      "description": "Explore 17 native stage profiles, 1,384 mapped placements and 19 secret and code files, with original animated sprites, a complete play-along route and the game’s 73-question quiz.",
+      "features": [
+        "17 native atlas views",
+        "1,384 cartridge markers",
+        "19 secret & code files",
+        "54 original animations"
+      ],
+      "edition": "Original SNES · Cartridge Secrets Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/earthworm-jim-2.png",
+      "entry": "guides/earthworm-jim-2/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/earthworm-jim-2-2026-12-06/Earthworm_Jim_2_Cartridge_Secrets_Edition.zip",
+      "sizeBytes": 28039958,
+      "community": false,
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "downloadBaseline": 0,
+      "downloadSha256": "c8cd9403397b1daceb10c26479eb6f0c5ac867caf4c1c18e62b6958b175d2444",
+      "hostedBytes": 29785273,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/earthworm-jim-2-2026-12-06/Earthworm_Jim_2_Cartridge_Secrets_Edition.zip",
+        "sizeBytes": 28039958,
+        "sha256": "c8cd9403397b1daceb10c26479eb6f0c5ac867caf4c1c18e62b6958b175d2444",
+        "htmlName": "Earthworm_Jim_2_Cartridge_Secrets_Edition.html",
+        "htmlBytes": 39200851,
+        "htmlSha256": "8a7c8f9362589e4533fdda2e26e25e7a485aec07a340c993318c19c8b62b3953",
+        "format": "ewj2-cartridge"
+      }
+    },
+    {
       "id": "pitfall-the-mayan-adventure",
       "title": "Pitfall: The Mayan Adventure",
       "subtitle": "The Expedition Journal",
@@ -229,7 +267,8 @@
       "sizeBytes": 22354244,
       "community": false,
       "added": "2026-11-30",
-      "downloadBaseline": 58
+      "downloadBaseline": 58,
+      "updated": "2026-11-30"
     },
     {
       "id": "perfect-dark",
@@ -264,7 +303,8 @@
         "htmlSha256": "0b9f046bff941d6902281a74215c674fc6fe873f89c65e9c369c608cda22691f",
         "format": "pd-3d"
       },
-      "downloadBaseline": 912
+      "downloadBaseline": 912,
+      "updated": "2026-12-01"
     }
   ]
 }

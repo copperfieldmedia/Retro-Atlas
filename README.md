@@ -17,6 +17,12 @@
 
 The browser guides load their maps, artwork and music as needed. Every guide also has a complete self-contained HTML download inside a ZIP, served from an owner-controlled GitHub Release. Extract the ZIP and open the HTML in a modern browser. Start audio using the guide’s visible music control; music and effects have independent controls.
 
+Earthworm Jim 2 joins the collection in its original SNES Cartridge Secrets Edition, with native level backgrounds, item and enemy sprite markers, 54 original animations and the complete play-along guide.
+
+## Guide update dates
+
+Every catalogue card displays **Last updated** from its `updated` date in `site/data/guides.json`, using `added` for a guide's first publication when no later update is recorded. Store dates as `YYYY-MM-DD`; cards display them in UK day-month-year order. Set `updated` when publishing a substantive guide revision, including corrected downloads, maps or artwork. A catalogue styling change or routine rebuild must not change these dates.
+
 ## Community upload and approval
 
 Anyone with a GitHub account can use the [submission form](https://github.com/copperfieldmedia/Retro-Atlas/issues/new?template=submit-guide.yml). The website prepares the details, then hands off to GitHub for the review request. Attach ZIPs up to 25 MB directly to the issue, or share a published GitHub Release ZIP link for larger guides.

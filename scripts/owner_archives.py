@@ -152,10 +152,81 @@ def split_pugsley_assets(html, root):
     return len(files), total, len(source)
 
 
+def split_ewj2_assets(html, root):
+    """Externalize Jim 2's passive JSON media without changing guide code/data.
+
+    This edition's original asset(path) returns path when the embedded record
+    is absent. Emptying only its checked media table therefore uses the reader's
+    existing image/media broker, including canvas images, with no JS rewrite.
+    """
+    table = script(html, 'embedded-assets')
+    if not table[0].startswith(b'<script id="embedded-assets" type="application/json">'):
+        raise ValueError('Unexpected Jim 2 passive asset table')
+    resolver = b"function asset(path){if(!path)return'';if(!embedded[path])return path;"
+    if html.count(resolver) != 1:
+        raise ValueError('Unexpected Jim 2 asset resolver')
+    script(html, 'guide-data')  # Require exactly one original guide data block.
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Duplicate Jim 2 asset key')
+            result[key] = value
+        return result
+
+    assets = json.loads(table[1], object_pairs_hook=unique_object)
+    if not isinstance(assets, dict) or not 1 <= len(assets) <= 5000:
+        raise ValueError('Unexpected Jim 2 asset manifest')
+    media = {'.png': 'image/png', '.webp': 'image/webp', '.ogg': 'audio/ogg'}
+    files, total, names = {}, 0, set()
+    for name, record in assets.items():
+        if not isinstance(name, str):
+            raise ValueError('Invalid Jim 2 asset path')
+        path = PurePosixPath(name)
+        if (not re.fullmatch(r'(?:assets|maps)/[A-Za-z0-9_./-]+', name)
+                or any(part in ('.', '..') or part.startswith('.') for part in path.parts)
+                or str(path) != name or name.casefold() in names):
+            raise ValueError('Unsafe or duplicate Jim 2 asset path')
+        names.add(name.casefold())
+        if (not isinstance(record, dict) or set(record) != {'mime', 'b64'}
+                or media.get(path.suffix) != record['mime']
+                or not isinstance(record['b64'], str)):
+            raise ValueError('Unsupported Jim 2 passive media')
+        if len(record['b64']) > ((MAX_ASSET + 2) // 3) * 4:
+            raise ValueError('Oversized Jim 2 asset')
+        data = base64.b64decode(record['b64'], validate=True)
+        if not 0 < len(data) <= MAX_ASSET:
+            raise ValueError('Invalid Jim 2 asset length')
+        valid_header = (
+            path.suffix == '.png' and data.startswith(b'\x89PNG\r\n\x1a\n')
+            or path.suffix == '.webp' and data.startswith(b'RIFF') and data[8:12] == b'WEBP'
+            or path.suffix == '.ogg' and data.startswith(b'OggS')
+        )
+        if not valid_header:
+            raise ValueError('Jim 2 media does not match its declared type')
+        total += len(data)
+        if total > MAX_TOTAL:
+            raise ValueError('Expanded Jim 2 media exceeds limit')
+        files[name] = data
+
+    # Validate the entire table before any files are emitted. Keep all guide
+    # JSON, application JS, inline font bytes, style and markup byte-identical.
+    source = html[:table.start(1)] + b'{}' + html[table.end(1):]
+    for name, data in files.items():
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    (root / 'guide.txt').write_bytes(source)
+    return len(files), total, len(source)
+
+
 def split_embedded(html, root, kind):
     """Externalize only data/media. Keep SVG and fonts in the isolated HTML."""
     if kind == 'pugsley-rom':
         return split_pugsley_assets(html, root)
+    if kind == 'ewj2-cartridge':
+        return split_ewj2_assets(html, root)
     if kind == 'oot-3d':
         loader_id = 'oot-offline-loader'
         loader = script(html,loader_id)

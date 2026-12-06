@@ -101,6 +101,18 @@
     return Number.isFinite(number) && number > 0 ? `${(number / 1_000_000).toLocaleString('en-GB', {minimumFractionDigits:1, maximumFractionDigits:1})} MB` : 'ZIP';
   }
 
+  function guideUpdateDate(guide) {
+    for (const value of [guide.updated, guide.added]) {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) continue;
+      const date = new Date(`${value}T00:00:00Z`);
+      if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) continue;
+      return { value, label: date.toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+      }) };
+    }
+    return null;
+  }
+
   function setupLibrary() {
     let guides = [];
     let platform = 'all';
@@ -276,12 +288,22 @@
       const author = element('p', 'card-author', `By ${guide.author || 'Retro Atlas'}`);
       if (guide.community) author.append(element('span', 'community-mark', 'Community'));
       body.append(author);
+      const metadata = element('div', 'card-meta');
+      const updated = guideUpdateDate(guide);
+      if (updated) {
+        const updatedRow = element('p', 'card-updated', 'Last updated ');
+        const date = element('time', '', updated.label);
+        date.dateTime = updated.value;
+        updatedRow.append(date);
+        metadata.append(updatedRow);
+      }
       const countRow = element('p', 'card-download-count');
       const count = element('span');
       count.dataset.downloadCount = guide.id;
       paintDownloadCount(count);
       countRow.append(icon('download'), count);
-      body.append(countRow);
+      metadata.append(countRow);
+      body.append(metadata);
       article.append(body);
       const footer = element('div', 'card-footer');
       const open = element('a', 'open-guide', 'Open companion');
@@ -359,6 +381,14 @@
       $('#featured-platform').textContent = shortPlatform(featured.platform);
       $('#featured-kicker').textContent = featured.subtitle || featured.edition || 'THE INTERACTIVE COMPANION';
       $('#featured-title').textContent = featured.title;
+      const updated = guideUpdateDate(featured);
+      const updatedRow = $('#featured-updated');
+      updatedRow.hidden = !updated;
+      if (updated) {
+        const date = $('time', updatedRow);
+        date.dateTime = updated.value;
+        date.textContent = updated.label;
+      }
       const link = $('#featured-link');
       link.textContent = 'Step inside the companion';
       link.href = playerURL(featured.id);
