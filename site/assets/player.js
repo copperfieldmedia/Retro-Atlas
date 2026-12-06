@@ -111,7 +111,16 @@
   }
   function isolatedHTML(source) {
     const origin = location.origin;
-    const csp = `default-src 'none'; script-src 'unsafe-inline' blob: ${origin}; style-src 'unsafe-inline' ${origin}; img-src data: blob: ${origin}; media-src data: blob: ${origin}; font-src data: blob: ${origin}; connect-src data: blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri ${origin}`;
+    // This reviewed owner edition bundles mGBA inside its inert HTML. Permit
+    // WebAssembly compilation only for this pinned Ruby archive; JavaScript
+    // eval, workers, network access and same-origin access remain unavailable.
+    const rubyBattle = !isPreview && activeGuide?.community === false
+      && activeGuide.id === 'pokemon-ruby'
+      && activeGuide.entry === 'guides/pokemon-ruby/guide.txt'
+      && activeGuide.ownerArchive?.format === 'ruby-cartridge'
+      && activeGuide.ownerArchive.htmlSha256 === '2f3e65fca7824037bbc1e16692839e428c761935933c1330e8be4d255fcc6c80';
+    const wasmPermission = rubyBattle ? " 'wasm-unsafe-eval'" : '';
+    const csp = `default-src 'none'; script-src 'unsafe-inline'${wasmPermission} blob: ${origin}; style-src 'unsafe-inline' ${origin}; img-src data: blob: ${origin}; media-src data: blob: ${origin}; font-src data: blob: ${origin}; connect-src data: blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri ${origin}`;
     const escapeAttribute = (str) => str.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
     const prefix = `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(csp)}"><base href="${escapeAttribute(guideBase.href)}"><script>${bridgeSource()};(${installGuideAssetAdapters.toString()})();(${installMobileMapScrolling.toString()})();<\/script>`;
     // A contributor cannot replace the effective base URL or redirect using a meta element.
@@ -237,7 +246,7 @@
       }
       const id = new URLSearchParams(location.search).get('guide');
       if (!id || !/^[a-z0-9][a-z0-9-]{0,100}$/.test(id)) throw new Error('Choose a companion from the library to begin.');
-      const response = await fetch('data/guides.json');
+      const response = await fetch('data/guides.json', {cache:'no-cache'});
       if (!response.ok) throw new Error('The library catalogue could not be loaded. Please try again.');
       const catalogue = await response.json();
       activeGuide = catalogue.guides.find((guide) => guide.id === id);

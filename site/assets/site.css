@@ -41,3 +41,7 @@
 .guide-card[data-guide="earthworm-jim-2"] .card-art{background:#6a625a}.guide-card[data-guide="earthworm-jim-2"] .card-art img{object-fit:contain;object-position:center;padding:12px;image-rendering:pixelated}
 
 .featured-bottom>.featured-updated{font-size:13px;line-height:1.5;letter-spacing:0;font-weight:400;color:#d4ddd6;margin:0 0 12px}.featured-updated time{white-space:nowrap}
+
+/* Original Ruby cartridge sprite, shown with crisp native pixels. */
+.guide-card[data-guide="pokemon-ruby"] .card-art{background:radial-gradient(ellipse at 50% 50%,#9b413c77,#251e2b 80%)}
+.guide-card[data-guide="pokemon-ruby"] .card-art img{object-fit:contain;object-position:center;padding:18px;image-rendering:pixelated}

@@ -52,5 +52,11 @@
     "cover": "assets/covers/earthworm-jim-2.png",
     "sourceAsset": "guides/earthworm-jim-2/assets/art/title-jim2.png",
     "note": "Original SNES Earthworm Jim 2 title emblem, decoded from mode-4 BG1 and its original palette in the supplied USA revision-0 cartridge. Existing native 112 × 205 cutout copied unchanged from the Cartridge Secrets Edition; extraction and original rights credits remain inside the guide."
+  },
+  {
+    "guide": "pokemon-ruby",
+    "cover": "assets/covers/pokemon-ruby.png",
+    "sourceAsset": "guides/pokemon-ruby/assets/pokemon/383-groudon-front.png",
+    "note": "Original Groudon front sprite decoded from the supplied English Pokémon Ruby AXVE revision-0 cartridge. The native transparent image is copied unchanged; extraction evidence and original game-art credits remain in the guide."
   }
 ]

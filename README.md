@@ -19,6 +19,8 @@ The browser guides load their maps, artwork and music as needed. Every guide als
 
 Earthworm Jim 2 joins the collection in its original SNES Cartridge Secrets Edition, with native level backgrounds, item and enemy sprite markers, 54 original animations and the complete play-along guide.
 
+Pokémon Ruby joins the collection in its Game Boy Advance Cartridge Research Edition, with a working handheld-style Pokédex for all 386 Pokémon, 396 original map views, 41 secret and code discovery files, Gym and League strategies, original sprites and cries, and an actual cartridge-powered Battle Lab. The Battle Lab runs a locally selected English Ruby AXVE revision-0 ROM using the included mGBA runtime. The cartridge stays on the visitor's device. Its complete research and extraction toolkit is available beside the offline guide in the [Ruby release](https://github.com/copperfieldmedia/Retro-Atlas/releases/tag/pokemon-ruby-2026-12-06).
+
 ## Guide update dates
 
 Every catalogue card displays **Last updated** from its `updated` date in `site/data/guides.json`, using `added` for a guide's first publication when no later update is recorded. Store dates as `YYYY-MM-DD`; cards display them in UK day-month-year order. Set `updated` when publishing a substantive guide revision, including corrected downloads, maps or artwork. A catalogue styling change or routine rebuild must not change these dates.
@@ -55,6 +57,8 @@ Each companion runs in an iframe without `allow-same-origin`. Its HTML is stored
 
 Progress stays in the current browser. **Save progress backup** exports it; **Restore backup** validates the guide ID and asks before replacing progress. The companions also retain their own journal tools—use those to move between the website and a downloaded copy.
 
+The checksum-pinned owner edition of Pokémon Ruby can compile its bundled WebAssembly battle runtime. This exception does not enable JavaScript eval, workers, external requests or same-origin access, and is not granted to community submissions or local previews. Its JavaScript, WebAssembly and fonts remain inside the inert guide entry; only validated passive artwork and audio are externalised.
+
 The isolated player and archive checks reduce risk; they do not replace editorial review or establish distribution rights.
 
 ## Source layout
@@ -88,4 +92,4 @@ The six unpacked original guide folders are generated and ignored by Git. To upd
 
 ## Credits
 
-Independent, unofficial fan-made companions. Original game artwork, audio and names belong to their respective rights holders. Each guide retains its research sources and asset credits. Catalogue thumbnail provenance is recorded in [cover credits](site/data/cover-credits.json). No game ROMs or emulators are distributed here.
+Independent, unofficial fan-made companions. Original game artwork, audio and names belong to their respective rights holders. Each guide retains its research sources and asset credits. Catalogue thumbnail provenance is recorded in [cover credits](site/data/cover-credits.json). No game ROMs are distributed here. Pokémon Ruby includes the credited open-source mGBA runtime and requires the visitor's own local cartridge file for its Battle Lab.

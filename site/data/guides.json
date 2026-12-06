@@ -3,6 +3,42 @@
   "featuredGuideId": "perfect-dark",
   "guides": [
     {
+      "id": "pokemon-ruby",
+      "title": "Pokémon Ruby",
+      "subtitle": "The Hoenn Field Guide",
+      "platform": "Game Boy Advance",
+      "year": 2003,
+      "genre": "Role-playing",
+      "description": "Explore Hoenn with a working 386-entry Pokédex, 396 native map views, Gym and League strategies, 41 code discoveries and a Battle Lab powered by your own Ruby cartridge.",
+      "features": [
+        "386-Pokémon handheld Pokédex",
+        "396 original map views",
+        "41 secret & code files",
+        "Original-game Battle Lab"
+      ],
+      "edition": "Original GBA · Cartridge Research Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/pokemon-ruby.png",
+      "entry": "guides/pokemon-ruby/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/pokemon-ruby-2026-12-06/Pokemon_Ruby_Hoenn_Field_Guide_Cartridge_Edition.zip",
+      "sizeBytes": 19766027,
+      "community": false,
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "downloadBaseline": 0,
+      "downloadSha256": "1cd31aaf1fdc157ba6c38a3f0a0a35fc5ca32e09cdbcf1b08cd36f82460d4f2d",
+      "hostedBytes": 26942026,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/pokemon-ruby-2026-12-06/Pokemon_Ruby_Hoenn_Field_Guide_Cartridge_Edition.zip",
+        "sizeBytes": 19766027,
+        "sha256": "1cd31aaf1fdc157ba6c38a3f0a0a35fc5ca32e09cdbcf1b08cd36f82460d4f2d",
+        "htmlName": "Pokemon_Ruby_Hoenn_Field_Guide_Cartridge_Edition.html",
+        "htmlBytes": 33670856,
+        "htmlSha256": "2f3e65fca7824037bbc1e16692839e428c761935933c1330e8be4d255fcc6c80",
+        "format": "ruby-cartridge"
+      }
+    },
+    {
       "id": "ocarina-of-time",
       "title": "Ocarina of Time",
       "subtitle": "The Hyrule Companion",

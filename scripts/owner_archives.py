@@ -221,12 +221,117 @@ def split_ewj2_assets(html, root):
     return len(files), total, len(source)
 
 
+def split_ruby_assets(html, root):
+    """Externalize Ruby's passive media; retain its runtime in the inert HTML.
+
+    The native battle scripts, WebAssembly, fonts and notices stay in the
+    checksum-pinned embedded table. The original asset() resolver produces
+    Blob URLs for those entries and relative paths for the extracted media.
+    No application code or guide data is rewritten.
+    """
+    table = script(html, 'embedded-assets')
+    if not table[0].startswith(b'<script id="embedded-assets" type="application/json">'):
+        raise ValueError('Unexpected Ruby passive asset table')
+    resolver = b"function asset(path){if(!path)return'';if(!E[path])return path;"
+    if html.count(resolver) != 1:
+        raise ValueError('Unexpected Ruby asset resolver')
+    script(html, 'guide-data')
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Duplicate Ruby asset key')
+            result[key] = value
+        return result
+
+    assets = json.loads(table[1], object_pairs_hook=unique_object)
+    if not isinstance(assets, dict) or not 1 <= len(assets) <= 5000:
+        raise ValueError('Unexpected Ruby asset manifest')
+    media = {'.png': 'image/png', '.webp': 'image/webp',
+             '.ogg': 'audio/ogg', '.wav': 'audio/x-wav'}
+    retained_types = {
+        'assets/battle/mgba.js': 'text/javascript',
+        'assets/battle/ruby-battle.js': 'text/javascript',
+        'assets/battle/mgba.wasm': 'application/wasm',
+        'assets/battle/LICENSE-adapter.txt': 'text/plain',
+        'assets/battle/LICENSE-mGBA.txt': 'text/plain',
+        'assets/battle/NOTICE.txt': 'text/plain',
+        'assets/fonts/AtkinsonHyperlegibleNext-Variable.ttf': 'font/ttf',
+        'assets/fonts/ChakraPetch-Bold.ttf': 'font/ttf',
+        'assets/fonts/ChakraPetch-SemiBold.ttf': 'font/ttf',
+        'assets/fonts/atkinsonhyperlegiblenext-OFL.txt': 'text/plain',
+        'assets/fonts/chakra-OFL.txt': 'text/plain',
+    }
+    required_runtime = {'assets/battle/mgba.js', 'assets/battle/ruby-battle.js',
+                        'assets/battle/mgba.wasm'}
+    files, retained, names, expanded = {}, {}, set(), 0
+    for name, record in assets.items():
+        if not isinstance(name, str):
+            raise ValueError('Invalid Ruby asset path')
+        path = PurePosixPath(name)
+        if (not re.fullmatch(r'assets/[A-Za-z0-9_./-]+', name)
+                or any(part in ('.', '..') or part.startswith('.') for part in path.parts)
+                or str(path) != name or name.casefold() in names):
+            raise ValueError('Unsafe or duplicate Ruby asset path')
+        names.add(name.casefold())
+        keep = name in retained_types
+        expected = retained_types[name] if keep else media.get(path.suffix)
+        if (expected is None or not isinstance(record, dict)
+                or set(record) != {'mime', 'b64'} or record['mime'] != expected
+                or not isinstance(record['b64'], str)):
+            raise ValueError('Unsupported Ruby embedded asset')
+        if len(record['b64']) > ((MAX_ASSET + 2) // 3) * 4:
+            raise ValueError('Oversized Ruby asset')
+        data = base64.b64decode(record['b64'], validate=True)
+        if not 0 < len(data) <= MAX_ASSET:
+            raise ValueError('Invalid Ruby asset length')
+        expanded += len(data)
+        if expanded > MAX_TOTAL:
+            raise ValueError('Expanded Ruby assets exceed limit')
+        if keep:
+            if expected == 'application/wasm' and not data.startswith(b'\x00asm\x01\x00\x00\x00'):
+                raise ValueError('Ruby runtime is not a WebAssembly module')
+            if expected == 'font/ttf' and not data.startswith((b'\x00\x01\x00\x00', b'OTTO')):
+                raise ValueError('Ruby font does not match its declared type')
+            if expected in ('text/javascript', 'text/plain'):
+                data.decode('utf-8')
+                if b'\x00' in data:
+                    raise ValueError('Ruby text asset contains a null byte')
+            retained[name] = record
+            continue
+        valid_header = (
+            path.suffix == '.png' and data.startswith(b'\x89PNG\r\n\x1a\n')
+            or path.suffix == '.webp' and data.startswith(b'RIFF') and data[8:12] == b'WEBP'
+            or path.suffix == '.wav' and data.startswith(b'RIFF') and data[8:12] == b'WAVE'
+            or path.suffix == '.ogg' and data.startswith(b'OggS')
+        )
+        if not valid_header:
+            raise ValueError('Ruby media does not match its declared type')
+        files[name] = data
+    if not required_runtime.issubset(retained):
+        raise ValueError('Ruby battle runtime is incomplete')
+
+    # All records are checked before publishing any output. Only this JSON
+    # table changes; the rest of the exact reviewed HTML remains byte-identical.
+    replacement = json.dumps(retained, separators=(',', ':'), ensure_ascii=True).encode()
+    source = html[:table.start(1)] + replacement + html[table.end(1):]
+    for name, data in files.items():
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    (root / 'guide.txt').write_bytes(source)
+    return len(files), sum(len(data) for data in files.values()), len(source)
+
+
 def split_embedded(html, root, kind):
     """Externalize only data/media. Keep SVG and fonts in the isolated HTML."""
     if kind == 'pugsley-rom':
         return split_pugsley_assets(html, root)
     if kind == 'ewj2-cartridge':
         return split_ewj2_assets(html, root)
+    if kind == 'ruby-cartridge':
+        return split_ruby_assets(html, root)
     if kind == 'oot-3d':
         loader_id = 'oot-offline-loader'
         loader = script(html,loader_id)
