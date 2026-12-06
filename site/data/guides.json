@@ -507,6 +507,48 @@
       "coverCharacter": "Jake and Elwood Blues",
       "coverWidth": 214,
       "coverHeight": 169
+    },
+    {
+      "id": "donkey-kong-country-2-snes",
+      "title": "Donkey Kong Country 2",
+      "subtitle": "Diddy’s Kong Quest",
+      "platform": "SNES",
+      "year": 1995,
+      "genre": "Platformer",
+      "description": "Chart all 47 stages and 144 original room maps with item and enemy sprites, 73 bonus rooms, 40 DK Hero Coins, hidden code research and the original SNES soundtrack. Follow a saved route through the 102% quest.",
+      "features": [
+        "47 stages · 144 native room maps",
+        "73 bonuses · 40 DK Hero Coins",
+        "Secrets, glitches & hidden artwork",
+        "Original sprites, music & saved progress"
+      ],
+      "edition": "ROM Research Edition",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/donkey-kong-country-2-snes-characters.png",
+      "entry": "guides/donkey-kong-country-2-snes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/donkey-kong-country-2-rom-research-2026-12-06/Donkey_Kong_Country_2_ROM_Research_Edition.zip",
+      "sizeBytes": 35054408,
+      "community": false,
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "downloadBaseline": 0,
+      "downloadSha256": "3b861541684eba9aaacffd734f8a7f2e622df0965206fda4f5edde6a9bb1faae",
+      "archiveName": "Donkey_Kong_Country_2_ROM_Research_Edition.zip",
+      "hostedBytes": 43111651,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/donkey-kong-country-2-rom-research-2026-12-06/Donkey_Kong_Country_2_ROM_Research_Edition.zip",
+        "sizeBytes": 35054408,
+        "sha256": "3b861541684eba9aaacffd734f8a7f2e622df0965206fda4f5edde6a9bb1faae",
+        "htmlName": "Donkey_Kong_Country_2_ROM_Research_Edition.html",
+        "htmlBytes": 51934684,
+        "htmlSha256": "b4b2d178f310c204c77ba0d43fd0b9dda8bd00bd80191790f1ad0509c773d2b5",
+        "format": "dkc2-cartridge"
+      },
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Diddy and Dixie Kong",
+      "coverWidth": 71,
+      "coverHeight": 50
     }
   ]
 }

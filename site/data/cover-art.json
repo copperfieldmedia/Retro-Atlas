@@ -450,6 +450,38 @@
         204
       ],
       "transformation": "Characters cropped from original intro layer, keeping original pixels and spacing; jukebox, wordmark and background are not part of the cover."
+    },
+    {
+      "guideId": "donkey-kong-country-2-snes",
+      "character": "Diddy and Dixie Kong",
+      "path": "assets/covers/donkey-kong-country-2-snes-characters.png",
+      "width": 71,
+      "height": 50,
+      "rendering": "pixelated",
+      "sha256": "9e547ae64d749dd1dd20389fb4beabe06f6d8b78f1e9529a26f73345a646b211",
+      "provenance": {
+        "class": "supplied-ROM-native-sprite-arrangement",
+        "credit": "Original Donkey Kong Country 2 artwork © Rare / Nintendo, 1995.",
+        "romSha256": "259537561fc1a0ddf0beacf9169ccb5fbe8ad88a322c07fccb862a39b379ae62",
+        "method": "Two original dynamic metasprite poses decoded directly from the supplied Europe Rev1 ROM, with original piece coordinates, palettes and zero-index transparency. Native pose pixels are arranged at original scale on a transparent cover canvas.",
+        "nativeRgbUnchanged": true,
+        "sourceAssets": [
+          "assets/sprites/diddy-juggle/frame-017.png",
+          "assets/sprites/dixie/frame-008.png"
+        ],
+        "sourceManifest": "data/assets-native.json"
+      },
+      "sourceDimensions": [
+        105,
+        78
+      ],
+      "alphaCropBounds": [
+        12,
+        20,
+        83,
+        70
+      ],
+      "transformation": "Original Diddy juggling and Dixie idle poses arranged at native scale, then common transparent exterior padding trimmed. Native RGB and alpha remain unchanged."
     }
   ]
 }

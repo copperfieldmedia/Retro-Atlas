@@ -291,5 +291,24 @@
       "method": "Original Mode 7 character tiles and palette, decoded and composited at native coordinates. All 11,539 retained character pixels match the original game frame; palette index zero retains native transparency.",
       "nativeRgbUnchanged": true
     }
+  },
+  {
+    "guide": "donkey-kong-country-2-snes",
+    "cover": "assets/covers/donkey-kong-country-2-snes-characters.png",
+    "character": "Diddy and Dixie Kong",
+    "sourceAsset": "guides/donkey-kong-country-2-snes/assets/art/diddy-dixie-cover.png",
+    "note": "Original Donkey Kong Country 2 artwork © Rare / Nintendo, 1995. Original Diddy juggling and Dixie idle poses arranged at native scale, then common transparent exterior padding trimmed. Native RGB and alpha remain unchanged.",
+    "provenance": {
+      "class": "supplied-ROM-native-sprite-arrangement",
+      "credit": "Original Donkey Kong Country 2 artwork © Rare / Nintendo, 1995.",
+      "romSha256": "259537561fc1a0ddf0beacf9169ccb5fbe8ad88a322c07fccb862a39b379ae62",
+      "method": "Two original dynamic metasprite poses decoded directly from the supplied Europe Rev1 ROM, with original piece coordinates, palettes and zero-index transparency. Native pose pixels are arranged at original scale on a transparent cover canvas.",
+      "nativeRgbUnchanged": true,
+      "sourceAssets": [
+        "assets/sprites/diddy-juggle/frame-017.png",
+        "assets/sprites/dixie/frame-008.png"
+      ],
+      "sourceManifest": "data/assets-native.json"
+    }
   }
 ]

@@ -55,7 +55,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -74,6 +74,31 @@ class CartridgeArchives(unittest.TestCase):
                 self.assertFalse((root / 'assets/font.ttf').exists())
                 self.assertFalse((root / 'assets/notices.txt').exists())
                 self.assertIn(('old=globalThis.__' + prefix.upper() + '_ASSETS__').encode(), hosted)
+
+    def test_dkc2_preserves_native_webp_audio_aliases_and_original_application(self):
+        records = [
+            ('assets/art/diddy-dixie-cover.png', 'image/png', b'native RGBA cover', True),
+            (['assets/sprites/diddy/animation.webp', 'assets/sprites/diddy-copy.webp'],
+             'image/webp', b'RIFF native lossless animation', False),
+            ('assets/audio/music-09.ogg', 'audio/ogg', b'OggS native soundtrack', False),
+            ('assets/icons/retained.svg', 'image/svg+xml', b'<svg></svg>', True),
+        ]
+        source, loader = native_document('dkc2', records)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            count, total, reader = split_embedded(source, root, 'dkc2-cartridge')
+            self.assertEqual(count, 4)
+            self.assertEqual(total, len(records[0][2]) + len(records[1][2]) * 2 + len(records[2][2]))
+            hosted = (root / 'guide.txt').read_bytes()
+            self.assertEqual(reader, len(hosted))
+            self.assertIn(loader, hosted)
+            self.assertIn(b'<script id="original-app">window.originalApplication = true;</script>', hosted)
+            self.assertIn(b'old=globalThis.__DKC2_ASSETS__', hosted)
+            for names, _, data, _ in records[:3]:
+                for name in names if isinstance(names, list) else [names]:
+                    self.assertEqual((root / name).read_bytes(), data)
+            self.assertFalse((root / 'assets/icons/retained.svg').exists())
+            self.assertEqual(hosted.count(b'application/octet-stream'), 1)
 
     def test_pond_retains_sprite_json_inert_without_enabling_other_formats(self):
         metadata = b'{"id":"james-running","frameCount":6}'
@@ -121,7 +146,7 @@ class CartridgeArchives(unittest.TestCase):
                     split_embedded(candidate, Path(directory), 'ewj-cartridge')
 
     def test_cartridge_retains_strict_manifest_identity(self):
-        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues'):
+        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2'):
             source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
             global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
             loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()
