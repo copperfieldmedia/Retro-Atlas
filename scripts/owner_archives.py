@@ -26,8 +26,14 @@ NOTES = {'start_here.txt', 'source_notices.txt', 'third_party_notices.txt',
          'read_me.txt', 'readme.txt', 'credits.txt'}
 BLOCK = re.compile(rb'<script type="application/octet-stream" id="([\w-]+)">\s*([A-Za-z0-9+/=]+)\s*</script>')
 OOT_ENTRY = re.compile(rb'"([^"\r\n]+)":\{id:"(oot-embedded-\d+)",m:"([^"\r\n]+)",n:(\d+),z:([01])\}')
+CARTRIDGE_FORMATS = {
+    'ewj-cartridge': ('ewj', '__EWJ_ASSETS__'),
+    'smw-cartridge': ('smw', '__SMW_ASSETS__'),
+}
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
         '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.gz': 'application/octet-stream'}
+PUGSLEY_MEDIA = {'image/png': '.png', 'image/webp': '.webp', 'audio/mpeg': '.mp3'}
 
 
 def checked_html(raw, meta):
@@ -71,8 +77,70 @@ def script(source, id):
     return matches[0]
 
 
+def split_pugsley_assets(html, root):
+    """Replace passive data URIs, retaining the original JSON keys and aliases."""
+    # The Pugsley edition puts type before id; require that exact inert JSON tag.
+    matches = list(re.finditer(rb'<script type="application/json" id="guide-assets">(.*?)</script>', html, re.S))
+    if len(matches) != 1:
+        raise ValueError('Unexpected Pugsley asset table')
+    match = matches[0]
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Duplicate Pugsley asset key')
+            result[key] = value
+        return result
+
+    assets = json.loads(match[1], object_pairs_hook=unique_object)
+    if not isinstance(assets, dict) or not 1 <= len(assets) <= 5000:
+        raise ValueError('Unexpected Pugsley asset manifest')
+    updated, files, total = {}, {}, 0
+    for key, value in assets.items():
+        if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,160}', key) or not isinstance(value, str):
+            raise ValueError('Invalid Pugsley asset entry')
+        if value.startswith('@'):
+            target = assets.get(value[1:])
+            if not isinstance(target, str) or not target.startswith('data:'):
+                raise ValueError('Invalid Pugsley asset alias')
+            updated[key] = value
+            continue
+        data_uri = re.fullmatch(r'data:([^;,]+);base64,([A-Za-z0-9+/=]+)', value)
+        if not data_uri or data_uri[1] not in PUGSLEY_MEDIA:
+            raise ValueError('Unsupported Pugsley embedded media')
+        # Bound the encoded allocation before decoding an individual asset.
+        if len(data_uri[2]) > ((MAX_ASSET + 2) // 3) * 4:
+            raise ValueError('Oversized Pugsley asset')
+        data = base64.b64decode(data_uri[2], validate=True)
+        if not 0 < len(data) <= MAX_ASSET:
+            raise ValueError('Invalid Pugsley asset length')
+        digest = hashlib.sha256(data).hexdigest()
+        path = 'assets/rom-embedded/' + digest + PUGSLEY_MEDIA[data_uri[1]]
+        updated[key] = path
+        if path in files:
+            continue
+        total += len(data)
+        if total > MAX_TOTAL:
+            raise ValueError('Expanded Pugsley media exceeds limit')
+        files[path] = data
+
+    # All records and aliases are checked before emitting anything. Original
+    # application code still resolves @aliases and keeps its loading="lazy".
+    for name, data in files.items():
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    table = json.dumps(updated, separators=(',', ':'), ensure_ascii=True).encode()
+    source = html[:match.start(1)] + table + html[match.end(1):]
+    (root / 'guide.txt').write_bytes(source)
+    return len(files), total, len(source)
+
+
 def split_embedded(html, root, kind):
     """Externalize only data/media. Keep SVG and fonts in the isolated HTML."""
+    if kind == 'pugsley-rom':
+        return split_pugsley_assets(html, root)
     if kind == 'oot-3d':
         loader_id = 'oot-offline-loader'
         loader = script(html,loader_id)
@@ -82,6 +150,16 @@ def split_embedded(html, root, kind):
     elif kind == 'pd-3d':
         loader_id = 'pd-asset-loader'
         records = json.loads(script(html,'pd-asset-manifest')[1])
+    elif kind in CARTRIDGE_FORMATS:
+        prefix, proxy_name = CARTRIDGE_FORMATS[kind]
+        loader_id = prefix + '-offline-loader'
+        loader = script(html, loader_id)
+        entry = re.compile(rb'"([^"\r\n]+)":\{id:"(' + prefix.encode() + rb'-embedded-\d+)",m:"([^"\r\n]+)",n:(\d+),z:([01])\}')
+        records = [{'path':m[1].decode(),'id':m[2].decode(),'mime':m[3].decode(),
+                    'bytes':int(m[4]),'codec':'deflate' if m[5]==b'1' else 'raw'}
+                   for m in entry.finditer(loader[1])]
+        if ('globalThis.' + proxy_name + '=new Proxy').encode() not in loader[1]:
+            raise ValueError('Unexpected cartridge asset resolver')
     else:
         raise ValueError('Unknown owner atlas format')
     if not records or len(records)>5000:
@@ -165,8 +243,9 @@ def split_embedded(html, root, kind):
     output.append(html[pos:]); source=b''.join(output)
     loader=script(source,loader_id)
     keys=json.dumps(paths,separators=(',',':')).encode()
-    if kind=='oot-3d':
-        hook=b'(()=>{const paths=new Set('+keys+b'),old=globalThis.__OOT_ASSETS__;globalThis.__OOT_ASSETS__=new Proxy(old,{get(t,p,r){if(typeof p==="string"){const key=p.replace(/^\\.\\//,"").replace(/^\\//,"").split(/[?#]/)[0];if(paths.has(key))return key}return Reflect.get(t,p,r)}})})();'
+    if kind=='oot-3d' or kind in CARTRIDGE_FORMATS:
+        variable = b'__OOT_ASSETS__' if kind=='oot-3d' else CARTRIDGE_FORMATS[kind][1].encode()
+        hook=b'(()=>{const paths=new Set('+keys+b'),old=globalThis.'+variable+b';globalThis.'+variable+b'=new Proxy(old,{get(t,p,r){if(typeof p==="string"){const key=p.replace(/^\\.\\//,"").replace(/^\\//,"").split(/[?#]/)[0];if(paths.has(key))return key}return Reflect.get(t,p,r)}})})();'
     else:
         hook=b'(()=>{const paths=new Set('+keys+b'),api=window.__PD_ASSETS__,get=api.get.bind(api);api.get=p=>paths.has(p)?p:get(p)})();'
     source=source[:loader.end()]+b'\n<script>'+hook+b'</script>\n'+source[loader.end():]

@@ -72,22 +72,37 @@
       "platform": "SNES",
       "year": 1990,
       "genre": "Platformer",
-      "description": "Explore Dinosaur Land, track all 96 exits and uncover secret routes with original level maps and a virtual Yoshi guide.",
+      "description": "Follow all 96 exits, explore 251 native room views and investigate 45 illustrated cartridge discoveries, unused content and reproduced glitches with the persistent Yoshi guide.",
       "features": [
         "All 96 exits",
-        "Original maps",
-        "Yoshi guide",
-        "Music & sound"
+        "251 native room views",
+        "45 cartridge discoveries",
+        "Original animated sprites"
       ],
-      "edition": "Original SNES · Music Edition",
+      "edition": "Original SNES · Cartridge Secrets Edition",
       "author": "Copperfield Media",
       "cover": "assets/covers/super-mario-world.webp",
       "entry": "guides/super-mario-world/guide.txt",
-      "download": "downloads/super-mario-world.zip",
-      "sizeBytes": 59875403,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Super_Mario_World_Cartridge_Secrets_Edition.zip",
+      "sizeBytes": 59606878,
       "community": false,
       "added": "2026-11-30",
-      "downloadBaseline": 482
+      "downloadBaseline": 482,
+      "downloadSha256": "2bb3eebd3d90c6fc11bae647960c6cc08a5a2e9bc6fa5fa7de016ffd4d10b87d",
+      "hostedBytes": 73234031,
+      "updated": "2026-12-06",
+      "previousDownloads": [
+        "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-companions-a6f5c35a861a4486cfce12f3/super-mario-world.zip"
+      ],
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Super_Mario_World_Cartridge_Secrets_Edition.zip",
+        "sizeBytes": 59606878,
+        "sha256": "2bb3eebd3d90c6fc11bae647960c6cc08a5a2e9bc6fa5fa7de016ffd4d10b87d",
+        "htmlName": "Super_Mario_World_Cartridge_Secrets_Edition.html",
+        "htmlBytes": 86301365,
+        "htmlSha256": "600e11ad6fa3801b7ccd0468e3652e11cff56486e7de7ca7062a9acab2c1a312",
+        "format": "smw-cartridge"
+      }
     },
     {
       "id": "pugsleys-scavenger-hunt",
@@ -96,22 +111,37 @@
       "platform": "SNES",
       "year": 1993,
       "genre": "Platformer",
-      "description": "Explore the Addams mansion with detailed terrain maps, documented secrets, switch rehearsals and a persistent route guide.",
+      "description": "Explore all 72 native room records, decoded switch circuits and hidden rewards with original game artwork, a persistent route guide and cartridge-recorded audio.",
       "features": [
-        "Original maps",
-        "Secret ledger",
-        "Switch puzzles",
-        "Music & sound"
+        "72 native room records",
+        "3,322 decoded markers",
+        "Hidden reward circuits",
+        "Music & sound test"
       ],
-      "edition": "Original SNES",
+      "edition": "Original SNES · ROM Atlas Edition",
       "author": "Copperfield Media",
       "cover": "assets/covers/pugsleys-scavenger-hunt.webp",
       "entry": "guides/pugsleys-scavenger-hunt/guide.txt",
-      "download": "downloads/pugsleys-scavenger-hunt.zip",
-      "sizeBytes": 15029271,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Pugsley_ROM_Atlas_Edition.zip",
+      "sizeBytes": 15070890,
       "community": false,
       "added": "2026-11-30",
-      "downloadBaseline": 254
+      "downloadBaseline": 254,
+      "downloadSha256": "5d64a9a24b0f835233c8f982bb485fa81db0e090e737e54b1dfea879a8b18bb4",
+      "hostedBytes": 19184610,
+      "updated": "2026-12-06",
+      "previousDownloads": [
+        "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-companions-a6f5c35a861a4486cfce12f3/pugsleys-scavenger-hunt.zip"
+      ],
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Pugsley_ROM_Atlas_Edition.zip",
+        "sizeBytes": 15070890,
+        "sha256": "5d64a9a24b0f835233c8f982bb485fa81db0e090e737e54b1dfea879a8b18bb4",
+        "htmlName": "Pugsley_ROM_Atlas_Edition.html",
+        "htmlBytes": 24464546,
+        "htmlSha256": "7804b0d3c25a7afd4a8c42483c295a50c3062e01403442bffe052095602d768c",
+        "format": "pugsley-rom"
+      }
     },
     {
       "id": "comix-zone",
@@ -144,22 +174,37 @@
       "platform": "SNES",
       "year": 1994,
       "genre": "Platformer",
-      "description": "A stage-by-stage SNES companion packed with secrets, terrain maps and lore, with music that follows the adventure.",
+      "description": "Explore 20 native atlas views, hidden pickup triggers and 16 illustrated cartridge files, with original character animations, demonstrated skips and the complete play-along walkthrough.",
       "features": [
-        "Stage maps",
-        "Secrets & lore",
-        "Next-move guide",
-        "Dynamic music"
+        "20 native atlas views",
+        "1,141 cartridge markers",
+        "16 discovery files",
+        "51 original animations"
       ],
-      "edition": "Original SNES · Music Edition",
+      "edition": "Original SNES · Cartridge Secrets Edition",
       "author": "Copperfield Media",
       "cover": "assets/covers/earthworm-jim.webp",
       "entry": "guides/earthworm-jim/guide.txt",
-      "download": "downloads/earthworm-jim.zip",
-      "sizeBytes": 25083679,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Earthworm_Jim_Cartridge_Secrets_Edition.zip",
+      "sizeBytes": 41485431,
       "community": false,
       "added": "2026-11-30",
-      "downloadBaseline": 183
+      "downloadBaseline": 183,
+      "downloadSha256": "eb82dca7649c69e0ed4ff10d0843d1343c08aa8d91474af2e621085c6adc9d2c",
+      "hostedBytes": 44415220,
+      "updated": "2026-12-06",
+      "previousDownloads": [
+        "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/original-companions-a6f5c35a861a4486cfce12f3/earthworm-jim.zip"
+      ],
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/guide-update-2026-12-06/Earthworm_Jim_Cartridge_Secrets_Edition.zip",
+        "sizeBytes": 41485431,
+        "sha256": "eb82dca7649c69e0ed4ff10d0843d1343c08aa8d91474af2e621085c6adc9d2c",
+        "htmlName": "Earthworm_Jim_Cartridge_Secrets_Edition.html",
+        "htmlBytes": 56006107,
+        "htmlSha256": "cc24423178efcd20dd1fdc36162cccf1de6ff5c6b608281d111280b6188c50a4",
+        "format": "ewj-cartridge"
+      }
     },
     {
       "id": "pitfall-the-mayan-adventure",
