@@ -549,6 +549,48 @@
       "coverCharacter": "Diddy and Dixie Kong",
       "coverWidth": 71,
       "coverHeight": 50
+    },
+    {
+      "id": "a-link-to-the-past-snes",
+      "title": "A Link to the Past",
+      "subtitle": "The Hyrule Field Journal",
+      "platform": "SNES",
+      "year": 1991,
+      "genre": "Action-adventure",
+      "description": "Explore both original worlds, 348 native area and room maps and 58 dungeon floor assemblies. Follow 14 chapters with detailed route instructions, collect every Piece of Heart and bottle, and discover 28 credited cartridge-research dossiers.",
+      "features": [
+        "14 chapters · 266 detailed route instructions",
+        "348 native area & room maps · 58 dungeon floors",
+        "24 heart pieces · 4 bottles · 28 research dossiers",
+        "Original sprites, music excerpts & saved progress"
+      ],
+      "edition": "ROM Research Edition",
+      "author": "Copperfield Media",
+      "entry": "guides/a-link-to-the-past-snes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/a-link-to-the-past-rom-research-2026-12-07/A_Link_to_the_Past_ROM_Research_Edition.zip",
+      "sizeBytes": 36259849,
+      "community": false,
+      "added": "2026-12-07",
+      "updated": "2026-12-07",
+      "downloadBaseline": 0,
+      "downloadSha256": "5e9426b58d953ab7e9f85e200031dc2a1118d4431cc2de6c3cc318bb12ae7600",
+      "archiveName": "A_Link_to_the_Past_ROM_Research_Edition.zip",
+      "hostedBytes": 43541916,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/a-link-to-the-past-rom-research-2026-12-07/A_Link_to_the_Past_ROM_Research_Edition.zip",
+        "sizeBytes": 36259849,
+        "sha256": "5e9426b58d953ab7e9f85e200031dc2a1118d4431cc2de6c3cc318bb12ae7600",
+        "htmlName": "A_Link_to_the_Past_ROM_Research_Edition.html",
+        "htmlBytes": 50648128,
+        "htmlSha256": "f5beac8af8a25c4ec8bbc3197542118fd3ba63e2a4661f5f79ba43c2853b2f7f",
+        "format": "alttp-cartridge"
+      },
+      "cover": "assets/covers/a-link-to-the-past-snes-character.png",
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Link",
+      "coverWidth": 28,
+      "coverHeight": 29
     }
   ]
 }

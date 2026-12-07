@@ -310,5 +310,26 @@
       ],
       "sourceManifest": "data/assets-native.json"
     }
+  },
+  {
+    "guide": "a-link-to-the-past-snes",
+    "cover": "assets/covers/a-link-to-the-past-snes-character.png",
+    "character": "Link",
+    "sourceAsset": "guides/a-link-to-the-past-snes/assets/art/cover-link.png",
+    "note": "Original The Legend of Zelda: A Link to the Past artwork © Nintendo. Original extracted cover pose copied byte-for-byte. Its exterior transparent padding was already trimmed during extraction; no resizing, recolouring, redraw or alpha editing.",
+    "provenance": {
+      "class": "supplied-ROM-native-OAM-extraction",
+      "credit": "Original The Legend of Zelda: A Link to the Past artwork © Nintendo.",
+      "originalAsset": "assets/art/cover-link.png",
+      "sourceSha256": "4e3e32fcdd166fa7e0ff1c5d2de4304b28385e4fd060e634b4abc00748141188",
+      "romSha256": "654183585e88abf965b19570c194f3d69ef209a7f2d32f71881eceaea6a3487e",
+      "edition": "European English PAL revision 0",
+      "method": "Original PAL sword-animation OAM composed from native VRAM and CGRAM. The equipped starting-house state was prepared for capture; the sword action runs the original game code. Palette index zero supplies transparency.",
+      "nativeRgbUnchanged": true,
+      "nativeAlphaUnchanged": true,
+      "sourceManifest": "data/assets-link.json",
+      "captureScript": "toolkit/assets/capture_link.py",
+      "collectionAssetId": "a-link-to-the-past-snes/link-sword"
+    }
   }
 ]

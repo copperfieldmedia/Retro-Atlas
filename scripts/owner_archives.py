@@ -34,6 +34,7 @@ CARTRIDGE_FORMATS = {
     'pond-cartridge': ('pond', '__POND_ASSETS__'),
     'blues-cartridge': ('blues', '__BLUES_ASSETS__'),
     'dkc2-cartridge': ('dkc2', '__DKC2_ASSETS__'),
+    'alttp-cartridge': ('alttp', '__ALTTP_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
