@@ -3,6 +3,8 @@ import base64
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 import zlib
@@ -55,7 +57,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -74,6 +76,8 @@ class CartridgeArchives(unittest.TestCase):
                 self.assertFalse((root / 'assets/font.ttf').exists())
                 self.assertFalse((root / 'assets/notices.txt').exists())
                 self.assertIn(('old=globalThis.__' + prefix.upper() + '_ASSETS__').encode(), hosted)
+                if prefix != 'draculax':
+                    self.assertNotIn(b'__DRACULAX_OFFLINE__', hosted)
 
     def test_dkc2_preserves_native_webp_audio_aliases_and_original_application(self):
         records = [
@@ -174,8 +178,130 @@ class CartridgeArchives(unittest.TestCase):
                 with self.assertRaises((ValueError, zlib.error)):
                     split_embedded(candidate, Path(directory), 'ewj-cartridge')
 
+    def test_draculax_retains_json_and_original_code_with_hosted_display_flag(self):
+        records = [
+            ('assets/maps/stage-1-room-1.png', 'image/png', b'native SNES terrain', True),
+            (['assets/sprites/animations/richter-idle.webp', 'assets/art/richter-copy.webp'],
+             'image/webp', b'RIFF original animation', False),
+            ('assets/audio/divine-bloodlines.ogg', 'audio/ogg', b'OggS original recording', False),
+            ('assets/audio/divine-bloodlines.mp3', 'audio/mpeg', b'original MPEG fallback', False),
+            ('assets/evidence/native-water.json', 'application/json', b'{"status":"passed"}', True),
+            ('assets/sprites/animations/richter-idle.json', 'application/json', b'{"frames":3}', False),
+        ]
+        source, original_loader = native_document('draculax', records)
+        loader = original_loader.replace(b'globalThis.__DRACULAX_ASSETS__',
+            b'globalThis.__DRACULAX_OFFLINE__=true;globalThis.__DRACULAX_ASSETS__')
+        source = source.replace(original_loader, loader)
+        blocks = re.findall(rb'<script type="application/octet-stream" id="draculax-embedded-000[45]">.*?</script>', source)
+        self.assertEqual(len(blocks), 2)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            count, total, reader = split_embedded(source, root, 'draculax-cartridge')
+            hosted = (root / 'guide.txt').read_bytes()
+            expected_total = len(records[0][2]) + 2 * len(records[1][2]) + sum(len(r[2]) for r in records[2:4])
+            self.assertEqual((count, total, reader), (5, expected_total, len(hosted)))
+            for names, _, data, _ in records[:4]:
+                for name in names if isinstance(names, list) else [names]:
+                    self.assertEqual((root / name).read_bytes(), data)
+            for name, _, _, _ in records[4:]:
+                self.assertFalse((root / name).exists())
+            for block in blocks:
+                self.assertIn(block, hosted)
+            self.assertIn(loader, hosted)
+            application = b'<script id="original-app">window.originalApplication = true;</script>'
+            self.assertIn(application, hosted)
+            self.assertIn(b'old=globalThis.__DRACULAX_ASSETS__', hosted)
+            flag = b'globalThis.__DRACULAX_OFFLINE__=false;'
+            self.assertEqual(hosted.count(flag), 1)
+            self.assertGreater(hosted.index(flag), hosted.index(loader) + len(loader))
+            self.assertLess(hosted.index(flag), hosted.index(application))
+            self.assertNotIn(flag, source)
+
+    def test_draculax_rejects_json_with_unreviewed_mime_or_active_extension(self):
+        for name, mime in [
+            ('assets/evidence/native-water.json', 'text/html'),
+            ('assets/evidence/native-water.json', 'application/javascript'),
+            ('assets/evidence/native-water.json', 'text/plain'),
+            ('assets/evidence/native-water.json', 'application/octet-stream'),
+            ('assets/evidence/native-water.js', 'application/json'),
+            ('assets/evidence/native-water.html', 'application/json'),
+        ]:
+            source, _ = native_document('draculax', [(name, mime, b'{"status":"passed"}', True)])
+            with self.subTest(name=name, mime=mime), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
+                    split_embedded(source, Path(directory), 'draculax-cartridge')
+                self.assertFalse(list(Path(directory).rglob('*')))
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is required for the hosted evidence-link behavior test')
+    def test_draculax_evidence_downloads_remain_passive_and_do_not_change_external_links(self):
+        # HTML-looking text must remain inert JSON bytes, including after the
+        # hosted adapter gives the original Blob a download filename.
+        evidence = b'{"status":"passed","text":"<script>unexpected()</script>"}'
+        records = [
+            ('assets/evidence/native-water.json', 'application/json', evidence, True),
+            ('assets/sprites/richter.json', 'application/json', b'{"frames":3}', False),
+            ('assets/evidence/proof.png', 'image/png', b'original evidence pixels', False),
+        ]
+        source, loader = native_document('draculax', records)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            split_embedded(source, root, 'draculax-cartridge')
+            hosted = (root / 'guide.txt').read_bytes()
+            hook = re.search(rb'<script>(.*?)</script>', hosted, re.S)[1].decode()
+            self.assertIn(loader, hosted)
+            self.assertIn(b'<script id="original-app">window.originalApplication = true;</script>', hosted)
+            for block in re.findall(rb'<script type="application/octet-stream" id="draculax-embedded-000[01]">.*?</script>', source):
+                self.assertIn(block, hosted)
+            self.assertFalse(list(root.rglob('*.json')))
+            self.assertNotIn(b'allow-popups', hosted)
+            result = subprocess.run(['node', '-e', r'''
+const vm=require('node:vm'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {hook,evidence}=JSON.parse(fs.readFileSync(0,'utf8'));
+const expected=Buffer.from(evidence,'base64'),blob=new Blob([expected],{type:'application/json'});
+const assets=new Map([
+ ['assets/evidence/native-water.json','blob:original-evidence'],
+ ['assets/sprites/richter.json','blob:original-animation'],
+]);
+let observer,observed;
+const document={documentElement:{},querySelectorAll(){return[]}};
+const context=vm.createContext({document,
+ __DRACULAX_ASSETS__:new Proxy({}, {get:(_,path)=>assets.get(path.replace(/^\.\//,'').split(/[?#]/)[0])}),
+ MutationObserver:class{constructor(fn){observer=fn}observe(node,options){observed={node,options}}}
+});
+vm.runInContext(hook,context,{timeout:1000});
+function link(href){return {nodeType:1,attrs:{href,target:'_blank',rel:'noopener'},textContent:'Open included evidence',
+ matches:s=>s==='a[href]',querySelectorAll:()=>[],
+ getAttribute(n){return this.attrs[n]??null},setAttribute(n,v){this.attrs[n]=v},removeAttribute(n){delete this.attrs[n]}}}
+context.key='./assets/evidence/native-water.json?source=water';
+const url=vm.runInContext('__DRACULAX_ASSETS__[key]',context);
+assert.equal(url,'blob:original-evidence');
+const included=link(url),external=link('https://example.com/native-evidence.json'),unknown=link('blob:unknown');
+context.key='assets/sprites/richter.json';
+const animation=link(vm.runInContext('__DRACULAX_ASSETS__[key]',context));
+const picture=link('assets/evidence/proof.png');
+observer([{addedNodes:[{nodeType:1,matches:()=>false,querySelectorAll:()=>[included,external,unknown,animation,picture]}]}]);
+assert.equal(included.attrs.download,'native-water.json');
+assert.equal(included.textContent,'Download evidence JSON - native-water.json');
+assert.equal(included.attrs.target,undefined);
+assert.equal(included.attrs.rel,'noopener');
+assert.equal(included.attrs.href,'blob:original-evidence');
+for(const item of [external,unknown,animation,picture]){
+ assert.equal(item.attrs.download,undefined);assert.equal(item.attrs.target,'_blank');
+ assert.equal(item.textContent,'Open included evidence');
+}
+// Modal links inserted later receive the same safe handling; repeated observer
+// delivery is harmless and does not navigate, fetch, evaluate or rewrite JSON.
+const modal=link(url);observer([{addedNodes:[modal,{nodeType:3}]}]);
+observer([{addedNodes:[modal]}]);assert.deepEqual(modal.attrs,included.attrs);
+assert.equal(observed.node,document.documentElement);assert.equal(observed.options.subtree,true);
+assert.equal(blob.type,'application/json');
+blob.arrayBuffer().then(bytes=>{assert.deepEqual(Buffer.from(bytes),expected);console.log('passive JSON downloads passed')});
+'''], input=json.dumps({'hook': hook, 'evidence': base64.b64encode(evidence).decode()}),
+                capture_output=True, text=True, check=True)
+            self.assertIn('passive JSON downloads passed', result.stdout)
+
     def test_cartridge_retains_strict_manifest_identity(self):
-        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke'):
+        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax'):
             source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
             global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
             loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()

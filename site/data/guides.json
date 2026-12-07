@@ -633,6 +633,48 @@
       "coverCharacter": "Duke Nukem",
       "coverWidth": 89,
       "coverHeight": 83
+    },
+    {
+      "id": "castlevania-dracula-x-snes",
+      "title": "Castlevania: Dracula X",
+      "subtitle": "The Belmont Chronicle",
+      "platform": "SNES",
+      "year": 1995,
+      "genre": "Action platformer",
+      "description": "Follow Richter through nine native stage atlases, four playable routes and both rescues. Use 69 detailed checkpoints, ten controller-verified passwords, original sprites and music, and a journal that remembers separate runs.",
+      "features": [
+        "9 native stage atlases · 4 playable routes",
+        "69 checkpoints · 10 documented wall rewards",
+        "Both rescues · 3 endings · 10 verified passwords",
+        "Original artwork, music & saved journals"
+      ],
+      "edition": "USA revision 0 · ROM Research Edition",
+      "author": "Copperfield Media",
+      "entry": "guides/castlevania-dracula-x-snes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/castlevania-dracula-x-snes-2026-12-07/Castlevania_Dracula_X_SNES_ROM_Research_Edition.zip",
+      "sizeBytes": 39891757,
+      "community": false,
+      "added": "2026-12-07",
+      "updated": "2026-12-07",
+      "downloadBaseline": 0,
+      "downloadSha256": "f8c5742d746750dbe435e7f2b6ae2ddcee6f3682f315b9d73863d16b3d7fba41",
+      "archiveName": "Castlevania_Dracula_X_SNES_ROM_Research_Edition.zip",
+      "hostedBytes": 41070346,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/castlevania-dracula-x-snes-2026-12-07/Castlevania_Dracula_X_SNES_ROM_Research_Edition.zip",
+        "sizeBytes": 39891757,
+        "sha256": "f8c5742d746750dbe435e7f2b6ae2ddcee6f3682f315b9d73863d16b3d7fba41",
+        "htmlName": "Castlevania_Dracula_X_SNES_ROM_Research_Edition.html",
+        "htmlBytes": 53428177,
+        "htmlSha256": "4a465a2c0f0cd3cd8a888706e980ef4736cfeca4e792789d6fef9d0a613f06fd",
+        "format": "draculax-cartridge"
+      },
+      "cover": "assets/covers/castlevania-dracula-x-snes-character.png",
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Richter Belmont",
+      "coverWidth": 21,
+      "coverHeight": 44
     }
   ]
 }

@@ -516,6 +516,49 @@
         29
       ],
       "transformation": "Original extracted cover pose copied byte-for-byte. Its exterior transparent padding was already trimmed during extraction; no resizing, recolouring, redraw or alpha editing."
+    },
+    {
+      "guideId": "castlevania-dracula-x-snes",
+      "character": "Richter Belmont",
+      "path": "assets/covers/castlevania-dracula-x-snes-character.png",
+      "width": 21,
+      "height": 44,
+      "rendering": "pixelated",
+      "sha256": "8f806514b8799545f0e5be9a908f73095fd78a23e3b1e8ca24068a2a2771ccf1",
+      "provenance": {
+        "class": "supplied-ROM-native-OAM-extraction",
+        "credit": "Original Castlevania: Dracula X game artwork © Konami, 1995.",
+        "originalAsset": "assets/sprites/richter.png",
+        "sourceSha256": "8f806514b8799545f0e5be9a908f73095fd78a23e3b1e8ca24068a2a2771ccf1",
+        "romSha256": "367725a149a471411e4f72ad77603b61fb101c9cab4521be5647e13708cc97ba",
+        "edition": "USA SNES revision 0",
+        "method": "Original Richter hardware OBJ composition from the native Stage 1 frame, reached through ordinary controller input. Original SNES VRAM/CGRAM and OAM priority determine the pixels; palette index zero supplies transparency.",
+        "nativeRgbUnchanged": true,
+        "nativeAlphaUnchanged": true,
+        "sourceManifest": "data/assets-intro-player.json",
+        "captureScript": "toolkit/assets/extract_intro_player.py",
+        "sourceCanvas": [
+          192,
+          160
+        ],
+        "sourceCrop": [
+          87,
+          100,
+          108,
+          144
+        ]
+      },
+      "sourceDimensions": [
+        21,
+        44
+      ],
+      "alphaCropBounds": [
+        0,
+        0,
+        21,
+        44
+      ],
+      "transformation": "Original extracted Richter pose copied byte-for-byte. Its transparent exterior padding was already trimmed during extraction; no resizing, recolouring, redraw or alpha editing."
     }
   ]
 }

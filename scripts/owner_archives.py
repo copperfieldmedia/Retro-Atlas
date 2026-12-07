@@ -36,6 +36,7 @@ CARTRIDGE_FORMATS = {
     'dkc2-cartridge': ('dkc2', '__DKC2_ASSETS__'),
     'alttp-cartridge': ('alttp', '__ALTTP_ASSETS__'),
     'duke-cartridge': ('duke', '__DUKE_ASSETS__'),
+    'draculax-cartridge': ('draculax', '__DRACULAX_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
@@ -385,10 +386,10 @@ def split_embedded(html, root, kind):
                 or str(path)!=name or not 0<rec['bytes']<=MAX_ASSET):
             raise ValueError('Unsafe or oversized owner asset: '+name)
         if path.suffix not in MIME:
-            # Reviewed Pond/Duke research and animation metadata stays inside
+            # Reviewed Pond/Duke/Dracula X metadata stays inside
             # the checksum-pinned inert HTML. Only passive image/audio bytes
             # become public files; JSON is not externalised by this adapter.
-            if kind in {'pond-cartridge', 'duke-cartridge'} and path.suffix == '.json' and rec['mime'] == 'application/json':
+            if kind in {'pond-cartridge', 'duke-cartridge', 'draculax-cartridge'} and path.suffix == '.json' and rec['mime'] == 'application/json':
                 continue
             if path.suffix not in {'.svg','.txt','.ttf'}:
                 raise ValueError('Unknown embedded asset type: '+name)
@@ -451,6 +452,32 @@ def split_embedded(html, root, kind):
         hook=b'(()=>{const paths=new Set('+keys+b'),old=globalThis.'+variable+b';globalThis.'+variable+b'=new Proxy(old,{get(t,p,r){if(typeof p==="string"){const key=p.replace(/^\\.\\//,"").replace(/^\\//,"").split(/[?#]/)[0];if(paths.has(key))return key}return Reflect.get(t,p,r)}})})();'
     else:
         hook=b'(()=>{const paths=new Set('+keys+b'),api=window.__PD_ASSETS__,get=api.get.bind(api);api.get=p=>paths.has(p)?p:get(p)})();'
+    if kind == 'draculax-cartridge':
+        # Its source screen uses this display flag to distinguish the complete
+        # downloaded HTML from the hosted reader with externalised media.
+        hook += b'globalThis.__DRACULAX_OFFLINE__=false;'
+        # The reader sandbox permits downloads, not popup windows. Keep the
+        # exact included JSON in its original loader and turn only links to
+        # those resolved evidence blobs into clearly named downloads. External
+        # citations continue to use the existing reader reference broker.
+        evidence = {r['path']: PurePosixPath(r['path']).name for r in records
+                    if re.fullmatch(r'assets/evidence/[A-Za-z0-9_/-]+\.json', r['path'])
+                    and r['mime'] == 'application/json'}
+        hook += (b'(()=>{const evidence=' + json.dumps(evidence, separators=(',', ':')).encode()
+                 + b',urls=new Map(),assets=globalThis.__DRACULAX_ASSETS__;'
+                   b'globalThis.__DRACULAX_ASSETS__=new Proxy(assets,{get(t,p,r){const value=Reflect.get(t,p,r);'
+                   b'if(typeof p==="string"){const key=p.replace(/^\\.\\//,"").replace(/^\\//,"").split(/[?#]/)[0];'
+                   b'if(Object.hasOwn(evidence,key)&&typeof value==="string"&&value.startsWith("blob:"))urls.set(value,evidence[key])}'
+                   b'return value}});'
+                   b'function adapt(root){const links=root.matches?.("a[href]")?[root]:[];'
+                   b'links.push(...(root.querySelectorAll?.("a[href]")||[]));'
+                   b'for(const link of links){const name=urls.get(link.getAttribute("href"));'
+                   b'if(!name||link.getAttribute("download")===name)continue;'
+                   b'link.setAttribute("download",name);link.removeAttribute("target");'
+                   b'link.textContent="Download evidence JSON - "+name}}'
+                   b'new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)'
+                   b'if(node.nodeType===1)adapt(node)}).observe(document.documentElement,{childList:true,subtree:true});'
+                   b'adapt(document)})();')
     source=source[:loader.end()]+b'\n<script>'+hook+b'</script>\n'+source[loader.end():]
     (root/'guide.txt').write_bytes(source)
     return len(paths),total,len(source)
