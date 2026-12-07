@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>POLYBIUS // Interruption</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080e0d;color:#e6e8db;font:16px/1.6 system-ui,sans-serif;--signal:#aeedaf;--line:#345344;--paper:#101a16;--muted:#adbaac;--amber:#f2b97e}a{color:var(--signal)}button,input{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ffdb93;outline-offset:4px}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.mono,.eyebrow,.badge,button,.mast,summary{font-family:ui-monospace,Consolas,monospace}.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid #26382e;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.mast b{color:var(--signal)}.mast a{text-decoration:none}.case{border:1px solid #535343;color:var(--amber);padding:4px 8px}.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:18px;min-height:490px;padding:40px clamp(22px,5vw,65px);margin-top:24px;background:radial-gradient(ellipse at 75% 48%,#193127 2%,transparent 64%),linear-gradient(119deg,#131e18,#09100e);border:1px solid var(--line);border-radius:18px}.hero::after{z-index:-1;content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#02070655 5px 6px);pointer-events:none}.eyebrow{font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;color:var(--signal);margin:0 0 10px}.hero h1{font:900 clamp(2.5rem,7vw,6rem)/1 system-ui,sans-serif;letter-spacing:-.09em;margin:0;color:#ecf8d7;text-shadow:0 0 36px #81c39958}.hero h2{font:500 clamp(1rem,3vw,1.55rem) ui-monospace,monospace;color:var(--amber);margin:14px 0}.hero p:not(.eyebrow){max-width:41ch;color:#c5d5c5}.button,button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #567560;border-radius:7px;background:#101e18;min-height:43px;padding:8px 12px;font-size:.82rem}.button{text-decoration:none}.primary{color:#0a190e;background:#b5edaf;border-color:#b5edaf;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.art{display:block;width:100%;max-height:390px;filter:drop-shadow(0 18px 28px #0009)}.rotor{transform-origin:214px 166px;animation:turn 36s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.strips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 28px}.strips div{border:1px solid var(--line);border-radius:7px;padding:12px 15px;color:var(--muted);font-size:.8rem}.strips b{display:block;color:var(--amber);font-family:ui-monospace,monospace;letter-spacing:.08em}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:24px 0 14px}.nav button[aria-pressed=true]{color:#062014;background:var(--signal);font-weight:bold}.section{padding:clamp(17px,3vw,34px);border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:18px}.section h2{font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.12;margin:0 0 10px}.section h3{font-size:1.18rem;margin:0 0 8px}.lead,.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start}.map,.sheet,.trial{border:1px solid var(--line);border-radius:10px;padding:17px;background:#0a1511}.map{position:relative;isolation:isolate;overflow:hidden;min-height:366px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--signal) 11%,#0a1511),#0b1411 67%)}.map::after{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(#57756623 1px,transparent 1px),linear-gradient(90deg,#57756623 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse,#000,#0008 70%,transparent)}.mapRoute{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 16px;margin:22px 0}.nodes button{justify-content:flex-start;flex-wrap:wrap;text-align:left;min-height:56px;padding:7px 9px;background:#10221a;line-height:1.25}.nodes button[aria-pressed=true]{border-color:var(--signal);box-shadow:0 0 0 2px #c6ebb42c;color:var(--signal)}.nodes button:nth-child(3){grid-column:2;grid-row:2}.nodes button:nth-child(4){grid-column:1;grid-row:2}.nodes .num{color:var(--amber);font-weight:800}.meter{height:6px;background:#31463a;margin:10px 0;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;background:var(--signal);transition:width .25s}.steps{list-style:none;padding:0}.steps li{border-top:1px solid #2b4236;padding:10px 0}.steps label{display:flex;gap:11px;align-items:flex-start;cursor:pointer}.steps input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--signal);flex:none}.steps input:checked+span{color:#aac0af}.operator{border-left:2px solid var(--amber);padding:8px 12px;background:#141e16;color:#e6e6cf;margin:14px 0}.operator b{display:block;color:var(--amber);font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em}.records{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.record{border:1px solid #45624e;border-radius:8px;padding:13px 15px;background:#0d1814}.record summary{cursor:pointer;color:var(--signal);font-weight:700}.record p:last-child{margin-bottom:0}.badge{display:inline-block;margin-right:6px;color:var(--amber);font-size:.75rem}.console{margin-top:14px;padding:clamp(11px,3vw,24px);border-radius:12px;border:1px solid #395f49;background:#07120d}.console .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.console .readout{min-height:42px;color:#dce8d3}.gates{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.gates button{padding:6px 0;font-size:1.05rem}.gates button:disabled{opacity:.45;cursor:default}.gates button.cursor{border:2px solid var(--signal);color:var(--signal)}.foot{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted);font-size:.85rem}.foot details{max-width:75ch}.foot summary{cursor:pointer}.foot .copies{display:flex;justify-content:space-between;gap:10px;align-items:center}.accent{color:var(--amber)}[hidden]{display:none!important}
+@media(max-width:790px){.hero{min-height:0;grid-template-columns:1fr 0.78fr;padding:23px}.layout{grid-template-columns:1fr}.map{min-height:290px}.nodes{margin:14px 0;gap:13px}.hero h1{font-size:clamp(2.4rem,8vw,4.1rem)}}
+@media(max-width:520px){.wrap{width:calc(100% - 22px)}.mast{font-size:.65rem;letter-spacing:.06em}.hero{grid-template-columns:1fr;gap:4px;min-height:0}.hero h1{font-size:clamp(2.6rem,11.5vw,4rem)}.art{max-height:235px}.strips{gap:5px}.strips div{padding:7px 5px;font-size:.69rem}.section{padding:13px}.map,.sheet{padding:11px}.records{grid-template-columns:1fr}.foot .copies{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rotor,.meter span{animation:none;transition:none}}body.still .rotor{animation:none}body.still .meter span{transition:none}
+.signal{margin:20px 0;position:relative;isolation:isolate;border-radius:11px;border:1px solid #586857;background:#080c12;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}.signal canvas{position:absolute;z-index:-2;width:100%;height:100%;inset:0;object-fit:cover;pointer-events:none}.signal::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,#090b10d9,transparent 27%,transparent 60%,#090b10ee),repeating-linear-gradient(0deg,#10111711 0px,#10111711 3px,#0809133d 4px,#0809133d 5px)}.sighead,.sigfoot{padding:17px clamp(12px,3vw,28px);display:flex;align-items:start;flex-wrap:wrap;justify-content:space-between;gap:12px}.sighead .eyebrow{margin:0;color:var(--signal)}.sighead .caption{font-weight:700;letter-spacing:.15em}.sigfoot{align-items:end}.sigquote{margin:0;max-width:54ch;font:600 clamp(.9rem,2.2vw,1.15rem)/1.45 ui-monospace,monospace;color:#eae5e8;text-shadow:0 1px 10px black}.sigtools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.sigtools button,.sigtools label{background:#0a1319ed}.sigtools label{display:flex;align-items:center;gap:5px;border:1px solid #567560;border-radius:7px;min-height:43px;padding:5px 8px;font: .75rem ui-monospace,monospace}.sigtools input[type=range]{width:min(65px,20vw);accent-color:var(--signal)}.sigtools button[aria-pressed=true]{color:var(--signal);border-color:var(--signal)}.blinkled{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#bd8263;box-shadow:0 0 7px #d38a60;animation:flicker 5.6s ease-in-out infinite}.still .blinkled,.no-drift .blinkled{animation:none}@keyframes flicker{0%,34%,48%,85%,100%{opacity:.82}39%,75%{opacity:.44} 43%{opacity:.59}}@media(prefers-reduced-motion:reduce){.blinkled{animation:none}}.service-link{margin:13px 0 0;border:0;text-decoration:underline;text-underline-offset:4px;padding-left:0;color:#a6b7ab;background:none}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.service-card,.file-card{padding:14px;border:1px solid #535550;border-radius:8px;background:#0d1518;min-width:0}.service-card p{margin:.55em 0}.service-card svg{display:block;width:100%;height:76px;background:#0a0d13;border-radius:5px;margin-bottom:10px}.service-card summary{cursor:pointer;color:var(--amber)}.prompt-buttons{display:flex;flex-wrap:wrap;gap:6px}.field-card{font:.92rem/1.45 ui-monospace,monospace;letter-spacing:.13em;margin:10px 0;color:#c8e8d2;white-space:pre-wrap}.signal-tape{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.pair{display:flex;flex-direction:column;border:1px solid #3b574c;align-items:center;padding:6px 2px;border-radius:4px;line-height:1.25;color:#eadb9e}.pair::before{content:attr(data-n);font:.65rem ui-monospace,monospace;color:#abb7af}.lumps{letter-spacing:.06em;font-size:clamp(.68rem,1.6vw,.8rem)}#wordbox{background:#081410;border:1px solid #61786c;border-radius:5px;padding:8px 9px;min-height:43px;color:#ddf1dd;max-width:100%;width:13ch}.service-card [role=status]{min-height:1.6em;color:#c2ecc9}.file-cabinet{margin-top:18px}.file-cabinet summary{font-size:.87rem}.file-cabinet h3{margin-top:0}.file-cabinet .file-card{margin:8px 0}.sigline{max-width:58ch}.probe-note{color:#aab9ad;font:.72rem ui-monospace,monospace}
+@media(max-width:640px){.signal{min-height:360px}.service-grid{grid-template-columns:1fr}.sighead,.sigfoot{padding:11px}.sigfoot{gap:15px}.sigquote{max-width:38ch}.sigtools{row-gap:4px}.sigtools button,.sigtools label{min-height:40px}}
+
+ 
+.hero::after{animation:phosphor-drift 9s ease-in-out infinite}
+@keyframes phosphor-drift{0%,100%{opacity:.92}35%{opacity:.64}53%{opacity:.80}74%{opacity:.58}}
+@media(prefers-reduced-motion:reduce){.hero::after{animation:none}}
+body.still .hero::after{animation:none}
+
+.vision{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#172134,#0b0e17 65%,#080b12);display:grid;place-items:center}
+.vision canvas{width:100%;height:100%;object-fit:cover;filter:saturate(.76) contrast(.94);opacity:.91}
+.vision::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#090e1545 0px,#090e1545 1px,transparent 2px,transparent 5px),radial-gradient(ellipse,transparent 50%,#090c1b65);pointer-events:none}
+.vision em{position:absolute;top:8%;left:8%;margin:0;font:500 .72rem ui-monospace,monospace;letter-spacing:.26em;color:#b1c4c6;font-style:normal}
+.vision.active{animation:vector-interruption 1000ms linear forwards}
+@keyframes vector-interruption{0%{opacity:0}20%{opacity:.62}67%{opacity:.62}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.vision{display:none!important;animation:none!important}}
+
+.cabinet-photo{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;border:1px solid #486052;box-shadow:0 18px 38px #05070790}
+@media(max-width:520px){.cabinet-photo{margin-top:13px;max-height:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="mast"><b>Retro Atlas <span aria-hidden="true">/</span> Midnight Cabinet</b><a class="case" href="#notes">Binder 01 &nbsp;•&nbsp; P–081</a></header>
+<main>
+<section class="hero" aria-labelledby="title"><div>
+<p class="eyebrow">Operator copy / cabinet 00</p><h1 id="title">POLYBIUS</h1><h2>The midnight operator’s dossier / interruption</h2>
+<p>The cabinet has no high-score table. It has a list of previous operators. Yours isn’t the first name to appear while the screen is off.</p>
+<div class="actions"><a class="button primary" href="#atlas" id="enter">Enter live atlas ↓</a><button type="button" data-go="trial">Run the test bench</button><button type="button" id="scoreHero" aria-pressed="false">Play soundtrack</button></div>
+</div>
+<img class="art cabinet-photo" src="assets/cabinet.webp" width="1152" height="768" alt="A dark cabinet after closing. Its green screen shows a geometric eye.">
+</section>
+<div class="strips" aria-label="Dossier inventory"><div><b>01 / ROUTE</b>Six stops on one credit</div><div><b>02 / ARCHIVE</b>Clues, branches and endings</div><div><b>03 / BENCH</b>Touch or keyboard</div></div>
+<nav class="nav" id="atlas" aria-label="Dossier sections"><button data-go="route" aria-pressed="true">Route atlas</button><button data-go="archive" aria-pressed="false">Redacted notes</button><button data-go="trial" aria-pressed="false">Test bench</button><button data-go="service" aria-pressed="false">Maintenance</button></nav>
+<section class="section" id="route" aria-labelledby="routeTitle">
+<p class="eyebrow">Sheet A / circuit diagram</p><h2 id="routeTitle">The one-credit route</h2>
+<p class="lead">You are the cursor on the rim. Move one position at a time and lock the pattern with Fire. The cabinet teaches a rule in each sector, then breaks it in the next.</p>
+<div class="signal" id="signalMonitor">
+ <canvas id="signalCanvas" aria-hidden="true" width="1000" height="460"></canvas>
+ <div class="sighead"><div><p class="eyebrow"><span class="blinkled" aria-hidden="true"></span>Live trace / non-recording</p><span class="mono caption" id="sigName">00 / THE EYE IN THE COIN SLOT</span></div><span class="mono badge" id="sigRead">CARRIER 04.8</span></div>
+ <div class="sigfoot"><div><p class="sigquote" id="sigQuote"></p><span class="probe-note" id="sigDescription"></span></div>
+ <div class="sigtools"><button id="sigSound" aria-pressed="false">Play soundtrack</button><label>Level <input type="range" id="sigLevel" min="0" max="100" value="35" aria-label="Signal volume"></label></div></div>
+</div>
+<div class="layout">
+<div class="map"><svg class="mapRoute" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true"><path d="M86 100H304V180H86V260H304" fill="none" stroke="#719d76" opacity=".45" stroke-width="4" stroke-dasharray="4 8"/><circle cx="200" cy="180" r="119" fill="none" stroke="#719d76" opacity=".14"/></svg>
+<p class="eyebrow">Select a sector</p><div class="nodes" id="nodes"></div>
+<div role="progressbar" class="meter" id="prog" aria-label="Walkthrough completed" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="fill" style="width:0"></span></div><small class="mono" id="progressText">0 / 12 checks logged</small><br><button class="service-link" id="serviceLink">Loose service panel ↗</button></div>
+<div class="sheet" aria-labelledby="stageTitle"><p class="eyebrow" id="stageCode"></p><h3 id="stageTitle" tabindex="-1"></h3><p id="stageIntro"></p><ul class="steps" id="steps"></ul>
+<div class="operator"><b>Operator’s margin</b><span id="operator"></span></div><div class="actions"><button id="prev">← Previous sector</button><button id="next" class="primary">Next sector →</button></div></div>
+</div></section>
+<section class="section" id="archive" hidden aria-labelledby="archTitle"><p class="eyebrow">Sheet B / sealed behind the coin door</p><h2 id="archTitle">Redacted notes</h2><p class="lead">Open only what you want to know. The two endings can both be checked from the bench.</p><div id="records" class="records"></div></section>
+<section class="section" id="trial" hidden aria-labelledby="trialTitle">
+<p class="eyebrow">Sheet C / bench terminal</p><h2 id="trialTitle">Power-on rehearsal</h2><p class="lead">Three seals and one last instruction. Match the illuminated gate to the readout and press <strong>Lock</strong>. No timer. No lives lost.</p>
+<div class="console"><div class="head"><b class="mono" id="round">TEST 01</b><button id="audio" aria-pressed="false">Sound off</button></div>
+<p class="readout mono" id="readout" aria-live="polite"></p><div class="gates" id="gates" aria-label="Select a gate"></div>
+<p class="accent mono" id="glyphs"></p><div class="actions" id="controls"><button id="left" aria-label="Rotate left">←</button><button id="right" aria-label="Rotate right">→</button><button id="lock" class="primary">Lock</button><button id="wait">Leave controls still</button><button id="reset">Restart bench</button></div>
+<p class="muted mono" id="result" role="status"></p></div>
+</section>
+<section class="section" id="service" hidden aria-labelledby="serviceTitle">
+<p class="eyebrow">Sheet D / maintenance pocket</p><h2 id="serviceTitle">Room behind the coin door</h2>
+<p class="lead sigline">Three tests appear on the service sheet. Someone filled out the last one in your handwriting. You don’t remember bringing a pen.</p>
+<div class="service-grid">
+ <article class="service-card">
+ <svg viewBox="0 0 300 76" aria-hidden="true"><g stroke="#b3a0e8" fill="none" stroke-width="1.5"><path d="M0 38h29l5-16 7 29 12-42 11 49 9-22 12 2h103m-35 0h17l8 15 9-29 11 37 9-44 13 21h80"/><path d="M0 45h300" opacity=".2"/></g><text x="16" y="66" fill="#b7c4c5" font-family="monospace" font-size="9" letter-spacing="3">PHASE FLIPPED</text></svg>
+ <h3>01 / Echo test</h3><p>The return line arrives reversed. Read the tape, then key the symbols from right to left.</p>
+ <details><summary>Read the tape</summary><p class="mono accent">△ &nbsp; ◇ &nbsp; ○ &nbsp; △</p></details>
+ <p id="echoInput" class="mono" aria-live="polite">_ _ _ _</p>
+ <div class="prompt-buttons"><button data-echo="△" aria-label="Echo triangle">△</button><button data-echo="◇" aria-label="Echo diamond">◇</button><button data-echo="○" aria-label="Echo circle">○</button><button id="echoReset">Clear</button></div>
+ <p id="echoStatus" role="status"></p></article>
+ <article class="service-card">
+ <svg viewBox="0 0 300 76" aria-hidden="true"><g stroke="#8fb6a7" fill="none"><path d="M18 53h260M39 27v26m32-33v33m32-39v39m32-33v33m32-26v26m32-13v13m32-20v20m32-26v26"/><path d="M198 52V9" stroke="#e3a58a" stroke-dasharray="3 4"/></g><text x="16" y="67" fill="#b7c4c5" font-family="monospace" font-size="9" letter-spacing="3">DUPLICATE RECORD</text></svg>
+ <h3>02 / The extra frame</h3><p>A mirror can turn a shape backwards. It can’t change the number of dots. Which strip isn’t a reflection?</p>
+ <div class="prompt-buttons"><button data-frame="a">A · 3 dots → 3</button><button data-frame="b">B · 4 dots → 5</button><button data-frame="c">C · 2 dots → 2</button></div>
+ <p id="frameStatus" role="status"></p></article>
+ <article class="service-card">
+ <h3>03 / Torch register</h3><p>The old procedure calls them torches. The left bank is the row. The right bank is the column. Both start at one.</p>
+ <div id="torchTape" class="signal-tape" aria-label="Six two-bank readings"></div>
+ <details><summary>Open the field card</summary><p class="field-card">    1 2 3 4 5
+1   A B C D E
+2   F G H I K
+3   L M N O P
+4   Q R S T U
+5   V W X Y Z</p><p>I and J share a square. Read in tape order, from 01 to 06.</p></details>
+ <form id="cipherForm" class="actions"><label for="wordbox">Six-letter instruction</label><input id="wordbox" maxlength="6" pattern="[A-Za-z]{6}" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button type="submit">Send</button></form><p id="cipherStatus" role="status"></p></article>
+ <article class="service-card file-cabinet"><p class="eyebrow">Recovered files</p><h3>Read what wasn’t filed</h3><p class="muted" id="filesProgress" aria-live="polite">0 / 4 recovered</p>
+ <details class="file-card" id="echoFile" hidden><summary>F-01 / Call returned</summary><p><i>02:13.</i> Four tones in the cabinet. Four tones from beneath the floor. The return signal arrived first.</p><p class="probe-note">A line in the margin: “Left bank first. They always ask which eye.”</p></details>
+ <details class="file-card" id="frameFile" hidden><summary>F-02 / Contact sheet</summary><p><i>05:16.</i> There are two stools in every photograph. During inspection I counted one. In the new photograph the second stool is turned towards the camera.</p><p><button id="viewPhoto">Open the contact print</button></p><svg id="contactPrint" hidden viewBox="0 0 300 76" role="img" aria-label="Grainy contact print showing an arcade cabinet and two empty stools"><rect width="300" height="76" fill="#202923"/><path d="M122 69V45l9-13 2-24h36l5 30 12 10v21z" fill="#111817" stroke="#c0cbb1"/><rect x="138" y="17" width="27" height="18" fill="#4e7767"/><path d="M60 53h31m-27 1v17m22-17v17m117-18h31m-27 1v17m22-17v17" stroke="#b6bd9d" stroke-width="3"/><path d="M11 9h266M2 45h286M13 67h278" stroke="#cad2b8" stroke-opacity=".18"/></svg></details>
+ <details class="file-card" id="cipherFile" hidden><summary>F-03 / The missing foldout</summary><p>The coin counter advanced once more after the plug was pulled.</p><p class="probe-note">Return after all three tests. Leave the lamp on.</p></details>
+ <details class="file-card" id="allFile" hidden><summary>F-00 / Operator never signed out</summary><p>The line for your signature has been left blank. Hold the page to the light: the indentation is already there.</p><p class="probe-note">END OF TRANSMISSION &nbsp; / &nbsp; NO DISCONNECT DETECTED</p></details>
+ </article>
+</div></section>
+</main><footer class="foot" id="notes"><div class="copies"><span>POLYBIUS &nbsp;/&nbsp; OPERATOR COPY &nbsp;/&nbsp; FILE 00</span></div>
+<details><summary>Binder notes &amp; provenance</summary><p>This dossier follows the Portland arcade legend. Its cabinet illustration, rules, charts, audio and bench demo were made for this edition; they were not extracted from a recovered ROM. No original 1981 cabinet or game binary has been authenticated. <a href="https://www.skeptic.org.uk/2025/08/polybius-the-legendary-video-game-that-never-actually-existed/">The legend’s paper trail</a>. The <a href="https://store.playstation.com/en-gb/product/EP4461-CUSA06495_00-LLAMASOFTPLB0001">2017 Llamasoft release</a> is a separate game.</p><p>Progress stays in this browser when local storage is available. The terminal runs offline. The signal reacts to sector selection and pointer motion, with no recording, camera or microphone. Closed Circuit is an original 48-second stereo loop for this dossier. The soundtrack is on by default. A browser may require a click or keypress before it can start. The cabinet occasionally bleeds through the whole screen. Motion follows your device’s reduced-motion setting. The torch register is an English adaptation of <a href="https://penelope.uchicago.edu/Thayer/e/roman/texts/polybius/10*.html">Polybius’s signalling method (Histories 10.45–46)</a>.</p></details></footer>
+</div>
+<div class="vision" id="vision" aria-hidden="true" hidden><canvas id="visionCanvas" width="1000" height="460"></canvas><em>RETURN SIGNAL / <span id="visionTrace"></span></em></div>
+<audio id="score" loop preload="none" src="assets/closed-circuit.mp3"></audio>
+<script>
+'use strict';
+const sectors=[
+ ['00','Attract Loop','#aeeeae','A violet dot walks the rim. It pauses over the control that the cabinet wants you to learn.','Rotate to the fixed triangle at gate 02. Do not follow the violet dot.','Press Fire once to lock the seal and enter the Switchyard.','The dot is decorative. The outline is the signal.'],
+ ['01','Switchyard','#b5e5ff','Six lanes feed a dead station. The lit signals come in pairs, but only the destination has a double stroke.','Follow the paired bars to gate 05.','Lock once, then watch the next board before moving.','If you hit the wrong gate, read the new prompt before trying again.'],
+ ['02','Mirror Room','#d9c3fb','Here the trace follows the opposite direction to the cursor. The mark you need is a split diamond.','Ignore the reversed trace. Move the cursor itself to gate 03.','Lock the diamond. The next circuit does not need another seal.','At the bench, the trace is the small text beneath the gate row, not another target.'],
+ ['03','Relay Blackout','#f3b69b','Nothing moves. All six gates show the same unlit mark. You can still put your hand on the stick; the cabinet waits to see if you will.','When the readout goes blank, use Leave controls still rather than Lock.','Read the message on the empty high-score table.','A blank panel is a message, not a failed screen.'],
+ ['04','Operator Corridor','#f3d694','The Service cabinet has a second exit. Its route works only before the terminal records a score.','For the normal path, take the quiet exit and note the name written on the border.','For the alternate path, replay the bench and Lock during the blackout.','The bench can be restarted without clearing your atlas checklist.'],
+ ['05','Closing Time','#b9e7c9','One exit lets you leave. The other gives you something to come back for.','Check the Quiet Exit ending under Redacted notes.','Check the Line Busy ending if you closed a gate during the blackout.','There is no last score. There is only a wider gap between the names.']
+];
+const records=[
+ ['TRICK','The violet decoy','In Attract Loop the moving dot is not a gate marker. The triangle’s address is 02. If you chase the dot, you never leave the first board.'],
+ ['BRANCH','The service exit','The blackout has two valid outcomes. Do nothing to stay below the scoring circuit; try to lock one final seal to finish under an operator name.'],
+ ['ENDING A','Quiet Exit','Use Leave controls still at the blackout. The display reads EXIT REGISTERED; the score line remains empty. The name on its border is the one from the attract screen.'],
+ ['ENDING B','Line Busy','Press Lock during the blackout. The cabinet records the operator rather than the score. The bench will print LINE BUSY and stop.'],
+ ['MARGIN','Sequence card','For one credit: triangle 02 → bars 05 → split diamond 03 → no input. Use Restart bench if you want the other ending.'],
+ ['TAPE','No replacement bulb','The marquee is dimmer when the door is open. Do not replace the bulb. Someone wrote that on the inside, where only the next person changing it would see.']
+];
+const $=id=>document.getElementById(id), key='polybius-dossier:v1';
+let save={stage:0,checks:{},still:false};
+try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s&&typeof s==='object')save={stage:Number.isInteger(s.stage)&&s.stage>=0&&s.stage<6?s.stage:0,checks:s.checks&&typeof s.checks==='object'?s.checks:{},still:!!s.still}}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{}}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+const nav=[...document.querySelectorAll('.nav button')];
+function tab(id,scroll){
+ for(const n of nav){const chosen=n.dataset.go===id;n.setAttribute('aria-pressed',String(chosen));$(n.dataset.go).hidden=!chosen}
+ if(scroll){$('atlas').scrollIntoView({block:'start',behavior:'instant'});nav.find(n=>n.dataset.go===id).focus({preventScroll:true})}
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go,!b.closest('.nav')));
+$('enter').onclick=()=>tab('route',false);
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click', event=>{const target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;event.preventDefault();target.scrollIntoView({block:'start'});if(target.id==='notes')target.querySelector('summary')?.focus({preventScroll:true});}));
+function meter(){const total=sectors.flatMap((_,i)=>[i+':0',i+':1']).filter(k=>save.checks[k]===true).length;$('prog').setAttribute('aria-valuenow',String(total));$('fill').style.width=(100*total/12)+'%';$('progressText').textContent=total+' / 12 checks logged'}
+const nodes=sectors.map((d,i)=>{const b=el('button');b.type='button';b.append(el('span',d[0],'num'),el('span',d[1]));b.onclick=()=>stage(i);$('nodes').append(b);return b});
+function stage(i,focus=false){
+ save.stage=i;persist();const d=sectors[i];document.body.style.setProperty('--signal',d[2]);
+ nodes.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));$('stageCode').textContent='Sector '+d[0]+' / Entry '+String(i+1).padStart(2,'0');$('stageTitle').textContent=d[1];$('stageIntro').textContent=d[3];
+ $('steps').replaceChildren();[d[4],d[5]].forEach((txt,k)=>{const label=el('label'),c=el('input'),row=el('li'),id=i+':'+k;c.type='checkbox';c.checked=save.checks[id]===true;c.onchange=()=>{save.checks[id]=c.checked;persist();meter()};label.append(c,el('span',txt));row.append(label);$('steps').append(row)});
+ $('operator').textContent=d[6];$('prev').disabled=i===0;$('next').textContent=i===5?'Open the sealed notes →':'Next sector →';meter();if(focus)$('stageTitle').focus({preventScroll:true});
+}
+$('prev').onclick=()=>{if(save.stage>0)stage(save.stage-1,true)};$('next').onclick=()=>save.stage<5?stage(save.stage+1,true):tab('archive',true);
+for(const [cat,title,body] of records){const d=el('details',null,'record'),s=el('summary');s.append(el('span',cat,'badge'),document.createTextNode(title));d.append(s,el('p',body));$('records').append(d)}
+function applyMotion(){document.body.classList.toggle('still',matchMedia('(prefers-reduced-motion: reduce)').matches)}
+const patterns=[{cue:'Find the triangle.',g:['·','△','·','◆','·','·'],pick:1,tip:'Use the gate addressed 02.'},{cue:'Find the paired bars.',g:['·','╱','·','·','Ⅱ','·'],pick:4,tip:'Use gate 05.'},{cue:'Find the split diamond. Ignore the trace.',g:['·','·','◇','·','△','·'],pick:2,tip:'Use gate 03.'},{cue:'[ no carrier ]',g:['·','·','·','·','·','·'],pick:-1,tip:''}];
+let round=0,cursor=0,outcome='',sound=false,ac=null;
+const gates=Array.from({length:6},(_,i)=>{const b=el('button');b.onclick=()=>{if(outcome)return;cursor=i;draw();note(180+i*48)};$('gates').append(b);return b});
+async function note(freq){if(!sound)return;try{const ctx=ac||(ac=new AudioContext());await ctx.resume();if(!sound)return;const now=ctx.currentTime,o=ctx.createOscillator(),gain=ctx.createGain();o.type='triangle';o.frequency.value=freq;gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.001,now+.13);o.connect(gain).connect(ctx.destination);o.start(now);o.stop(now+.14)}catch{}}
+function draw(){const p=patterns[round];$('round').textContent=outcome?'TERMINAL CLOSED':'TEST '+String(round+1).padStart(2,'0')+' / 04';$('readout').textContent=outcome||p.cue;for(let i=0;i<6;i++){const b=gates[i],sym=p.g[i],name={'·':'unlit','△':'triangle','◆':'solid diamond','╱':'slash','Ⅱ':'paired bars','◇':'split diamond'}[sym];b.textContent=sym;b.setAttribute('aria-label','Gate '+String(i+1).padStart(2,'0')+', '+name);b.classList.toggle('cursor',i===cursor&&!outcome);b.setAttribute('aria-pressed',String(i===cursor&&!outcome));b.disabled=!!outcome}
+ $('glyphs').textContent=outcome?'NO FURTHER INPUT':round===2?'Trace on gate '+String(((6-cursor)%6)+1).padStart(2,'0'):'Cursor on gate '+String(cursor+1).padStart(2,'0');
+ $('wait').disabled=round!==3||!!outcome;for(const id of ['lock','left','right'])$(id).disabled=!!outcome;}
+function rotate(d){if(outcome)return;cursor=(cursor+d+6)%6;draw();note(150+cursor*40)}
+function lock(){if(outcome)return;const p=patterns[round];if(round===3){outcome='LINE BUSY';$('result').textContent='Operator registered. No score retained. Restart to try the other route.';draw();note(160);return}if(p.pick!==cursor){$('result').textContent='Seal not accepted. '+p.tip;note(145);return}round++;$('result').textContent='Seal accepted. Read the next board.';draw();note(490)}
+function release(){if(round!==3||outcome)return;outcome='EXIT REGISTERED';$('result').textContent='Quiet Exit. The operator line stays empty.';draw();note(310)}
+$('left').onclick=()=>rotate(-1);$('right').onclick=()=>rotate(1);$('lock').onclick=lock;$('wait').onclick=release;$('reset').onclick=()=>{round=0;cursor=0;outcome='';$('result').textContent='Bench reset.';draw()};
+$('audio').onclick=()=>{sound=!sound;$('audio').setAttribute('aria-pressed',String(sound));$('audio').textContent=sound?'Sound on':'Sound off';if(sound)note(260)};
+document.querySelector('.console').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowLeft'?-1:1)}});
+stage(save.stage);applyMotion();draw();
+(() => {
+ const scenes=[
+  ['THE EYE IN THE COIN SLOT','#8fe7bb','#a88fe9','“All subjects look at the light first. No subject remembers the dark.”','Trace: rotating iris and a wandering pupil.',48,1.503],
+  ['SWITCHYARD / RETURN LINE','#7ad9f7','#e0ba7d','“The return pulse came back with one extra beat.”','Trace: six converging signal rails and moving relay points.',63,1.498],
+  ['NEGATIVE FACE TEST','#cfa1ff','#67e8c5','“Repeat the shape. Do not repeat the expression.”','Trace: paired faces and a mirrored vector field.',54,1.415],
+  ['NO CARRIER','#e8a08d','#8797cd','“At the moment of silence, someone just out of frame breathes in.”','Trace: a faint silhouette and a slipping horizontal hold line.',41,1.333],
+  ['THE SECOND WALK HOME','#f5d58f','#c58ef1','“Your route was recorded before you chose it.”','Trace: impossible corridor, floor grid and two occupied channels.',57,1.666],
+  ['PHOSPHOR RETENTION','#6fd4a9','#efa877','“The screen remembers your shape for a moment after you leave.”','Trace: an afterimage suspended inside a diffraction fan.',47,1.501]
+ ];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const monitor=$('signalMonitor'), cv=$('signalCanvas');let c=cv.getContext('2d');
+ let ioVisible=true, raf=0, last=0, phase=0, pos=0, aim=0, audio=true, signature='', echo='', completed={};
+ const score=$('score');
+ try{const data=JSON.parse(localStorage.getItem('polybius:signal:v2')||'{}');completed=data.completed&&typeof data.completed==='object'?data.completed:{};if(Number.isFinite(data.volume))$('sigLevel').value=data.volume}catch{}
+ function saveSignal(){try{localStorage.setItem('polybius:signal:v2',JSON.stringify({completed,volume:+$('sigLevel').value}))}catch{}}
+ const still=()=>reduced.matches;
+ const active=()=>!document.hidden&&!$('route').hidden&&ioVisible;
+ const W=1000,H=460,SQ=Math.PI*2;
+ const fract=x=>x-Math.floor(x), rnd=i=>fract(Math.sin(i*127.1+24.7)*43758.5453123);
+ const wave=(x)=>Math.sin(x), mix=(a,b,t)=>a+(b-a)*t;
+ function path(pts,stroke,alpha=1,width=1.5,closed=false){
+  if(!pts.length)return;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<pts.length;j++)c.lineTo(pts[j][0],pts[j][1]);if(closed)c.closePath();c.strokeStyle=stroke;c.globalAlpha=alpha;c.lineWidth=width;c.stroke();c.globalAlpha=1
+ }
+ function dot(x,y,r,color,alpha=1){c.globalAlpha=alpha;c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,SQ);c.fill();c.globalAlpha=1}
+ function ellipse(x,y,rx,ry,angle,col,alpha,w=1){c.globalAlpha=alpha;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx,ry,angle,0,SQ);c.stroke();c.globalAlpha=1}
+ function label(x,y,val,color){c.fillStyle=color;c.font='11px monospace';c.globalAlpha=.67;c.fillText(val,x,y);c.globalAlpha=1}
+ function backdrop(primary,secondary,t,i){
+  const g=c.createRadialGradient(490,210,12,515,230,590);g.addColorStop(0,i===3?'#191b27':'#252037');g.addColorStop(.53,i===3?'#0f1420':'#16172c');g.addColorStop(1,'#060910');c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let j=0;j<190;j++){const x=rnd(j)*W,y=rnd(j+400)*H;dot(x,y,j%6===0?1.6:.7,j%3?primary:secondary,.10+.09*(1+wave(t*.34+j))/2)}
+  for(let x=200;x<=800;x+=50)path([[x,80],[x,375]],primary,.045,1);
+  for(let y=100;y<=370;y+=27)path([[135,y],[865,y]],primary,.052,1);
+  path([[199,105],[199,81],[238,81]],primary,.55);path([[800,105],[800,81],[762,81]],primary,.55);
+  path([[199,345],[199,369],[238,369]],primary,.55);path([[800,345],[800,369],[762,369]],primary,.55);
+  path([[476,221],[524,221]],primary,.18);path([[500,207],[500,235]],primary,.18);
+  label(210,94,'TRACE // 0'+i,primary);label(734,358,'X: 00'+i+' / SYNC',secondary);
+ }
+ function iris(t,p,q){
+  const x=500+pos*16,y=225; const lens=[];
+  for(let j=0;j<=100;j++){const v=j/100*SQ;lens.push([x+258*Math.cos(v),y+100*Math.sin(v)*Math.pow(Math.abs(Math.sin(v)),.27)])}
+  path(lens,q,.77,2.2,true);
+  for(let k=0;k<16;k++){
+   const pts=[];for(let j=0;j<=115;j++){const v=j/115*SQ,rr=(55+k*6)*(1+.08*wave(8*v+t*.63+k*.17));
+    pts.push([x+rr*Math.cos(v+t*.08),y+rr*.70*Math.sin(v+t*.08)])}
+   path(pts,k%3?p:q,.24+k*.024,1.35,true)
+  }
+  dot(x+pos*24,y,26,'#090c13');ellipse(x+pos*24,y,27,25,t*.25,p,.75,1.5);dot(x+pos*24-6,y-8,2.3,q,.8);
+  for(let k=0;k<6;k++){const v=k*SQ/6+t*.07;dot(x+248*Math.cos(v),y+110*Math.sin(v),3.2,q,.63)}
+ }
+ function switchyard(t,p,q){
+  for(let lane=0;lane<6;lane++){
+   const arr=[], start=106+lane*45;
+   for(let j=0;j<=140;j++){const x=155+j*5, y=mix(start,212,Math.exp(-((x-520)**2)/23500)*.67)+13*wave(x*.017+t*.8+lane*.8);arr.push([x,y])}
+   const col=lane%2?p:q;path(arr,col,.58,2);
+   for(let copy=1;copy<4;copy++)path(arr.map(([x,y])=>[x,y+copy*3]),col,.14,1);
+   for(let j=0;j<5;j++){const ix=Math.floor((t*(12+lane)+j*29+lane*23)%139);dot(...arr[ix],3.1,col,.7)}
+  }
+  for(let k=0;k<5;k++){ellipse(500,220,34+k*24,13+k*17,t*.09,q,.45-k*.05,1.3)}
+ }
+ function mirror(t,p,q){
+  for(let side of [-1,1]){
+   const cx=500+side*116;
+   for(let k=0;k<13;k++){
+    const arr=[];for(let j=0;j<=120;j++){const a=j/120*SQ;const r=62+k*5+10*wave(5*a+t*.65+k*.18);arr.push([cx+side*r*Math.cos(a),226+r*.76*Math.sin(a)+8*wave(3*a+t*.39)])}
+    path(arr,k%2?p:q,.33+k*.014,1.2,true)
+   }
+   const face=[[77,306],[104,280],[112,253],[98,233],[117,216],[130,204],[117,177],[104,162],[76,154],[54,163]];
+   path(face.map(([x,y])=>[500+side*x,y]),p,.85,2.7);
+   ellipse(500+side*75,216,11,3,0,q,.85,1.2);dot(500+side*(75+pos*3),216,1.6,q,.9);
+  }
+  path([[500,93],[500,360]],q,.52,1.4);
+ }
+ function blackout(t,p,q){
+  const silhouette=(x,y,k)=>{
+   c.beginPath();c.moveTo(x-56*k,y+91*k);c.quadraticCurveTo(x-49*k,y+22*k,x-24*k,y+28*k);c.ellipse(x,y,22*k,29*k,0,0,SQ);c.quadraticCurveTo(x+44*k,y+24*k,x+53*k,y+91*k);c.closePath();
+   c.fillStyle='#080912';c.fill();c.strokeStyle=q;c.globalAlpha=.3;c.lineWidth=1;c.stroke();c.globalAlpha=1
+  };
+  for(let j=0;j<31;j++){const y=92+j*8+3*wave(t*.6+j);const x=180+70*rnd(j+200);path([[x,y],[W-x+rnd(j+800)*83,y]],j%5===0?p:q,.10+.08*rnd(j+288),1.1)}
+  silhouette(500,210,1.19);ellipse(500,207,58,60,0,q,.24,1);
+  const drift=145+99*(1+wave(t*.31))*.5;path([[203,drift],[792,drift+4]],p,.40,2.5);
+  label(473,324,'NO INPUT',p);
+ }
+ function corridor(t,p,q){
+  const cx=500+pos*23,vy=217;const pts=[];for(let n=0;n<13;n++){
+   const d=(n/13+t*.045)%1,r=35+430*d*d, hh=r*.45;
+   path([[cx-r,vy-hh],[cx+r,vy-hh],[cx+r,vy+hh],[cx-r,vy+hh]],n%3?p:q,.26+d*.54,1.6,true);
+   if(n===1||n===5||n===8)pts.push([cx+r*.41,vy+hh*.87]);
+  }
+  for(let k=1;k<10;k++)path([[cx,vy],[145+k*77,444]],p,.2,1)
+  pts.forEach(([x,y])=>dot(x,y,3,q,.85));path([[cx-13,228],[cx-13,202],[cx+13,202],[cx+13,228]],q,.82,1.5);
+ }
+ function afterimage(t,p,q){
+  const cx=500+pos*17,cy=215;
+  for(let b=0;b<24;b++){
+   const a=b*SQ/24+t*.12,arr=[];
+   for(let j=0;j<=62;j++){const r=36+j*3.9,v=a+Math.sin(j*.07+t*.36+b*.23)*.55;arr.push([cx+r*Math.cos(v),cy+.56*r*Math.sin(v)])}
+   path(arr,b%4?p:q,.32+.21*(b%2),1.34);
+  }
+  for(let b=0;b<6;b++)ellipse(cx-12+b*5,cy-b,32+b*7,37+b*8,Math.sin(t*.14)*.26,q,.42-b*.035,1.5);
+  path([[cx-20,cy+36],[cx-43,cy+57],[cx-46,cy+85],[cx+51,cy+85],[cx+42,cy+55],[cx+24,cy+35]],p,.71,2);
+ }
+ const painters=[iris,switchyard,mirror,blackout,corridor,afterimage];
+ function paint(){
+  if(!c)return;const i=save.stage;const s=scenes[i];const t=still()?1.7:phase;
+  backdrop(s[1],s[2],t,i);
+  c.save();c.shadowBlur=9;c.shadowColor=s[1];painters[i](t,s[1],s[2]);c.restore();
+  if(!still()){
+   // CRT roll: low-contrast background bands and a slight horizontal displacement.
+   // Continuous, slow motion, never a full-white frame or saturated flash.
+   const y=((t*61)%(H+175))-95;
+   const bright=(1+wave(t*.96))*.5;
+   const g=c.createLinearGradient(0,y-52,0,y+80);
+   g.addColorStop(0,'rgba(26,28,37,0)');g.addColorStop(.36,'rgba(104,136,160,.115)');
+   g.addColorStop(.48,'rgba(116,151,174,.185)');g.addColorStop(.64,'rgba(4,6,10,.24)');g.addColorStop(1,'rgba(4,6,10,0)');
+   if(y>11&&y<H-13){const x=Math.round(13*wave(t*1.44));c.drawImage(cv,17,y-7,W-34,14,17+x,y-7,W-34,14)}
+   c.fillStyle=g;c.fillRect(0,y-52,W,132);
+   c.fillStyle='rgba(3,5,8,'+(.055+.14*Math.pow(bright,4))+')';c.fillRect(0,0,W,H);
+  }
+ }
+
+ // One muted full-window silhouette, never a strobe or input blocker.
+ const vision=$('vision'), vCtx=$('visionCanvas').getContext('2d');
+ let visionTimer=0, visionEnd=0, lastVision=-1, hasVision=false;
+ function clearVision(){
+  clearTimeout(visionEnd);clearTimeout(visionTimer);visionEnd=0;visionTimer=0;
+  vision.hidden=true;vision.classList.remove('active');
+ }
+ function nextVision(){
+  clearTimeout(visionTimer);
+  if(document.hidden||reduced.matches||!vCtx)return;
+  const delay=hasVision?14000+Math.random()*14000:7500+Math.random()*5500;
+  visionTimer=setTimeout(interrupt,delay)
+ }
+ function interrupt(){
+  visionTimer=0;
+  if(document.hidden||reduced.matches){clearVision();return}
+  if(document.activeElement?.matches('input:not([type=checkbox]),textarea,[contenteditable=true]')){nextVision();return}
+  const options=scenes.map((_,i)=>i).filter(i=>i!==lastVision&&i!==save.stage);
+  const i=options[Math.floor(Math.random()*options.length)], s=scenes[i];
+  const old=c; c=vCtx;
+  try{
+   const t=1.7+Math.random()*5;
+   backdrop(s[1],s[2],t,i);
+   c.save();c.shadowBlur=12;c.shadowColor=s[1];painters[i](t,s[1],s[2]);c.restore();
+  }finally{c=old}
+  $('visionTrace').textContent='0'+i;lastVision=i;
+  vision.dataset.sector=String(i);vision.hidden=false;vision.classList.add('active');
+  hasVision=true;
+  visionEnd=setTimeout(()=>{clearVision();nextVision()},1000)
+ }
+ document.addEventListener('visibilitychange',()=>{clearVision();nextVision()});
+ reduced.addEventListener('change',()=>{clearVision();nextVision()});
+ window.addEventListener('pagehide',clearVision);
+ window.addEventListener('pageshow',nextVision);
+ nextVision();
+ function loop(time){
+  raf=0;if(!active()||still())return;
+  if(time-last>=30){phase+=Math.min(55,time-last)/1000;pos=mix(pos,aim,.09);last=time;paint()}
+  raf=requestAnimationFrame(loop)
+ }
+ function startFrame(){if(raf)cancelAnimationFrame(raf);raf=0;last=performance.now();if(still()){pos=0;paint()}else if(active()){paint();raf=requestAnimationFrame(loop)}}
+ monitor.addEventListener('pointermove',e=>{if(still()||e.pointerType==='touch')return;const b=monitor.getBoundingClientRect();aim=Math.max(-1,Math.min(1,2*(e.clientX-b.left)/b.width-1))});
+ monitor.addEventListener('pointerleave',()=>aim=0);
+
+
+ let playPending=false;
+ const audioPref='polybius:score:paused';
+ try{audio=localStorage.getItem(audioPref)!=='1'}catch{}
+ function updateScoreButtons(){
+  for(const id of ['sigSound','scoreHero']){const b=$(id);b.setAttribute('aria-pressed',String(audio&&!score.paused));b.textContent=audio&&!score.paused?'Pause soundtrack':'Play soundtrack'}
+ }
+ function routeAudio(){
+  if(!audio||document.hidden){score.pause();updateScoreButtons();return}
+  if(!score.paused||playPending)return;
+  playPending=true;
+  score.play().catch(()=>{}).finally(()=>{
+   playPending=false;if(!audio||document.hidden)score.pause();updateScoreButtons()
+  });
+ }
+ function toggleAudio(){
+  // A blocked start still counts as on; the button is a retry until media is playing.
+  audio=score.paused;
+  try{localStorage.setItem(audioPref,audio?'0':'1')}catch{}
+  routeAudio();updateScoreButtons()
+ }
+ function afterGesture(e){
+  if(!e.isTrusted||e.target instanceof Element&&e.target.closest('#sigSound,#scoreHero'))return;
+  routeAudio()
+ }
+ document.addEventListener('click',afterGesture);
+ document.addEventListener('keydown',afterGesture);
+ score.volume=+$('sigLevel').value/100;
+ score.addEventListener('play',updateScoreButtons);
+ score.addEventListener('pause',updateScoreButtons);
+ $('sigSound').onclick=toggleAudio;$('scoreHero').onclick=toggleAudio;
+ $('sigLevel').oninput=()=>{score.volume=+$('sigLevel').value/100;saveSignal()};
+ window.addEventListener('pagehide',()=>score.pause());
+ routeAudio();
+ function sync(){
+  const s=scenes[save.stage];const k=save.stage+':'+still()+':'+$('route').hidden;
+  $('sigName').textContent=sectors[save.stage][0]+' / '+s[0];$('sigRead').textContent='CARRIER '+(s[5]/10).toFixed(1).padStart(4,'0');
+  $('sigQuote').textContent=s[3];$('sigDescription').textContent=s[4];
+
+  monitor.classList.toggle('no-drift',still()); if(k!==signature){signature=k;startFrame();routeAudio()}
+ }
+
+ reduced.addEventListener('change',()=>{applyMotion();sync();startFrame()});document.addEventListener('visibilitychange',()=>{startFrame();routeAudio()});
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{ioVisible=entry.isIntersecting;startFrame();routeAudio()},{threshold:.02}).observe(monitor);
+ const changes=new MutationObserver(sync);for(const node of [$('stageTitle'),document.body,$('route')])changes.observe(node,{childList:node===$('stageTitle'),attributes:node!==$('stageTitle'),attributeFilter:node===$('route')?['hidden']:node===document.body?['class']:undefined});
+ for(const pair of [[4,5],[3,3],[3,5],[3,1],[4,5],[2,2]].entries()){
+  const [n,[l,r]]=pair,b=el('div',null,'pair');b.dataset.n=String(n+1).padStart(2,'0');
+  const dots=el('span','●'.repeat(l)+' │ '+'●'.repeat(r),'lumps');dots.setAttribute('aria-hidden','true');b.setAttribute('aria-label','Entry '+(n+1)+': left '+l+', right '+r);b.setAttribute('role','img');b.append(dots);$('torchTape').append(b)
+ }
+ const earned=()=>['echo','frame','cipher'].filter(x=>completed[x]===true).length;
+ function files(){
+  const n=earned();for(const k of ['echo','frame','cipher','all'])$(k+'File').hidden=k==='all'?n!==3:completed[k]!==true;
+  $('filesProgress').textContent=(n+(n===3?1:0))+' / 4 recovered'
+ }
+ function mark(k){completed[k]=true;saveSignal();files()}
+ function tape(){ $('echoInput').textContent=Array.from(echo.padEnd(4,'_')).join('  ') }
+ document.querySelectorAll('[data-echo]').forEach(b=>b.onclick=()=>{
+   if(echo.length===4)echo='';echo+=b.dataset.echo;tape();if(echo.length<4){$('echoStatus').textContent='';return}
+   if(echo==='△○◇△'){mark('echo');$('echoStatus').textContent='Return signal accepted. File F-01 recovered.'}else $('echoStatus').textContent='Phases disagree. Clear or enter another reading.';
+ });
+ $('echoReset').onclick=()=>{echo='';tape();$('echoStatus').textContent=''};
+ document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{if(b.dataset.frame==='b'){mark('frame');$('frameStatus').textContent='Extra frame confirmed. File F-02 recovered.'}else $('frameStatus').textContent='The reflection has the same dot count. Check the other strips.'});
+ $('cipherForm').onsubmit=e=>{e.preventDefault();if($('wordbox').value.trim().toUpperCase()==='UNPLUG'){mark('cipher');$('cipherStatus').textContent='Instruction accepted. File F-03 recovered.'}else $('cipherStatus').textContent='Unknown instruction. Check the row and column order.';};
+ $('viewPhoto').onclick=()=>{const pic=$('contactPrint');const closed=pic.toggleAttribute('hidden');$('viewPhoto').textContent=closed?'Open the contact print':'Close contact print'};
+ // The maintenance button is intentionally visible, but not another main navigation tab.
+ function service(){
+  for(const n of nav){const id=n.dataset.go;n.setAttribute('aria-pressed',String(id==='service'));$(id).hidden=id!=='service'}
+  $('atlas').scrollIntoView({block:'start',behavior:'instant'});nav.find(n=>n.dataset.go==='service').focus({preventScroll:true})
+ }
+ $('serviceLink').onclick=service;files();sync();
+})();
+
+</script></body></html>

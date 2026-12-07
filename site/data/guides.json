@@ -717,6 +717,34 @@
       "coverHeight": 103,
       "coverStyle": "character",
       "coverCharacter": "Gomez Addams — original ending portrait"
+    },
+    {
+      "id": "polybius",
+      "title": "Polybius",
+      "subtitle": "The Midnight Operator’s Dossier",
+      "platform": "Arcade",
+      "genre": "Arcade legend",
+      "description": "The cabinet has no high-score table. It has a list of previous operators. Follow six signal maps, look behind the service panel, and try not to move when the screen goes blank.",
+      "features": [
+        "Six live sectors · one-credit route",
+        "Playable test bench · two endings",
+        "Sealed files · cabinet codes",
+        "Original soundtrack · full-screen signal interruptions"
+      ],
+      "edition": "Midnight Cabinet / Interruption Edition · based on the arcade legend",
+      "author": "Copperfield Media",
+      "entry": "guides/polybius/guide.txt",
+      "cover": "guides/polybius/assets/cabinet.webp",
+      "coverWidth": 1152,
+      "coverHeight": 768,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/polybius-interruption-4475e703d23939e1051f/Polybius_Interruption_Edition.zip",
+      "sizeBytes": 911244,
+      "downloadSha256": "4475e703d23939e1051fa85b773342505aef322ffde62828c6c7790ba54bf2ed",
+      "downloadBaseline": 0,
+      "hostedBytes": 695317,
+      "community": false,
+      "added": "2026-12-07",
+      "updated": "2026-12-07"
     }
   ]
 }

@@ -12,6 +12,7 @@ from pathlib import Path, PurePosixPath
 
 from pack_offline import pack_all
 from owner_archives import materialise_owner
+from midnight_archive import prepare_midnight_archive
 from prepare_content import INITIAL_COLLECTION, ORIGINALS
 from release_assets import ReleaseAPI, archive_details, archive_url, owned_archive_url, stage_archive, publish_release
 
@@ -224,6 +225,7 @@ def main():
             cache=args.offline_cache if args.preview else None)
     remove_reconstruction_assets(destination)
     materialise_owner(destination,catalogue,publish=args.publish_downloads,local=args.local_downloads)
+    prepare_midnight_archive(destination,catalogue,publish=args.publish_downloads,local=args.local_downloads)
     path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
     (destination/'.nojekyll').touch()
     print(json.dumps(validate_site(destination)))
