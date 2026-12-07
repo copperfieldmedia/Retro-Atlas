@@ -591,6 +591,48 @@
       "coverCharacter": "Link",
       "coverWidth": 28,
       "coverHeight": 29
+    },
+    {
+      "id": "duke-nukem-3d-mega-drive",
+      "title": "Duke Nukem 3D",
+      "subtitle": "The Lunar Assault Dossier",
+      "platform": "Mega Drive",
+      "year": 1998,
+      "genre": "First-person shooter",
+      "description": "Explore TecToy’s Mega Drive adaptation through nine native facility plans and textured 3D cutaways. Follow 70 route checkpoints and 31 counted secret regions, with original artwork, native music, verified controller codes and seven research dossiers.",
+      "features": [
+        "9 native facilities · textured 3D cutaways",
+        "70 route checkpoints · 31 counted secret regions",
+        "Original artwork · 10 native music tracks",
+        "Verified controller codes · saved progress"
+      ],
+      "edition": "ROM Research Edition",
+      "author": "Copperfield Media",
+      "entry": "guides/duke-nukem-3d-mega-drive/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/duke-nukem-3d-mega-drive-rom-research-2026-12-07/Duke_Nukem_3D_Mega_Drive_ROM_Research_Edition.zip",
+      "sizeBytes": 30023714,
+      "community": false,
+      "added": "2026-12-07",
+      "updated": "2026-12-07",
+      "downloadBaseline": 0,
+      "downloadSha256": "2e4f33eeda913efa4ba6c8c3b94ce04f63afbb71d7494c81c6043bcba1ff261f",
+      "archiveName": "Duke_Nukem_3D_Mega_Drive_ROM_Research_Edition.zip",
+      "hostedBytes": 39482591,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/duke-nukem-3d-mega-drive-rom-research-2026-12-07/Duke_Nukem_3D_Mega_Drive_ROM_Research_Edition.zip",
+        "sizeBytes": 30023714,
+        "sha256": "2e4f33eeda913efa4ba6c8c3b94ce04f63afbb71d7494c81c6043bcba1ff261f",
+        "htmlName": "Duke_Nukem_3D_Mega_Drive_ROM_Research_Edition.html",
+        "htmlBytes": 47700343,
+        "htmlSha256": "b1f921a4e2470a52043c7082955334dc51a5af8784096eac1476df1f8df26f4f",
+        "format": "duke-cartridge"
+      },
+      "cover": "assets/covers/duke-nukem-3d-mega-drive-character.png",
+      "coverStyle": "character",
+      "coverRendering": "pixelated",
+      "coverCharacter": "Duke Nukem",
+      "coverWidth": 89,
+      "coverHeight": 83
     }
   ]
 }

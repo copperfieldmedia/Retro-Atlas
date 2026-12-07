@@ -1,34 +1,29 @@
-/* Preserve the original 12 sections and the new ROM asset workflow in the
-   source brief; personalise the opening fields and add publishing guidance. */
+/* Keep the complete creation standard in one canonical source; personalise
+   its opening fields and append workspace and submission guidance. */
 (() => {
   'use strict';
-  const SOURCE = 'downloads/retro-atlas-ai-guide-brief.txt?v=20261201-rom';
+  const SOURCE = 'downloads/retro-atlas-ai-guide-brief.txt?v=20261207-standard';
+  const SECTION_IDS = Object.freeze({5:'rom-extraction-workflow'});
   const AI_NOTES = `## Retro Atlas AI readiness — additional working guidance
 
-Retro Atlas recommends the strongest reasoning/coding model available to the contributor, with high or extended thinking where offered, for the initial architecture and full companion. Fast or mini modes can help with small, clearly scoped fixes. This is a practical recommendation, not a universal minimum model or subscription requirement.
+Use the most capable reasoning and coding setting available to you for research, architecture and the full first build. Smaller or faster settings can be useful for contained edits. This is practical guidance, not a guaranteed result, a named-model requirement or a subscription minimum.
 
-Before implementation, check which tools are actually available in this workspace: opening and inspecting source pages/manuals/maps; inspecting the attached reference HTML/ZIP; creating, editing and executing code; preparing permitted image/audio/font assets; exporting real HTML/ZIP files; and opening a browser to test the interface and saved progress. Confirm that project files and the coverage ledger can be retained across sessions. Do not assume a model or paid plan automatically supplies these capabilities.
+Check the workspace's actual capabilities: opening sources and supplied files, editing and executing code, decoding native assets, creating HTML/ZIP downloads, inspecting a real browser, checking graphics and audio, and retaining project files between sessions. A model or plan name does not establish that these tools are present. Consult the provider's current documentation when choosing a workspace; features and access can change.
 
-If a capability is missing, identify the precise gap and how the contributor can supply the source material or perform the missing step. Continue useful work in explicit stages. Never claim to have researched, opened, executed, listened to or browser-tested anything you could not actually inspect or run. A free/basic account can still contribute through staged work and manual support; a paid plan is useful only if it adds the required tools or usage allowance.
+Start with a representative proof of the uncertain work: one researched chapter, an authentic extracted map or room, a useful original asset, independent music/effects controls and a journal that survives reload and backup. Then complete the full scope to the same standard. This proof is a development checkpoint, not the final deliverable or a reason to ask the user to authorise the already requested remaining chapters.
 
-Begin with one real researched chapter, a useful map, independent music/SFX controls, and working save/reload/export/import. Review this pilot before extending the same implementation and quality standard through the full scope. The pilot is a verification stage, not a replacement for the complete guide. Plan for several research, build and review passes, potentially across multiple sessions. Preserve checkpoints and report actual progress; do not promise a fixed duration, token allowance or cost will guarantee the result.
-
-Official capability references checked 2026-11-30:
-- OpenAI Codex environments and testing: https://help.openai.com/en/articles/20001545-using-codex-cloud
-- Claude Code tools: https://code.claude.com/docs/en/how-claude-code-works
-- Claude Code model/effort controls: https://code.claude.com/docs/en/model-config
-- Gemini Canvas editing and preview: https://support.google.com/gemini/answer/16047321?hl=en-GB
-- Gemini Deep Research: https://support.google.com/gemini/answer/15719111?hl=en-GB
+If a needed capability is unavailable, explain the exact missing check or input and continue the useful work that is possible. Never claim research, execution, browser inspection, listening or ordinary gameplay that did not occur. Keep reproducible checkpoints and clear remaining work. No fixed time, token budget or plan price guarantees a complete guide.
 `;
   const APPENDIX = `## Retro Atlas submission packaging — additional publishing requirements
 
-The 13 sections above are the complete creation brief, including the ROM asset workflow. Apply the following additional requirements when preparing a contribution for the public Retro Atlas library.
+The thirteen sections above are the complete creation brief, including original extraction, atlas cutaways, authentic sound, real QA and the post-guide retrOS collection. Apply the following additional requirements when preparing a contribution for the public Retro Atlas library.
 
 - Package one complete self-contained UTF-8 HTML guide at the root of a standard ZIP. The ZIP must be no larger than 250 MB (250,000,000 bytes); the HTML must be no larger than 384 MiB. All expanded files together must remain within 400 MiB.
 - ZIPs up to 25 MB can be attached directly to the GitHub submission issue. For larger ZIPs, upload the ZIP as an asset on a published Release in your own public GitHub repository, then provide its direct version-specific link in Large guide ZIP link. Use a simple tag such as v1.0 and filename such as guide.zip; no spaces, encoded characters, double dots or latest tag. Example: https://github.com/your-name/game-guide/releases/download/v1.0/guide.zip. Submit one ZIP source only. The website checks a selected file locally; it does not upload the file for you.
 - After approval, Retro Atlas copies the exact reviewed ZIP to its own GitHub Release. The catalogue and offline download use that verified copy. Replacing a source ZIP or changing its link requires a fresh approval fingerprint.
 - Embed all required code, styles, fonts, artwork, maps and audio in the HTML. Do not depend on external CDNs, remote runtime services, API keys, an account, credentials or an installation step. Research/source links may point to external websites.
 - You may also include one cover.png, cover.jpg, cover.jpeg or cover.webp up to 5 MiB (5,242,880 bytes), and up to two README/credits text files of at most 100 KB (100,000 bytes) each. Keep everything at the ZIP root with simple filenames. Do not include game ROMs, installers, executable downloads, tracking or private information.
+- Keep source/toolkit archives, retrOS sprite packs and other ancillary downloads separate from this reader ZIP. Its accepted root-file layout does not include their folders or media files.
 - Include only assets you have permission to distribute. Verify this for artwork, maps, fonts, recordings and other media; a citation or fan-made label does not supply permission. Where permission is unavailable, use permitted alternatives and accurately explain their provenance. This publishing requirement is separate from the creation standard above.
 - Test the complete guide inside Retro Atlas's isolated browser reader as well as in the actual offline HTML. Open https://copperfieldmedia.github.io/Retro-Atlas/play.html?preview=1 and select the HTML extracted from the final ZIP; this preview stays on the contributor's device. Community code runs without access to the library page or its origin. Use ordinary localStorage calls for progress so the player can bridge them into the guide's own storage namespace. Do not require parent-document access, cookies, service workers, external network requests, or unsandboxed navigation to work.
 - Keep the independent music/SFX controls, progress backups, accurate maps and full verified content. If you cannot meet the size limit without damaging the guide, preserve its quality and discuss packaging with the curator in a GitHub issue or a pull request. Do not silently remove useful content or claim an oversized file has been uploaded.
@@ -60,7 +55,7 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     return prompt.replace(/\s*$/, '') + '\n\n---\n\n' + AI_NOTES + '\n---\n\n' + APPENDIX;
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = {parseBrief, personaliseBrief, AI_NOTES, APPENDIX};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {parseBrief, personaliseBrief, SOURCE, SECTION_IDS, AI_NOTES, APPENDIX};
   if (typeof document === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const form = $('brief-form');
@@ -122,7 +117,8 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     prose($('spec-introduction'), introduction);
     for (const section of parsed.sections) {
       const details = document.createElement('details'); details.className = 'spec-section'; details.dataset.section = String(section.number);
-      if (section.number === 13) { details.id = 'rom-extraction-workflow'; details.open = location.hash === '#rom-extraction-workflow'; }
+      const sectionId = SECTION_IDS[section.number];
+      if (sectionId) { details.id = sectionId; details.open = location.hash === `#${sectionId}`; }
       const summary = document.createElement('summary'), number = document.createElement('span'), title = document.createElement('span');
       number.className = 'spec-number'; number.textContent = String(section.number).padStart(2,'0'); title.textContent = section.title;
       summary.append(number,title); const content = document.createElement('div'); content.className = 'spec-body'; prose(content,section.body);
@@ -161,7 +157,7 @@ Packaging discussion: https://github.com/copperfieldmedia/Retro-Atlas/issues/new
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText($('brief-preview').value);
-      setStatus('Copied all 13 sections, including the ROM asset workflow, your game details, AI readiness notes and publishing appendix. Paste it into your AI conversation, then attach your reference file.');
+      setStatus('Copied all 13 sections, your game details, AI readiness notes and submission requirements. Paste the complete prompt into your AI conversation, then attach your reference file.');
     } catch {
       document.querySelector('.generated-preview').open = true;
       $('brief-preview').focus(); $('brief-preview').select();

@@ -55,7 +55,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -116,7 +116,7 @@ class CartridgeArchives(unittest.TestCase):
             hosted = (root / 'guide.txt').read_bytes()
             self.assertIn(json_block, hosted)
             self.assertIn(loader, hosted)
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'blues', 'dkc2', 'alttp'):
             legacy, _ = native_document(prefix, [records[1]])
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
@@ -126,6 +126,35 @@ class CartridgeArchives(unittest.TestCase):
             with self.subTest(mime=mime), tempfile.TemporaryDirectory() as directory:
                 with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
                     split_embedded(changed, Path(directory), 'pond-cartridge')
+                self.assertFalse(list(Path(directory).rglob('*')))
+
+    def test_duke_retains_research_and_animation_json_without_externalising_it(self):
+        records = [
+            ('assets/maps/textures/wall-033.png', 'image/png', b'native wall pixels', False),
+            ('assets/evidence/maps-coverage.json', 'application/json', b'{"status":"passed","levels":9}', True),
+            ('assets/sprites/animations/pistol-fire.json', 'application/json', b'{"nativeFrames":8}', False),
+        ]
+        source, loader = native_document('duke', records)
+        blocks = re.findall(rb'<script type="application/octet-stream" id="duke-embedded-000[12]">.*?</script>', source)
+        self.assertEqual(len(blocks), 2)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            count, total, reader = split_embedded(source, root, 'duke-cartridge')
+            hosted = (root / 'guide.txt').read_bytes()
+            self.assertEqual((count, total, reader), (1, len(records[0][2]), len(hosted)))
+            self.assertEqual((root / records[0][0]).read_bytes(), records[0][2])
+            for name, _, _, _ in records[1:]:
+                self.assertFalse((root / name).exists())
+            for block in blocks:
+                self.assertIn(block, hosted)
+            self.assertIn(loader, hosted)
+            self.assertIn(b'<script id="original-app">window.originalApplication = true;</script>', hosted)
+            self.assertIn(b'old=globalThis.__DUKE_ASSETS__', hosted)
+        for mime in ('text/html', 'application/javascript', 'text/plain'):
+            changed, _ = native_document('duke', [(records[1][0], mime, records[1][2], True)])
+            with self.subTest(mime=mime), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
+                    split_embedded(changed, Path(directory), 'duke-cartridge')
                 self.assertFalse(list(Path(directory).rglob('*')))
 
     def test_cartridge_rejects_changed_lengths_truncated_streams_and_mime(self):
@@ -146,7 +175,7 @@ class CartridgeArchives(unittest.TestCase):
                     split_embedded(candidate, Path(directory), 'ewj-cartridge')
 
     def test_cartridge_retains_strict_manifest_identity(self):
-        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp'):
+        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke'):
             source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
             global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
             loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()

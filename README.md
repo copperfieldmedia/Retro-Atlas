@@ -45,9 +45,9 @@ Submissions accept **250 MB compressed**, with one self-contained HTML file up t
 
 ## Use your own AI to create a guide
 
-The [Create with AI page](https://copperfieldmedia.github.io/Retro-Atlas/create.html) contains the complete 13-section creation brief, including the original twelve sections and a ROM-based asset extraction workflow. Enter the game, exact edition and optional details, then copy or download the entire prompt. Attach an existing companion as a reference when your AI tool supports it.
+The [Create with AI page](https://copperfieldmedia.github.io/Retro-Atlas/create.html) contains the complete thirteen-section creation brief. Enter the exact game edition and optional focus, then copy or download the full prompt. Attach an existing companion's actual HTML/ZIP as a design reference when your AI workspace supports it.
 
-The [complete contributor brief](site/downloads/retro-atlas-ai-guide-brief.txt) preserves the original twelve sections and adds section 13: original 3D room/texture extraction, native 2D maps and sprites, character/artwork recovery, source manifests and verification. Website packaging notes are a separate appendix in personalised prompts. The brief is an acceptance standard; generated guides still need factual, visual, interaction and offline checks before submission.
+The [complete contributor brief](site/downloads/retro-atlas-ai-guide-brief.txt) integrates evidence-led research, original maps/art/audio extraction, useful 3D cutaways, complete routes and secrets, authentic visual identity, persistent progress, browser WebGL and offline QA, publication and the post-guide retrOS collection. It requires reproducible code effects, representative landmark/orientation checks across every decoded facility and honest disclosure of the rendering environment. Website submission packaging remains a separate appendix in personalised prompts; source/toolkit and sprite collections stay outside the constrained reader ZIP. Generated guides still require factual, visual, interaction and offline checks before publication.
 
 ## First-time GitHub Pages setup
 
