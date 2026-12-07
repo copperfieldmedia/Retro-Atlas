@@ -364,24 +364,43 @@
   },
   {
     "guide": "the-addams-family-snes",
-    "cover": "assets/covers/the-addams-family-snes-title.png",
-    "character": "Original PAL title artwork",
-    "sourceAsset": "guides/the-addams-family-snes/assets/art/title-native.png",
-    "note": "Original The Addams Family game artwork © Ocean and its respective licensors. Original 256 × 224 native title frame copied byte-for-byte. No cropping, resizing, recolouring, redraw or alpha editing.",
+    "cover": "assets/covers/the-addams-family-snes-character.png",
+    "character": "Gomez Addams — original ending portrait",
+    "sourceAsset": "guides/the-addams-family-snes/assets/art/gomez-portrait.png",
+    "note": "Original The Addams Family game artwork © Ocean and its respective licensors. Original 96 × 103 Gomez ending portrait copied byte-for-byte. The native BG1 palette-index transparency and original opaque black are retained. No resizing, recolouring, redraw or alpha editing.",
     "provenance": {
-      "class": "supplied-ROM-native-framebuffer-capture",
+      "class": "supplied-ROM-native-tile-layer-extraction",
       "credit": "Original The Addams Family game artwork © Ocean and its respective licensors.",
-      "originalAsset": "assets/art/title-native.png",
-      "sourceSha256": "e612624cd8c421287823454ce8a3dd8d09a3f125c1447911a719984d3e1e661d",
-      "romSha256": "475c601df7384621539ebcf2586a50720cc8de5d089b71fc65ff3f605cff7c8f",
+      "originalAsset": "assets/art/gomez-portrait.png",
+      "sourceSha256": "d58693ec9993d634a32712468b86ec91f748edb154705e23bfeda3f258d988ae",
       "edition": "SNES Europe / PAL revision 0",
-      "method": "Unaltered native framebuffer capture.",
-      "capture": "Original PAL English boot/controller sequence; no ROM or RAM edits.",
+      "romSha256": "475c601df7384621539ebcf2586a50720cc8de5d089b71fc65ff3f605cff7c8f",
+      "coreRevision": "204ea1c0b851f960cbf223075eb1c25641cb483c",
+      "palette": "Original CGRAM; exact 5-bit channels expanded by 255/31.",
+      "alpha": "Original SNES palette index zero only; opaque nonzero black is retained.",
+      "reproduction": "toolkit/assets/capture_object_catalogue.py, capture_feature_art.py and extract_object_assets.py",
+      "method": "Original ending BG1 tile layer. Its genuine palette-index alpha isolates the portraits; no colour-key mask or generated silhouette.",
+      "nativeLayer": "BG1",
+      "nativeCanvas": [
+        256,
+        224
+      ],
+      "viewportCrop": [
+        32,
+        48,
+        128,
+        158
+      ],
+      "alphaTrim": [
+        0,
+        7,
+        96,
+        110
+      ],
+      "assistance": "Native #Z6D? ending-demonstration password inserted at $1763, original validator resumed at CPU00:837D, 150 original PAL frames. This is not a claimed boss victory.",
       "nativeRgbUnchanged": true,
       "nativeAlphaUnchanged": true,
-      "sourceManifest": "data/assets-intro.json",
-      "captureScript": "toolkit/assets/capture_boot.py and toolkit/assets/extract_intro_art.py",
-      "nativeVideoFrame": 2101
+      "sourceManifest": "data/assets-objects.json"
     }
   }
 ]

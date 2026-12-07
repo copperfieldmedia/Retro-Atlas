@@ -688,33 +688,35 @@
         "138 native layouts · 336 original passage triggers",
         "107 checkpoints · 46 documented discoveries",
         "28 checked password cases · original-rule composer",
-        "Original artwork, music & saved mansion journal"
+        "Animated mansion · original music · saved journal"
       ],
-      "edition": "Europe / PAL revision 0 · ROM Research Edition",
+      "edition": "Europe / PAL revision 0 · Haunted Mansion Edition 1.1",
       "author": "Copperfield Media",
       "entry": "guides/the-addams-family-snes/guide.txt",
-      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-addams-family-snes-2026-12-07/The_Addams_Family_SNES_Europe_ROM_Research_Edition.zip",
-      "sizeBytes": 32625183,
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-addams-family-haunted-mansion-2026-12-07/The_Addams_Family_SNES_Europe_Haunted_Mansion_Edition.zip",
+      "sizeBytes": 32794304,
       "community": false,
       "added": "2026-12-07",
       "updated": "2026-12-07",
-      "downloadBaseline": 0,
-      "downloadSha256": "b5303c8648fec844b726eeb09612725dd4e77b8ddd9fa35237fb1565cada5364",
-      "archiveName": "The_Addams_Family_SNES_Europe_ROM_Research_Edition.zip",
-      "hostedBytes": 35638692,
+      "downloadBaseline": 4,
+      "downloadSha256": "d5e3728464c03b368652f67d5d3da609d337831a35fd0344db3cee97f6afa712",
+      "archiveName": "The_Addams_Family_SNES_Europe_Haunted_Mansion_Edition.zip",
+      "hostedBytes": 35848715,
       "ownerArchive": {
-        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-addams-family-snes-2026-12-07/The_Addams_Family_SNES_Europe_ROM_Research_Edition.zip",
-        "sizeBytes": 32625183,
-        "sha256": "b5303c8648fec844b726eeb09612725dd4e77b8ddd9fa35237fb1565cada5364",
-        "htmlName": "The_Addams_Family_SNES_Europe_ROM_Research_Edition.html",
-        "htmlBytes": 45201316,
-        "htmlSha256": "f79c78697db5a63a97cad22e1564e68324df604fa18a63bd534d0aec1d9099b5",
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-addams-family-haunted-mansion-2026-12-07/The_Addams_Family_SNES_Europe_Haunted_Mansion_Edition.zip",
+        "sizeBytes": 32794304,
+        "sha256": "d5e3728464c03b368652f67d5d3da609d337831a35fd0344db3cee97f6afa712",
+        "htmlName": "The_Addams_Family_SNES_Europe_Haunted_Mansion_Edition.html",
+        "htmlBytes": 45457560,
+        "htmlSha256": "e43e8069f6bc2d7db9b17e64977fc2dbf59373fc9f11204892ebd3f8377e537b",
         "format": "addams-cartridge"
       },
-      "cover": "assets/covers/the-addams-family-snes-title.png",
+      "cover": "assets/covers/the-addams-family-snes-character.png",
       "coverRendering": "pixelated",
-      "coverWidth": 256,
-      "coverHeight": 224
+      "coverWidth": 96,
+      "coverHeight": 103,
+      "coverStyle": "character",
+      "coverCharacter": "Gomez Addams — original ending portrait"
     }
   ]
 }
