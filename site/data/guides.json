@@ -675,6 +675,46 @@
       "coverCharacter": "Richter Belmont",
       "coverWidth": 21,
       "coverHeight": 44
+    },
+    {
+      "id": "the-addams-family-snes",
+      "title": "The Addams Family",
+      "subtitle": "Mansion Field Guide",
+      "platform": "SNES",
+      "year": 1992,
+      "genre": "Platformer",
+      "description": "Guide Gomez through four independent family rescues, three optional heart guardians and the route to Morticia. Explore 138 native layouts, follow 107 checkpoints and 46 discoveries, compose original game passwords, and keep Thing’s next-move journal beside you.",
+      "features": [
+        "138 native layouts · 336 original passage triggers",
+        "107 checkpoints · 46 documented discoveries",
+        "28 checked password cases · original-rule composer",
+        "Original artwork, music & saved mansion journal"
+      ],
+      "edition": "Europe / PAL revision 0 · ROM Research Edition",
+      "author": "Copperfield Media",
+      "entry": "guides/the-addams-family-snes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-addams-family-snes-2026-12-07/The_Addams_Family_SNES_Europe_ROM_Research_Edition.zip",
+      "sizeBytes": 32625183,
+      "community": false,
+      "added": "2026-12-07",
+      "updated": "2026-12-07",
+      "downloadBaseline": 0,
+      "downloadSha256": "b5303c8648fec844b726eeb09612725dd4e77b8ddd9fa35237fb1565cada5364",
+      "archiveName": "The_Addams_Family_SNES_Europe_ROM_Research_Edition.zip",
+      "hostedBytes": 35638692,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/the-addams-family-snes-2026-12-07/The_Addams_Family_SNES_Europe_ROM_Research_Edition.zip",
+        "sizeBytes": 32625183,
+        "sha256": "b5303c8648fec844b726eeb09612725dd4e77b8ddd9fa35237fb1565cada5364",
+        "htmlName": "The_Addams_Family_SNES_Europe_ROM_Research_Edition.html",
+        "htmlBytes": 45201316,
+        "htmlSha256": "f79c78697db5a63a97cad22e1564e68324df604fa18a63bd534d0aec1d9099b5",
+        "format": "addams-cartridge"
+      },
+      "cover": "assets/covers/the-addams-family-snes-title.png",
+      "coverRendering": "pixelated",
+      "coverWidth": 256,
+      "coverHeight": 224
     }
   ]
 }

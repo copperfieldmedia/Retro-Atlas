@@ -361,5 +361,27 @@
         144
       ]
     }
+  },
+  {
+    "guide": "the-addams-family-snes",
+    "cover": "assets/covers/the-addams-family-snes-title.png",
+    "character": "Original PAL title artwork",
+    "sourceAsset": "guides/the-addams-family-snes/assets/art/title-native.png",
+    "note": "Original The Addams Family game artwork © Ocean and its respective licensors. Original 256 × 224 native title frame copied byte-for-byte. No cropping, resizing, recolouring, redraw or alpha editing.",
+    "provenance": {
+      "class": "supplied-ROM-native-framebuffer-capture",
+      "credit": "Original The Addams Family game artwork © Ocean and its respective licensors.",
+      "originalAsset": "assets/art/title-native.png",
+      "sourceSha256": "e612624cd8c421287823454ce8a3dd8d09a3f125c1447911a719984d3e1e661d",
+      "romSha256": "475c601df7384621539ebcf2586a50720cc8de5d089b71fc65ff3f605cff7c8f",
+      "edition": "SNES Europe / PAL revision 0",
+      "method": "Unaltered native framebuffer capture.",
+      "capture": "Original PAL English boot/controller sequence; no ROM or RAM edits.",
+      "nativeRgbUnchanged": true,
+      "nativeAlphaUnchanged": true,
+      "sourceManifest": "data/assets-intro.json",
+      "captureScript": "toolkit/assets/capture_boot.py and toolkit/assets/extract_intro_art.py",
+      "nativeVideoFrame": 2101
+    }
   }
 ]

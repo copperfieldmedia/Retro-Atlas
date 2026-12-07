@@ -57,7 +57,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax', 'addams'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)
@@ -217,6 +217,61 @@ class CartridgeArchives(unittest.TestCase):
             self.assertLess(hosted.index(flag), hosted.index(application))
             self.assertNotIn(flag, source)
 
+    def test_addams_preserves_native_media_json_named_downloads_and_original_application(self):
+        records = [
+            ('assets/maps/room-00-00.png', 'image/png', b'native PAL terrain', True),
+            (['assets/sprites/gomez.png', 'assets/art/gomez-copy.png'], 'image/png', b'native Gomez', False),
+            ('assets/audio/music-12.ogg', 'audio/ogg', b'OggS original title music', False),
+            ('assets/audio/music-12.mp3', 'audio/mpeg', b'original MPEG fallback', False),
+            ('assets/evidence/rom-password-audit.json', 'application/json', b'{"code":"11K#S","raw":"0A","note":"<script>inert text</script>"}', True),
+            ('assets/sprites/animations/gomez-walk.json', 'application/json', b'{"frames":8}', False),
+        ]
+        source, original_loader = native_document('addams', records)
+        loader = original_loader.replace(b'globalThis.__ADDAMS_ASSETS__', b'globalThis.__ADDAMS_OFFLINE__=true;globalThis.__ADDAMS_ASSETS__')
+        source = source.replace(original_loader, loader)
+        named_link = b'<a href="blob:original-evidence" download="rom-password-audit.json">Download evidence</a>'
+        source = source.replace(b'</body>', named_link + b'</body>')
+        blocks = re.findall(rb'<script type="application/octet-stream" id="addams-embedded-000[45]">.*?</script>', source)
+        self.assertEqual(len(blocks), 2)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            count, total, reader = split_embedded(source, root, 'addams-cartridge')
+            hosted = (root / 'guide.txt').read_bytes()
+            expected_total = len(records[0][2]) + 2 * len(records[1][2]) + sum(len(r[2]) for r in records[2:4])
+            self.assertEqual((count, total, reader), (5, expected_total, len(hosted)))
+            for names, _, data, _ in records[:4]:
+                for name in names if isinstance(names, list) else [names]:
+                    self.assertEqual((root / name).read_bytes(), data)
+            for name, _, _, _ in records[4:]:
+                self.assertFalse((root / name).exists())
+            for block in blocks:
+                self.assertIn(block, hosted)
+            self.assertIn(loader, hosted)
+            self.assertIn(named_link, hosted)
+            application = b'<script id="original-app">window.originalApplication = true;</script>'
+            self.assertIn(application, hosted)
+            flag = b'globalThis.__ADDAMS_OFFLINE__=false;'
+            self.assertEqual(hosted.count(flag), 1)
+            self.assertGreater(hosted.index(flag), hosted.index(loader) + len(loader))
+            self.assertLess(hosted.index(flag), hosted.index(application))
+            self.assertNotIn(b'MutationObserver', hosted)
+            self.assertNotIn(b'__DRACULAX_', hosted)
+            self.assertNotIn(flag, source)
+
+    def test_addams_rejects_unreviewed_json_mime_and_active_extensions(self):
+        for name, mime in [
+            ('assets/evidence/passwords.json', 'text/html'),
+            ('assets/evidence/passwords.json', 'application/javascript'),
+            ('assets/evidence/passwords.json', 'application/octet-stream'),
+            ('assets/evidence/passwords.js', 'application/json'),
+            ('assets/evidence/passwords.html', 'application/json'),
+        ]:
+            source, _ = native_document('addams', [(name, mime, b'{"accepted":true}', True)])
+            with self.subTest(name=name, mime=mime), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, 'Unknown embedded asset type'):
+                    split_embedded(source, Path(directory), 'addams-cartridge')
+                self.assertFalse(list(Path(directory).rglob('*')))
+
     def test_draculax_rejects_json_with_unreviewed_mime_or_active_extension(self):
         for name, mime in [
             ('assets/evidence/native-water.json', 'text/html'),
@@ -301,7 +356,7 @@ blob.arrayBuffer().then(bytes=>{assert.deepEqual(Buffer.from(bytes),expected);co
             self.assertIn('passive JSON downloads passed', result.stdout)
 
     def test_cartridge_retains_strict_manifest_identity(self):
-        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax'):
+        for prefix in ('smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax', 'addams'):
             source, _ = native_document(prefix, [('assets/a.png', 'image/png', b'pixels', False)])
             global_name = ('__' + prefix.upper() + '_ASSETS__').encode()
             loader_tag = ('<script id="' + prefix + '-offline-loader">').encode()

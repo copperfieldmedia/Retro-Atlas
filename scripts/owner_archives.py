@@ -37,6 +37,7 @@ CARTRIDGE_FORMATS = {
     'alttp-cartridge': ('alttp', '__ALTTP_ASSETS__'),
     'duke-cartridge': ('duke', '__DUKE_ASSETS__'),
     'draculax-cartridge': ('draculax', '__DRACULAX_ASSETS__'),
+    'addams-cartridge': ('addams', '__ADDAMS_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
@@ -386,10 +387,10 @@ def split_embedded(html, root, kind):
                 or str(path)!=name or not 0<rec['bytes']<=MAX_ASSET):
             raise ValueError('Unsafe or oversized owner asset: '+name)
         if path.suffix not in MIME:
-            # Reviewed Pond/Duke/Dracula X metadata stays inside
+            # Reviewed Pond/Duke/Dracula X/Addams metadata stays inside
             # the checksum-pinned inert HTML. Only passive image/audio bytes
             # become public files; JSON is not externalised by this adapter.
-            if kind in {'pond-cartridge', 'duke-cartridge', 'draculax-cartridge'} and path.suffix == '.json' and rec['mime'] == 'application/json':
+            if kind in {'pond-cartridge', 'duke-cartridge', 'draculax-cartridge', 'addams-cartridge'} and path.suffix == '.json' and rec['mime'] == 'application/json':
                 continue
             if path.suffix not in {'.svg','.txt','.ttf'}:
                 raise ValueError('Unknown embedded asset type: '+name)
@@ -452,6 +453,10 @@ def split_embedded(html, root, kind):
         hook=b'(()=>{const paths=new Set('+keys+b'),old=globalThis.'+variable+b';globalThis.'+variable+b'=new Proxy(old,{get(t,p,r){if(typeof p==="string"){const key=p.replace(/^\\.\\//,"").replace(/^\\//,"").split(/[?#]/)[0];if(paths.has(key))return key}return Reflect.get(t,p,r)}})})();'
     else:
         hook=b'(()=>{const paths=new Set('+keys+b'),api=window.__PD_ASSETS__,get=api.get.bind(api);api.get=p=>paths.has(p)?p:get(p)})();'
+    if kind == 'addams-cartridge':
+        # Addams already gives included evidence a named download in source.
+        # Only the hosted delivery label changes; its application stays exact.
+        hook += b'globalThis.__ADDAMS_OFFLINE__=false;'
     if kind == 'draculax-cartridge':
         # Its source screen uses this display flag to distinguish the complete
         # downloaded HTML from the hosted reader with externalised media.
