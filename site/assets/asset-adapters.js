@@ -19,6 +19,9 @@ function installGuideAssetAdapters() {
   const backgroundStates = new WeakMap();
   const cache = new Map();
   const queued = [];
+  const pendingMutations = [];
+  const ownSourceMutations = new WeakSet();
+  let observer = null, processingMutations = false, drainScheduled = false;
   const memoryLimit = 48 * 1024 * 1024;
   let cachedBytes = 0, active = 0, completed = 0, tick = 0;
 
@@ -86,7 +89,7 @@ function installGuideAssetAdapters() {
   function getState(element) {
     let state = states.get(element);
     if (!state) {
-      state = {generation:0,playGeneration:0,requested:null,pending:null,release:null,start:null,source:null};
+      state = {generation:0,playGeneration:0,requested:null,pending:null,release:null,start:null,source:null,reflected:null};
       states.set(element,state);
     }
     return state;
@@ -106,7 +109,36 @@ function installGuideAssetAdapters() {
     }
   },{rootMargin:'400px'}) : null;
 
+  function flushMutations(records = []) {
+    pendingMutations.push(...records,...(observer?.takeRecords() || []));
+    if (processingMutations) return;
+    processingMutations = true;
+    try {
+      while (pendingMutations.length) {
+        adaptMutations(pendingMutations.splice(0));
+        pendingMutations.push(...(observer?.takeRecords() || []));
+      }
+    } finally { processingMutations = false; }
+  }
+  function writeNativeSource(element,write) {
+    // Keep author mutations in order, and identify our own reflected writes by
+    // their actual MutationRecords rather than by comparing source strings.
+    // An author may intentionally write the same old src while a swap loads.
+    pendingMutations.push(...(observer?.takeRecords() || []));
+    write();
+    const records=observer?.takeRecords() || [];
+    for (const record of records) if (record.type === 'attributes' && record.attributeName === 'src' && record.target === element) ownSourceMutations.add(record);
+    pendingMutations.push(...records);
+    if (!processingMutations && pendingMutations.length && !drainScheduled) {
+      drainScheduled = true;
+      Promise.resolve().then(() => { drainScheduled=false; flushMutations(); });
+    }
+  }
+
   function setSource(element,value,descriptor,isMedia) {
+    // Earlier native attribute writes must be observed before this later
+    // property/setAttribute request becomes authoritative.
+    if (!processingMutations) flushMutations();
     const raw = String(value);
     let source;
     try { source = resolveSource(raw); } catch { source = null; }
@@ -115,8 +147,13 @@ function installGuideAssetAdapters() {
     forgetSource(state);
     state.requested = raw;
     state.source = source;
+    // A setter can run immediately after innerHTML/append, before the observer
+    // sees that insertion. Keep the old reflected attribute as a known baseline
+    // while the newer requested source is waiting for the broker.
+    state.reflected = element.getAttribute('src');
     if (!source || !raw) {
-      descriptor.set.call(element,raw);
+      writeNativeSource(element,() => descriptor.set.call(element,raw));
+      state.reflected = element.getAttribute('src');
       return;
     }
     const generation = state.generation;
@@ -130,6 +167,9 @@ function installGuideAssetAdapters() {
       state.release = handle.release;
       try {
         const blobURL = await handle.promise;
+        // A native attribute change queued before this response is a newer
+        // request even if its observer callback has not run yet.
+        flushMutations();
         if (generation !== state.generation) { handle.release(); return; }
         if (!isMedia) {
           // Once loaded, the image holds its decoded pixels. The object URL can
@@ -154,7 +194,8 @@ function installGuideAssetAdapters() {
           element.addEventListener('ended',release);
           element.addEventListener('error',release);
         }
-        descriptor.set.call(element,blobURL);
+        writeNativeSource(element,() => descriptor.set.call(element,blobURL));
+        state.reflected = element.getAttribute('src');
       } catch (error) {
         handle.release();
         if (generation === state.generation) {
@@ -168,7 +209,8 @@ function installGuideAssetAdapters() {
     // leaving the original rejecting promise available to media.play().
     state.pending.catch(() => {});
     if (!isMedia && element.loading === 'lazy' && element.isConnected && lazyImages) {
-      nativeRemoveAttribute.call(element,'src');
+      writeNativeSource(element,() => nativeRemoveAttribute.call(element,'src'));
+      state.reflected = element.getAttribute('src');
       lazyImages.observe(element);
     } else state.start();
   }
@@ -288,27 +330,54 @@ function installGuideAssetAdapters() {
       }
     });
   }
-  function adaptMarkupElement(element) {
+  function adaptMarkupElement(element,sourceMutation = false,nativeSource = null) {
     adaptInlineBackground(element);
     const isImage=element instanceof HTMLImageElement, isMedia=element instanceof HTMLMediaElement;
     if (!isImage && !isMedia) return;
     const state=states.get(element);
-    if (isImage && state?.start && element.isConnected) {
-      if (element.loading === 'lazy' && lazyImages) lazyImages.observe(element);
-      else state.start();
+    const raw=sourceMutation?nativeSource:element.getAttribute('src');
+    if (state && raw === state.reflected && !sourceMutation) {
+      // Child-list/style records must not restore stale markup over a newer
+      // property/setAttribute request. Native src mutation records remain
+      // authoritative even when they deliberately repeat this old value.
+      if (isImage && state.start && element.isConnected) {
+        if (element.loading === 'lazy' && lazyImages) lazyImages.observe(element);
+        else state.start();
+      }
       return;
     }
-    const raw=element.getAttribute('src');
-    if (!raw || /^(?:data|blob):/i.test(raw)) return;
-    if (state?.requested === raw) return;
+    if (!raw) {
+      if (state) {
+        if (isImage && lazyImages) lazyImages.unobserve(element);
+        forgetSource(state);
+        state.requested=raw;state.source=null;state.reflected=raw;
+      }
+      return;
+    }
+    if (!state && /^(?:data|blob):/i.test(raw)) return;
     setSource(element,raw,isMedia?mediaDescriptor:imageDescriptor,isMedia);
   }
-  const observer=new MutationObserver(records => {
+  function adaptMutations(records) {
+    // Snapshot the final author value before processing this batch. Lazy
+    // adaptation may remove src, so later records must not read that removal
+    // as if it were the author's last request. Only the latest src record for
+    // an element needs to be applied; child-list/style work remains separate.
+    const sources = new Map();
+    for (const record of records) if (record.type === 'attributes' && record.attributeName === 'src' && !ownSourceMutations.has(record)) {
+      sources.set(record.target,{record,value:record.target.getAttribute('src')});
+    }
     for (const record of records) {
-      if (record.type === 'attributes') { adaptMarkupElement(record.target); continue; }
+      if (record.type === 'attributes') {
+        if (ownSourceMutations.has(record)) continue;
+        if (record.attributeName === 'src') {
+          const source=sources.get(record.target);
+          if (source?.record === record) adaptMarkupElement(record.target,true,source.value);
+        } else adaptMarkupElement(record.target);
+        continue;
+      }
       for (const node of record.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) {
         adaptMarkupElement(node);
-        node.querySelectorAll('img,audio[src],video[src],[style]').forEach(adaptMarkupElement);
+        node.querySelectorAll('img,audio[src],video[src],[style]').forEach(element => adaptMarkupElement(element));
       }
       for (const node of record.removedNodes) if (node.nodeType === Node.ELEMENT_NODE && !node.isConnected) {
         forgetBackground(node,true);
@@ -320,9 +389,10 @@ function installGuideAssetAdapters() {
         }
       }
     }
-  });
+  }
+  observer=new MutationObserver(flushMutations);
   observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']});
-  document.querySelectorAll('img[src],audio[src],video[src],[style]').forEach(adaptMarkupElement);
+  document.querySelectorAll('img[src],audio[src],video[src],[style]').forEach(element => adaptMarkupElement(element));
   // Debug counters only; this object exposes no parent state or credentials.
   Object.defineProperty(window,'__retroAssetAdapterInfo', {value:Object.freeze({
     get cachedBytes(){return cachedBytes;},get cachedAssets(){return cache.size;},
