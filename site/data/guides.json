@@ -745,6 +745,49 @@
       "community": false,
       "added": "2026-12-07",
       "updated": "2026-12-07"
+    },
+    {
+      "id": "super-mario-bros-3-nes",
+      "title": "Super Mario Bros. 3",
+      "subtitle": "The Mushroom World Stagebook",
+      "platform": "NES",
+      "year": 1990,
+      "genre": "Platformer",
+      "description": "Raise the red curtain on the original NES adventure. Explore the cartridge’s stage maps, plan eight worlds with Toad, uncover its secrets and keep a play-along journal beside the game.",
+      "features": [
+        "90 stage and encounter guides",
+        "321 native room layouts",
+        "Toad’s saved journey notebook",
+        "Original NES art and sound",
+        "Whistles, White Houses and card helpers"
+      ],
+      "edition": "Curtain Call Edition · NES USA PRG0",
+      "author": "Copperfield Media",
+      "entry": "guides/super-mario-bros-3-nes/guide.txt",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-mario-bros-3-nes-v1.0.0/Super_Mario_Bros_3_NES_Stagebook_Curtain_Call_Edition.zip",
+      "sizeBytes": 13567694,
+      "community": false,
+      "added": "2026-12-08",
+      "updated": "2026-12-08",
+      "downloadBaseline": 0,
+      "downloadSha256": "73fa605c81772e7ce0c7c8afcafb6d7702fad4dda6b2763ea8e663eb3b8ec6b0",
+      "archiveName": "Super_Mario_Bros_3_NES_Stagebook_Curtain_Call_Edition.zip",
+      "hostedBytes": 18687171,
+      "ownerArchive": {
+        "url": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-mario-bros-3-nes-v1.0.0/Super_Mario_Bros_3_NES_Stagebook_Curtain_Call_Edition.zip",
+        "sizeBytes": 13567694,
+        "sha256": "73fa605c81772e7ce0c7c8afcafb6d7702fad4dda6b2763ea8e663eb3b8ec6b0",
+        "htmlName": "Super_Mario_Bros_3_NES_Stagebook_Curtain_Call_Edition.html",
+        "htmlBytes": 22579388,
+        "htmlSha256": "8b57228da3fd493c91b553ba90e39b0d43768d80a8f6775b784781eec49d4a46",
+        "format": "smb3-cartridge"
+      },
+      "cover": "assets/covers/super-mario-bros-3-nes-character.png",
+      "coverRendering": "pixelated",
+      "coverWidth": 23,
+      "coverHeight": 27,
+      "coverStyle": "character",
+      "coverCharacter": "Raccoon Mario — original NES title pose"
     }
   ]
 }

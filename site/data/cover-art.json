@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "covers": [
     {
       "guideId": "pokemon-ruby",
@@ -607,6 +607,33 @@
         103
       ],
       "transformation": "Original 96 × 103 Gomez ending portrait copied byte-for-byte. The native BG1 palette-index transparency and original opaque black are retained. No resizing, recolouring, redraw or alpha editing."
+    },
+    {
+      "guideId": "super-mario-bros-3-nes",
+      "character": "Raccoon Mario — original NES title pose",
+      "path": "assets/covers/super-mario-bros-3-nes-character.png",
+      "width": 23,
+      "height": 27,
+      "rendering": "pixelated",
+      "sha256": "314c5e4a7f6674533a6a6eb6acbf7d6bdfc017e029d2a831df28447778c280a9",
+      "provenance": {
+        "class": "supplied-ROM-native-extraction",
+        "platform": "NES",
+        "edition": "USA original PRG0",
+        "romSha256": "6ea0777ca520ba7ad7b0ea0f6452140d59aa0b1dffe5045cb1e8020dde10c267",
+        "credit": "Original Super Mario Bros. 3 artwork © Nintendo.",
+        "method": {
+          "kind": "native-rom",
+          "romSha256": "6ea0777ca520ba7ad7b0ea0f6452140d59aa0b1dffe5045cb1e8020dde10c267",
+          "method": "Decoded original boot title PPU nametable/patterns/OAM at frame 600 (curtain panel at frame 120). Pattern-index zero retains transparency; no redraw or interpolation."
+        },
+        "originalAsset": "assets/decor/raccoon-mario.png"
+      },
+      "sourceDimensions": [
+        23,
+        27
+      ],
+      "transformation": "Original native-size transparent title-screen Raccoon Mario copied byte-for-byte. Native CHR pattern-index-zero alpha and original opaque black are retained; no resizing, recolouring or redraw."
     }
   ]
 }

@@ -57,7 +57,7 @@ class CartridgeArchives(unittest.TestCase):
             ('assets/font.ttf', 'font/ttf', b'original font', False),
             ('assets/notices.txt', 'text/plain;charset=utf-8', b'credits', False),
         ]
-        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax', 'addams'):
+        for prefix in ('ewj', 'smw', 'comix', 'pitfall', 'pond', 'blues', 'dkc2', 'alttp', 'duke', 'draculax', 'addams', 'smb3'):
             with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source, loader = native_document(prefix, records)

@@ -402,5 +402,25 @@
       "nativeAlphaUnchanged": true,
       "sourceManifest": "data/assets-objects.json"
     }
+  },
+  {
+    "guide": "super-mario-bros-3-nes",
+    "cover": "assets/covers/super-mario-bros-3-nes-character.png",
+    "character": "Raccoon Mario — original NES title pose",
+    "sourceAsset": "guides/super-mario-bros-3-nes/assets/decor/raccoon-mario.png",
+    "note": "Original Super Mario Bros. 3 artwork © Nintendo. Original native-size transparent title-screen Raccoon Mario copied byte-for-byte. Native CHR pattern-index-zero alpha and original opaque black are retained; no resizing, recolouring or redraw.",
+    "provenance": {
+      "class": "supplied-ROM-native-extraction",
+      "platform": "NES",
+      "edition": "USA original PRG0",
+      "romSha256": "6ea0777ca520ba7ad7b0ea0f6452140d59aa0b1dffe5045cb1e8020dde10c267",
+      "credit": "Original Super Mario Bros. 3 artwork © Nintendo.",
+      "method": {
+        "kind": "native-rom",
+        "romSha256": "6ea0777ca520ba7ad7b0ea0f6452140d59aa0b1dffe5045cb1e8020dde10c267",
+        "method": "Decoded original boot title PPU nametable/patterns/OAM at frame 600 (curtain panel at frame 120). Pattern-index zero retains transparency; no redraw or interpolation."
+      },
+      "originalAsset": "assets/decor/raccoon-mario.png"
+    }
   }
 ]

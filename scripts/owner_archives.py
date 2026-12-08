@@ -38,6 +38,7 @@ CARTRIDGE_FORMATS = {
     'duke-cartridge': ('duke', '__DUKE_ASSETS__'),
     'draculax-cartridge': ('draculax', '__DRACULAX_ASSETS__'),
     'addams-cartridge': ('addams', '__ADDAMS_ASSETS__'),
+    'smb3-cartridge': ('smb3', '__SMB3_ASSETS__'),
 }
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ogg': 'audio/ogg',
