@@ -854,6 +854,36 @@
       "downloadSha256": "2ea410538d228b3d8f5841c724eb4e9240630b885a0ae1b9c63bd00b1b4fb701",
       "archiveName": "Super_Castlevania_IV_The_Belmont_Archive.zip",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-castlevania-iv-belmont-v1.0.0/Super_Castlevania_IV_The_Belmont_Archive.zip"
+    },
+    {
+      "id": "sonic-and-knuckles-mega-drive",
+      "title": "Sonic & Knuckles: Cartridge Archive",
+      "platform": "Mega Drive",
+      "year": 1994,
+      "genre": "Archive",
+      "description": "Explore the standalone Mega Drive cartridge: connected acts where the original layouts join, separate Sonic and Knuckles filters, original art and sound, and sourced secrets and glitches.",
+      "features": [
+        "28 map and grid views",
+        "Sonic and Knuckles placement filters",
+        "Native artwork, animation and sound",
+        "Known discoveries and extraction evidence"
+      ],
+      "edition": "Standalone Cartridge Archive · World (JUE)",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/sonic-and-knuckles-mega-drive-characters.png",
+      "coverRendering": "pixelated",
+      "coverStyle": "character",
+      "coverWidth": 71,
+      "coverHeight": 38,
+      "coverCharacter": "Sonic and Knuckles · original Mega Drive sprites",
+      "community": false,
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "downloadBaseline": 0,
+      "sizeBytes": 160047524,
+      "downloadSha256": "e578cd15fd4940ac6cd4c1bac12a8c9180b740977e80ad926e64820164bbea30",
+      "archiveName": "Sonic_and_Knuckles_Cartridge_Archive.zip",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/sonic-and-knuckles-archive-v1.0.0/Sonic_and_Knuckles_Cartridge_Archive.zip"
     }
   ]
 }
