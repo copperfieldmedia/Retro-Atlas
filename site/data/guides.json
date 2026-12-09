@@ -884,6 +884,36 @@
       "downloadSha256": "e578cd15fd4940ac6cd4c1bac12a8c9180b740977e80ad926e64820164bbea30",
       "archiveName": "Sonic_and_Knuckles_Cartridge_Archive.zip",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/sonic-and-knuckles-archive-v1.0.0/Sonic_and_Knuckles_Cartridge_Archive.zip"
+    },
+    {
+      "id": "stargate-snes",
+      "title": "Stargate: Cartridge Archive",
+      "platform": "SNES",
+      "year": 1994,
+      "genre": "Archive",
+      "description": "Explore 62 native ground layouts and the Death Glider route, with mapped enemy and item records, original artwork and sound, and sourced secrets and developer features.",
+      "features": [
+        "62 native ground layouts and 160 recorded transitions",
+        "Death Glider route projection",
+        "Original artwork, animation and sound",
+        "Known discoveries and extraction evidence"
+      ],
+      "edition": "Cartridge Archive · USA NTSC Rev 0",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/stargate-snes-character.png",
+      "coverRendering": "pixelated",
+      "coverStyle": "character",
+      "coverWidth": 26,
+      "coverHeight": 47,
+      "coverCharacter": "Colonel O’Neil · original SNES sprite",
+      "community": false,
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "downloadBaseline": 0,
+      "sizeBytes": 87722481,
+      "downloadSha256": "c4fca843afb28861fa7d7009f2cd5669cfbb5c95c2bdf1f89560d8db346d9d9f",
+      "archiveName": "Stargate_Cartridge_Archive.zip",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/stargate-cartridge-archive-v1.0.0/Stargate_Cartridge_Archive.zip"
     }
   ]
 }
