@@ -14,13 +14,13 @@ The hash after `/approve` is deliberate: it identifies the exact archive bytes, 
 
 ## What acceptance does
 
-Acceptance copies the exact reviewed ZIP to a fingerprint-specific, owner-controlled GitHub Release. It verifies the uploaded asset’s checksum and records that archive’s URL, size and SHA-256, plus the HTML’s checksum and size, in the catalogue. The action commits the catalogue and optional cover to `main` and invokes the Pages deployment directly. Author credit stays attached.
+Approval publishes a credited download-only card and optional cover. Version-specific contributor Release ZIPs are linked directly after exact-package review; other submissions (issue attachments) retain a verified copy in a fingerprint-specific Retro Atlas Release. Both record the reviewed ZIP size and SHA-256. A contributor may later remove or replace their external asset; check the reviewed digest and require a new version for updates.
 
-The build downloads only that verified Retro Atlas copy, checks the archive and HTML against their recorded hashes, and emits an inert `guide.txt` for the isolated reader. Offline download links use the owner-controlled Release, rather than the contributor’s source. The issue closes as approved; GitHub Actions shows the deployment result. A source link being changed or removed later cannot alter the accepted package.
+The Pages build does not fetch or publish community readers. It publishes the card and cover only. The issue closes as approved; GitHub Actions shows the deployment result.
 
 Uploads are staged before the last issue checks, and existing assets are reused only when their checksum and size match. A failed or interrupted publication may leave a draft or a previously approved asset without a catalogue entry; it does not add an unreviewed guide to the library. Resolve the failure and rerun the owner’s decision without replacing existing release assets.
 
-Before creating any files or commit, approval also checks the library's remaining hosting capacity against the **current remote catalogue**. It reserves a conservative **350 MB** for the six original browser companions and the website, then adds existing and proposed community HTML and cover sizes. Offline ZIPs served from owner-controlled Releases do not consume Pages space; older community entries with local ZIP downloads still count those ZIP bytes. Approval stops above **945 MB**, leaving 5 MB below the build's 950 MB guard for catalogue and metadata growth. A capacity refusal leaves the submission unpublished; free or move content before trying again.
+Approval estimates Pages usage from the current catalogue: a conservative shared-site and card-art reserve, the configured owner showcase readers, and community cards and covers. It does not add the community ZIP or expanded guide HTML to Pages usage. Approval stops above 945 MB; the final build still enforces 950 MB.
 
 The action does not depend on a second workflow being triggered by the bot's commit. This matters because commits made with GitHub's workflow token do not normally trigger another push workflow.
 
@@ -44,7 +44,7 @@ All submissions also carry `guide-submission`. Other issue labels are preserved.
 - ZIP size (250 MB), HTML size (384 MiB), total expanded size (400 MiB), compression ratio, file count, paths, duplicate names, special files and allowed file types are checked.
 - Submission downloads begin only at exact GitHub issue attachment URLs or version-specific GitHub Release ZIP asset URLs. Every redirect is restricted to known GitHub file-storage hosts. The API token is never sent to contributor downloads or storage redirects.
 - Approval fingerprints bind the exact ZIP and metadata. Editing the issue after review invalidates the older fingerprint.
-- The Pages build verifies the owned archive and writes community HTML as `guide.txt`, never as a directly executable `.html` page. The website’s reader keeps it in a sandbox without same-origin access. Large local previews accept the same 384 MiB HTML limit.
+- Community HTML is never written to the public Pages build. For review, the local preview keeps it in an isolated browser sandbox. Large local previews accept the same 384 MiB HTML limit.
 - A non-force Git update prevents a concurrent publication from overwriting another change. If two approvals collide, rerun the failed approval after confirming its report is still current.
 - Existing community entries cannot be replaced by approving the same issue again.
 
@@ -58,7 +58,7 @@ The first valid submission creates the moderation labels if they do not exist. T
 
 If the repository moves to a different owner or name, update the explicit repository/owner constants in `scripts/submissions.py`, the workflow guards and links, and the site configuration together. Access is intentionally not broadened automatically.
 
-When replacing the original collection, adding more original guides, or substantially expanding the website, reassess `BASE_COLLECTION_BYTES` in `scripts/submissions.py` against the built site's actual size. Its 350 MB allowance is intentionally conservative for the initial six-guide browser collection; their offline ZIPs are stored in Releases. Community entries record `hostedBytes`, `sizeBytes` and `coverBytes`, and new entries include a verified `archive` record. Only verified external Release archives are excluded from Pages accounting. Older entries without size fields reserve the maximum permitted sizes instead of being treated as empty. Do not lower size metadata without verifying the corresponding deployed files.
+Reassess the shared reserve and declared showcase budgets when changing the showcase selection or expanding the site. The actual build is the final size check. Keeping a guide in the catalogue does not require hosting its reader files.
 
 For deleting a published guide, changing an accepted author's credit, or replacing an edition, make a reviewed repository change. `/decline` and `/changes-requested` do not remove previously published content.
 

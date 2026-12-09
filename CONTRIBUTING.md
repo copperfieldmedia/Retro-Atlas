@@ -43,7 +43,7 @@ Use a concrete version tag and filename made from letters, digits, hyphens, unde
 
 The website’s optional file picker checks only your local ZIP’s header and size. It does not upload it, attach it to the issue, or verify that it matches the Release link. Upload the same final ZIP yourself before submitting. A smaller ZIP can also use the Release route.
 
-After your guide is approved, Retro Atlas copies the exact reviewed ZIP into its own GitHub Release. The catalogue and offline download use this verified copy, so later changes to your repository cannot silently change the published guide.
+After approval, your guide gets a credited, download-only library card. If you submit a public versioned GitHub Release ZIP, the card links to that exact asset in your repository. Keep it available and unchanged; publish a new version and resubmit for updates. If you submit an issue attachment instead, Retro Atlas keeps the verified ZIP in its own GitHub Release. Neither option adds a hosted reader.
 
 See GitHub’s [attachment limits](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) and [release creation instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
 
@@ -87,4 +87,4 @@ Published guides retain the supplied author credit. A revised edition should be 
 
 Code improvements and experienced contributors can use a pull request. Explain the problem, the change and how it was checked. A pull request does not publish itself; the owner must review and merge it.
 
-For community HTML, use the submission workflow so the guide is stored and served through the isolated reader. Do not add untrusted `.html` files as directly executable public pages.
+For community guides, use the submission workflow so the site publishes only a reviewed card and download link. Do not add untrusted `.html` files as directly executable public pages.

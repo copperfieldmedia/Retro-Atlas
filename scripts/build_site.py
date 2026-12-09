@@ -169,18 +169,65 @@ def unpack_content(destination):
         if seen!=set(expected):
             raise ValueError('Original content pack is incomplete')
 
+def apply_library_modes(destination, catalogue):
+    """Emit the selected readers and card art only; leave source and ZIPs alone."""
+    online_ids = catalogue.get('onlineGuideIds')
+    if (not isinstance(online_ids, list) or not online_ids or
+            any(not isinstance(slug, str) for slug in online_ids) or len(set(online_ids)) != len(online_ids)):
+        raise ValueError('Configure unique online showcase IDs')
+    by_id = {guide['id']: guide for guide in catalogue['guides']}
+    if any(slug not in by_id or by_id[slug].get('community') is not False for slug in online_ids):
+        raise ValueError('Showcases must name existing Retro Atlas guides')
+    if catalogue.get('featuredGuideId') not in online_ids:
+        raise ValueError('The Spotlight must be an online showcase')
+
+    card_art = {safe_path(guide[field]) for guide in catalogue['guides']
+                for field in ('cover', 'hero') if guide.get(field)}
+    reader_dirs = set()
+    for guide in catalogue['guides']:
+        if guide['id'] in online_ids:
+            guide['availability'] = 'showcase'
+            entry = safe_path(guide['entry'])
+            if entry.parts != ('guides', guide['id'], 'guide.txt'):
+                raise ValueError('Showcase reader entry is outside its directory')
+            reader_dirs.add(entry.parent)
+        else:
+            guide['availability'] = 'download'
+            guide.pop('entry', None)
+    guide_root = destination / 'guides'
+    for file in sorted(guide_root.rglob('*'), key=lambda path: len(path.parts), reverse=True):
+        if file.is_dir():
+            if not any(file.iterdir()):
+                file.rmdir()
+            continue
+        path = PurePosixPath(file.relative_to(destination).as_posix())
+        if path not in card_art and not any(root in path.parents for root in reader_dirs):
+            file.unlink()
+
+
 def validate_site(destination):
     catalog=json.loads((destination/'data/guides.json').read_text())
     ids=set()
     for guide in catalog['guides']:
         if guide['id'] in ids: raise ValueError('Duplicate guide ID')
         ids.add(guide['id'])
-        for field in ('entry','cover'):
+        fields = ['cover'] + (['hero'] if guide.get('hero') else [])
+        if guide.get('availability') != 'download':
+            fields.append('entry')
+        elif 'entry' in guide:
+            raise ValueError('Download-only cards must not expose a reader')
+        for field in fields:
             path=safe_path(guide[field])
             if not (destination/path).is_file():
                 raise ValueError(f"Missing {field} for {guide['id']}: {path}")
         download=guide.get('download','')
-        if owned_archive_url(download):
+        external = guide.get('downloadSource') == 'contributor'
+        if external:
+            from submissions import is_versioned_release
+            if (guide.get('community') is not True or guide.get('availability') != 'download'
+                    or not is_versioned_release(download) or guide.get('archive', {}).get('url') != download):
+                raise ValueError('Invalid contributor release link')
+        if owned_archive_url(download) or external:
             digest=guide.get('downloadSha256') or guide.get('archive',{}).get('sha256')
             if not re.fullmatch(r'[a-f0-9]{64}',str(digest or '')):
                 raise ValueError('Release downloads require a SHA-256 checksum')
@@ -188,7 +235,7 @@ def validate_site(destination):
             path=safe_path(download)
             if not (destination/path).is_file():
                 raise ValueError(f"Missing download for {guide['id']}: {path}")
-        if not guide['entry'].endswith('.txt'):
+        if 'entry' in fields and not guide['entry'].endswith('.txt'):
             raise ValueError('All browser guides must have inert .txt entry files')
     for path in (destination/'guides').rglob('*'):
         if path.suffix.lower() in ('.html','.htm','.svg','.js','.mjs') and 'community' in path.parts:
@@ -213,19 +260,26 @@ def main():
     def ignore(path,names):
         return set(names)&set(ORIGINALS) if Path(path)==ROOT/'site/guides' else set()
     shutil.copytree(ROOT/'site',destination,ignore=ignore)
-    unpack_content(destination)
     downloads=destination/'downloads'
     downloads.mkdir(exist_ok=True)
     path=destination/'data/guides.json'
     catalogue=json.loads(path.read_text())
-    materialise_community(destination,catalogue)
-    with tempfile.TemporaryDirectory(prefix='retro-atlas-offline-') as temporary:
-        prepare_original_downloads(destination,catalogue,Path(temporary),
-            publish=args.publish_downloads,local=args.local_downloads,
-            cache=args.offline_cache if args.preview else None)
-    remove_reconstruction_assets(destination)
-    materialise_owner(destination,catalogue,publish=args.publish_downloads,local=args.local_downloads)
-    prepare_midnight_archive(destination,catalogue,publish=args.publish_downloads,local=args.local_downloads)
+    online_ids=catalogue.get('onlineGuideIds', [])
+    selected={'guides': [guide for guide in catalogue['guides'] if guide['id'] in online_ids]}
+    # Current downloads already have pinned Release URLs. The original bundle
+    # is only unpacked for a legacy reader or an explicitly offline preview.
+    legacy_reader = any(g['id'] in ORIGINALS and not g.get('ownerArchive') for g in selected['guides'])
+    if legacy_reader or args.local_downloads:
+        unpack_content(destination)
+        if args.local_downloads:
+            with tempfile.TemporaryDirectory(prefix='retro-atlas-offline-') as temporary:
+                prepare_original_downloads(destination,catalogue,Path(temporary),
+                    local=True,cache=args.offline_cache if args.preview else None)
+        remove_reconstruction_assets(destination)
+    materialise_owner(destination,selected,publish=args.publish_downloads,local=args.local_downloads)
+    if args.local_downloads:
+        prepare_midnight_archive(destination,catalogue,local=True)
+    apply_library_modes(destination,catalogue)
     path.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n')
     (destination/'.nojekyll').touch()
     print(json.dumps(validate_site(destination)))

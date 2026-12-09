@@ -251,6 +251,13 @@
       const catalogue = await response.json();
       activeGuide = catalogue.guides.find((guide) => guide.id === id);
       if (!activeGuide) throw new Error('This guide is not in the published library. It may still be awaiting review.');
+      if (activeGuide.availability === 'download') {
+        const library = new URL('./', location.href);
+        library.searchParams.set('guide', id);
+        library.hash = `guide-${id}`;
+        location.replace(library);
+        return;
+      }
       const entry = siteURL(activeGuide.entry);
       if (!entry.pathname.endsWith('.txt')) throw new Error('The guide does not have a supported isolated entry file.');
       guideBase = new URL('./', entry);

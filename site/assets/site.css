@@ -72,3 +72,16 @@
 
 /* Original Gomez ending portrait on the shared character shelf. */
 .guide-card[data-guide="the-addams-family-snes"]{--cover-glow:#82603d66;--cover-ground:#171b13}
+
+/* The collection's offline editions use a full-width, thumb-sized action. */
+.library-editions-note{color:#adbfbb;max-width:72ch;font-size:.9375rem;line-height:1.6;margin:-3px 0 22px}
+.availability-badge{font-size:.6875rem;font-weight:750;letter-spacing:.045em;border:1px solid #5f725e;border-radius:4px;padding:3px 6px;color:#d6e2cb;background:#23342e}
+.guide-card[data-availability=showcase] .availability-badge{border-color:#826f4b;background:#413721;color:#f8dfaa}
+.guide-card{scroll-margin-top:16px}.guide-card:target{outline:2px solid #ecbe76;outline-offset:3px}
+.guide-card[data-availability=download] .card-footer{flex-direction:column;gap:8px}
+.guide-card[data-availability=download] .download-guide{min-height:50px;width:100%;justify-content:center;gap:9px;padding:9px 12px;background:#eec184;color:#19211c;border:1px solid #f4cd98;border-radius:6px;font-size:.95rem;font-weight:750;line-height:1.15}
+.guide-card[data-availability=download] .download-guide:hover{background:#ffe1ae;color:#17201b}
+.guide-card[data-availability=download] .download-guide svg{width:18px;height:18px;flex:none}
+.download-size{border-left:1px solid #19211c55;padding-left:8px;font-size:.75rem;font-weight:650;white-space:nowrap}
+.guide-card[data-availability=showcase] .download-guide,.guide-card[data-availability=showcase] .open-guide{min-height:44px}
+.contributor-link{color:#aebfbb;text-decoration:underline;text-underline-offset:3px;font-size:.8125rem;align-self:center}

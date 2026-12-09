@@ -77,8 +77,9 @@
     return value;
   }
 
-  function offlineURL(value) {
-    return releaseZIPURL(value, true) || assetURL(value);
+  function offlineURL(guide) {
+    const contributor = guide.community === true && guide.downloadSource === 'contributor';
+    return releaseZIPURL(guide.download, !contributor) || (contributor ? null : assetURL(guide.download));
   }
 
   function playerURL(id) {
@@ -118,6 +119,8 @@
     let platform = 'all';
     let savedOnly = false;
     let loading = false;
+    let showcaseIds = [];
+    let landingCard = new URLSearchParams(location.search).get('guide');
     const downloadCounts = new Map();
     let downloadsLoading = true;
     const stored = readStorage(STORAGE_KEY, []);
@@ -242,11 +245,17 @@
       article.dataset.guide = guide.id;
       if (guide.coverStyle === 'character') article.dataset.coverStyle = 'character';
       if (guide.coverRendering === 'pixelated') article.dataset.coverRendering = 'pixelated';
-      const play = playerURL(guide.id);
-      const art = element('a', 'card-art');
-      art.href = play;
-      art.setAttribute('aria-label', `Open ${guide.title}`);
-      art.addEventListener('click', () => recordOpened(guide.id));
+      const online = guide.availability === 'showcase';
+      const play = online ? playerURL(guide.id) : null;
+      article.id = `guide-${guide.id}`;
+      article.dataset.availability = online ? 'showcase' : 'download';
+      article.tabIndex = -1;
+      const art = element(online ? 'a' : 'div', 'card-art');
+      if (online) {
+        art.href = play;
+        art.setAttribute('aria-label', `Play ${guide.title} online`);
+        art.addEventListener('click', () => recordOpened(guide.id));
+      }
       const imageURL = assetURL(guide.cover);
       const initials = String(guide.title || '?').split(/\s+/).slice(0, 2).map(word => word[0]).join('');
       if (imageURL) {
@@ -274,13 +283,16 @@
       const body = element('div', 'card-body');
       const kicker = element('p', 'card-kicker');
       kicker.append(element('span', '', guide.genre || 'Interactive companion'));
+      kicker.append(element('span', 'availability-badge', online ? 'Showcase' : 'Download only'));
       if (guide.year) kicker.append(element('span', 'sep', '·'), element('span', '', String(guide.year)));
       body.append(kicker);
       const heading = element('h3');
-      const titleLink = element('a', '', guide.title);
-      titleLink.href = play;
-      titleLink.addEventListener('click', () => recordOpened(guide.id));
-      heading.append(titleLink);
+      if (online) {
+        const titleLink = element('a', '', guide.title);
+        titleLink.href = play;
+        titleLink.addEventListener('click', () => recordOpened(guide.id));
+        heading.append(titleLink);
+      } else heading.textContent = guide.title;
       body.append(heading, element('p', 'card-description', guide.description || 'An interactive companion for your next playthrough.'));
       if (Array.isArray(guide.features) && guide.features.length) {
         const features = element('ul', 'card-features');
@@ -304,24 +316,34 @@
       count.dataset.downloadCount = guide.id;
       paintDownloadCount(count);
       countRow.append(icon('download'), count);
-      metadata.append(countRow);
+      if (guide.downloadSource !== 'contributor') metadata.append(countRow);
       body.append(metadata);
       article.append(body);
       const footer = element('div', 'card-footer');
-      const open = element('a', 'open-guide', 'Open companion');
-      open.href = play;
-      open.prepend(icon('book'));
-      open.addEventListener('click', () => recordOpened(guide.id));
-      footer.append(open);
-      const downloadURL = offlineURL(guide.download);
+      if (online) {
+        const open = element('a', 'open-guide', 'Play online');
+        open.href = play;
+        open.prepend(icon('book'));
+        open.addEventListener('click', () => recordOpened(guide.id));
+        footer.append(open);
+      }
+      const downloadURL = offlineURL(guide);
       if (downloadURL) {
         const download = element('a', 'download-guide');
         download.href = downloadURL;
+        download.rel = 'noopener noreferrer';
         download.setAttribute('download', '');
-        download.setAttribute('aria-label', `Download ${guide.title} offline ZIP`);
+        download.setAttribute('aria-label', `Download ZIP for ${guide.title}`);
         download.title = `Download offline edition${guide.sizeBytes ? ` · ${formatSize(guide.sizeBytes)}` : ''}`;
-        download.append(icon('download'), element('span', '', 'ZIP'));
+        download.append(icon('download'), element('span', '', 'Download ZIP'));
+        if (!online && guide.sizeBytes) download.append(element('small', 'download-size', formatSize(guide.sizeBytes)));
         footer.append(download);
+        if (guide.community && guide.downloadSource === 'contributor') {
+          const source = element('a', 'contributor-link', 'Contributor repository');
+          source.href = 'https://github.com' + new URL(downloadURL).pathname.split('/').slice(0, 3).join('/');
+          source.rel = 'noopener noreferrer';
+          footer.append(source);
+        }
       }
       article.append(footer);
       return article;
@@ -338,6 +360,10 @@
           && (!savedOnly || saved.has(guide.id))
           && (!search || haystack.includes(search));
       });
+      if (order === 'featured') {
+        const rank = new Map(showcaseIds.map((id, index) => [id, index]));
+        matches.sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
+      }
       if (order === 'title') matches.sort((a, b) => a.title.localeCompare(b.title));
       if (order === 'newest') matches.sort((a, b) => (Date.parse(b.added) || 0) - (Date.parse(a.added) || 0));
       $('#guide-grid').replaceChildren(...matches.map(card));
@@ -376,7 +402,7 @@
     }
 
     function populateFeatured(featuredId) {
-      const featured = guides.find(guide => guide.id === featuredId) || guides.find(guide => /ocarina/i.test(guide.title)) || guides[0];
+      const featured = guides.find(guide => guide.id === featuredId && guide.availability === 'showcase') || guides.find(guide => guide.availability === 'showcase');
       if (!featured) return;
       const imageURL = assetURL(featured.hero || featured.cover);
       if (imageURL) $('#featured-image').src = imageURL;
@@ -398,7 +424,7 @@
       const lastValue = readStorage(LAST_GUIDE_KEY, null);
       const lastId = typeof lastValue === 'string' ? lastValue : lastValue?.id;
       const last = guides.find(guide => guide.id === lastId);
-      if (last) {
+      if (last && last.availability === 'showcase') {
         const resume = $('#continue-link');
         resume.hidden = false;
         resume.textContent = `Return to ${last.title}`;
@@ -420,12 +446,21 @@
         const items = Array.isArray(data) ? data : data.guides;
         if (!Array.isArray(items)) throw new Error('Invalid catalogue');
         guides = items.filter(guide => guide && typeof guide.id === 'string' && typeof guide.title === 'string');
+        showcaseIds = Array.isArray(data.onlineGuideIds) ? data.onlineGuideIds : [];
         $('#total-count').textContent = String(guides.length);
         populateFilters();
         populateFeatured(data.featuredGuideId);
-        $('#surprise-me').disabled = guides.length === 0;
+        $('#surprise-me').disabled = !guides.some(guide => guide.availability === 'showcase');
         loading = false;
         render();
+        if (landingCard) {
+          const card = document.getElementById(`guide-${landingCard}`);
+          if (card) {
+            card.focus({preventScroll: true});
+            card.scrollIntoView({block: 'start'});
+          }
+          landingCard = null;
+        }
         void loadDownloadCounts();
       } catch (_) {
         loading = false;
@@ -453,8 +488,9 @@
     });
     $('#retry-catalogue').addEventListener('click', load);
     $('#surprise-me').addEventListener('click', () => {
-      if (!guides.length) return;
-      const guide = guides[Math.floor(Math.random() * guides.length)];
+      const playable = guides.filter(guide => guide.availability === 'showcase');
+      if (!playable.length) return;
+      const guide = playable[Math.floor(Math.random() * playable.length)];
       recordOpened(guide.id);
       location.href = playerURL(guide.id);
     });

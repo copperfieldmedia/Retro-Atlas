@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Review ZIP submissions as data, and publish only owner-approved fingerprints.
 
-Submitted HTML is never executed here. Published community HTML is deliberately
-stored as text, for the site's opaque-origin sandbox reader, not as a web page.
+Submitted HTML is never executed here. Community catalogue cards link to
+the approved offline edition instead of publishing a browser reader.
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -168,6 +168,16 @@ def validate_attachment_url(url: str) -> None:
             parsed.path.split("/")[5].lower() != "latest"):
         return
     raise SubmissionError("The ZIP must be a GitHub issue attachment or a versioned Release asset such as https://github.com/your-name/your-guide/releases/download/v1.0/guide.zip. Use simple names without spaces, encoded characters or '..'; latest-release links are not accepted.")
+
+
+def is_versioned_release(url: str) -> bool:
+    if not isinstance(url, str):
+        return False
+    try:
+        validate_attachment_url(url)
+    except SubmissionError:
+        return False
+    return bool(RELEASE_PATH.fullmatch(urllib.parse.urlsplit(url).path))
 
 
 def validate_download_destination(url: str) -> None:
@@ -447,6 +457,27 @@ def check_publication_capacity(catalogue: dict, package: Package) -> int:
             raise SubmissionError("An existing guide has invalid hosting-size metadata. Correct the catalogue before publishing another submission.")
         return value
 
+    if 'onlineGuideIds' in catalogue:
+        online = catalogue['onlineGuideIds']
+        if not isinstance(online, list) or any(not isinstance(slug, str) for slug in online):
+            raise SubmissionError('The published showcase selection is invalid.')
+        selected = set(online)
+        # The shared shell and owner card art use the existing conservative
+        # reserve. Only selected owner readers contribute expanded guide bytes.
+        projected = BASE_COLLECTION_BYTES
+        for guide in catalogue['guides']:
+            if guide.get('community') is True:
+                default_cover = 0 if guide.get('cover') == 'assets/community-cover.svg' else MAX_COVER
+                projected += recorded_size(guide, 'coverBytes', default_cover) + 4096
+            elif guide.get('id') in selected:
+                projected += recorded_size(guide, 'hostedBytes', MAX_HTML)
+        projected += (len(package.cover) if package.cover else 0) + 4096
+        if projected > MAX_APPROVAL_SITE_BYTES:
+            raise SubmissionError(
+                f'This card would exceed the library hosting capacity estimate ({projected / 1_000_000:.1f} MB). '
+                'No files or catalogue changes have been committed.')
+        return projected
+
     projected = BASE_COLLECTION_BYTES
     for guide in catalogue["guides"]:
         # Owner Release editions add hosted media; reserve their full declared
@@ -503,19 +534,33 @@ def publish(api: GitHub, number: int, submission: Submission, package: Package, 
     if any(guide.get("id") == f"community-{number}" for guide in catalogue["guides"]):
         raise SubmissionError("This submission is already published. Submit a new issue for a revised edition.")
     check_publication_capacity(catalogue, package)
-    # Releases hold exact, immutable-by-convention packages outside Git's file
-    # size limit. The builder verifies this archive and emits its inert HTML.
-    # A changed issue can leave a staged draft but cannot enter the catalogue.
-    try:
-        staged = stage_archive(
-            api, tag=f"community-{number}-{expected}", name="guide.zip",
-            data=package.archive, title=f"Community guide #{number}: {submission.metadata['title']}",
-            body=f"Owner-approved Retro Atlas submission #{number}.\n\nReview fingerprint: `{expected}`.\n",
-        )
-    except ReleaseError as exc:
-        raise SubmissionError(str(exc)) from exc
+    cards_only = 'onlineGuideIds' in catalogue
+    contributor_release = cards_only and is_versioned_release(submission.url)
+    staged = None
+    if contributor_release:
+        # The exact versioned URL and reviewed bytes are bound by the fingerprint.
+        # Approval never asks the contributor host to change or copy the asset.
+        archive = {'url': submission.url, 'sizeBytes': len(package.archive),
+                   'sha256': hashlib.sha256(package.archive).hexdigest()}
+    else:
+        # Issue attachments retain an exact checked copy in our Release assets.
+        try:
+            staged = stage_archive(
+                api, tag=f"community-{number}-{expected}", name="guide.zip",
+                data=package.archive, title=f"Owner-approved Retro Atlas submission #{number}: {submission.metadata['title']}",
+                body=f"Owner-approved Retro Atlas submission #{number}.\n\nReview fingerprint: `{expected}`.\n",
+            )
+            archive = staged['archive']
+        except ReleaseError as exc:
+            raise SubmissionError(str(exc)) from exc
     require_current_submission(api, number, submission)
-    catalogue["guides"].append(catalogue_entry(number, submission, package, staged["archive"]))
+    record = catalogue_entry(number, submission, package, archive)
+    if cards_only:
+        record.pop('entry')
+        record['hostedBytes'] = 0
+    if contributor_release:
+        record['downloadSource'] = 'contributor'
+    catalogue['guides'].append(record)
     files = {
         "site/data/guides.json": (json.dumps(catalogue, indent=2, ensure_ascii=False) + "\n").encode("utf-8"),
     }
@@ -533,10 +578,11 @@ def publish(api: GitHub, number: int, submission: Submission, package: Package, 
     # Revalidate after staging and metadata writes, before exposing the release.
     # Unreferenced Git objects and an unpublished draft never reach Pages.
     require_current_submission(api, number, submission)
-    try:
-        publish_release(api, staged["release_id"])
-    except ReleaseError as exc:
-        raise SubmissionError(str(exc)) from exc
+    if staged:
+        try:
+            publish_release(api, staged["release_id"])
+        except ReleaseError as exc:
+            raise SubmissionError(str(exc)) from exc
     # A source issue can change while GitHub publishes the release. It may then
     # retain a mirror of already-public reviewed bytes, but no catalogue entry.
     require_current_submission(api, number, submission)
