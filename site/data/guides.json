@@ -1,7 +1,11 @@
 {
   "version": 1,
   "featuredGuideId": "perfect-dark",
-  "onlineGuideIds": ["perfect-dark", "earthworm-jim-2", "ocarina-of-time"],
+  "onlineGuideIds": [
+    "perfect-dark",
+    "earthworm-jim-2",
+    "ocarina-of-time"
+  ],
   "guides": [
     {
       "id": "pokemon-ruby",
@@ -790,6 +794,36 @@
       "coverHeight": 27,
       "coverStyle": "character",
       "coverCharacter": "Raccoon Mario — original NES title pose"
+    },
+    {
+      "id": "super-metroid-snes",
+      "title": "Super Metroid: The Zebes Archive",
+      "platform": "SNES",
+      "year": 1994,
+      "genre": "Archive",
+      "description": "Explore the original cartridge beyond the walkthrough: pan across Zebes, inspect enemy and item locations in each room state, and browse native art, sound, and research.",
+      "features": [
+        "255 connected Zebes rooms",
+        "Separate Ceres and unused rooms",
+        "Original sprites, music and sound effects",
+        "Room-by-room extraction evidence"
+      ],
+      "edition": "Complete Cartridge Archive · Japan/USA NTSC Rev 0",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/super-metroid-snes-character.png",
+      "coverRendering": "pixelated",
+      "coverStyle": "character",
+      "coverWidth": 26,
+      "coverHeight": 43,
+      "coverCharacter": "Samus Aran · original SNES standing pose",
+      "community": false,
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "downloadBaseline": 0,
+      "sizeBytes": 162232179,
+      "downloadSha256": "89b74caf0baaeafa7f7bae316f9316a55737fe41ab4dc1c62b531cd40056cd55",
+      "archiveName": "Super_Metroid_The_Zebes_Archive_Complete.zip",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-metroid-zebes-v1.0.0/Super_Metroid_The_Zebes_Archive_Complete.zip"
     }
   ]
 }
