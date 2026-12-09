@@ -824,6 +824,36 @@
       "downloadSha256": "89b74caf0baaeafa7f7bae316f9316a55737fe41ab4dc1c62b531cd40056cd55",
       "archiveName": "Super_Metroid_The_Zebes_Archive_Complete.zip",
       "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-metroid-zebes-v1.0.0/Super_Metroid_The_Zebes_Archive_Complete.zip"
+    },
+    {
+      "id": "super-castlevania-iv-snes",
+      "title": "Super Castlevania IV: The Belmont Archive",
+      "platform": "SNES",
+      "year": 1991,
+      "genre": "Archive",
+      "description": "Explore the original cartridge: 68 mapped sections, second-quest enemy and item placements, native art and sound, and sourced secrets, bugs and glitches.",
+      "features": [
+        "68 native map sections",
+        "2,488 source event occurrences",
+        "Original artwork and sound",
+        "Known discoveries with sources and revision notes"
+      ],
+      "edition": "Cartridge Archive · Europe PAL Rev 0",
+      "author": "Copperfield Media",
+      "cover": "assets/covers/super-castlevania-iv-snes-character.png",
+      "coverRendering": "pixelated",
+      "coverStyle": "character",
+      "coverWidth": 24,
+      "coverHeight": 46,
+      "coverCharacter": "Simon Belmont · original SNES sprite",
+      "community": false,
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "downloadBaseline": 0,
+      "sizeBytes": 96124023,
+      "downloadSha256": "2ea410538d228b3d8f5841c724eb4e9240630b885a0ae1b9c63bd00b1b4fb701",
+      "archiveName": "Super_Castlevania_IV_The_Belmont_Archive.zip",
+      "download": "https://github.com/copperfieldmedia/Retro-Atlas/releases/download/super-castlevania-iv-belmont-v1.0.0/Super_Castlevania_IV_The_Belmont_Archive.zip"
     }
   ]
 }
